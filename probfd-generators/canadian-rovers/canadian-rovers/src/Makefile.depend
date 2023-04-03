@@ -1,0 +1,6 @@
+solver.o: solver.cc solver.h rover_generator.h logger.h
+rover_generator.o: rover_generator.cc rover_generator.h solver.h logger.h
+logger.o: logger.cc logger.h
+solver.profile.o: solver.cc solver.h rover_generator.h logger.h
+rover_generator.profile.o: rover_generator.cc rover_generator.h solver.h logger.h
+logger.profile.o: logger.cc logger.h
