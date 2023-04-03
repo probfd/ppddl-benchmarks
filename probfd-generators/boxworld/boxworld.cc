@@ -262,14 +262,14 @@ void LogisticsDomain::findAirports() {
 }
 
 void LogisticsDomain::printPPDDL(ostream& os) {
-  cout << "(define (domain " << domain_name << ")" << endl
+  os << "(define (domain " << domain_name << ")" << endl
        << " (:requirements :typing" << endl
        << "                :probabilistic-effects" << endl
        << "                :negative-preconditions" << endl;
-  cout << ")" << endl
+  os << ")" << endl
        << " (:types city box truck plane)" << endl;
   //printCities(os);
-  cout << " (:predicates (box-at-city ?b - box ?c - city)" << endl
+  os << " (:predicates (box-at-city ?b - box ?c - city)" << endl
        << "              (truck-at-city ?t - truck ?c - city)" << endl
        << "              (box-on-truck ?b - box ?t - truck)" << endl
        << "              (plane-at-city ?p - plane ?c - city)" << endl
@@ -283,7 +283,7 @@ void LogisticsDomain::printPPDDL(ostream& os) {
   printLoadUnload(os);
   printDriveAction(os);
   printFlyAction(os);
-  cout << ")" << endl;
+  os << ")" << endl;
 }
 
 void LogisticsDomain::printCities(ostream& os) {
@@ -301,21 +301,21 @@ void LogisticsDomain::printCities(ostream& os) {
 
 void LogisticsDomain::printLoadUnload(ostream& os) {
 
-  cout << " (:action load-box-on-truck-in-city" << endl
+  os << " (:action load-box-on-truck-in-city" << endl
        << "  :parameters (?b - box ?t - truck ?c - city)" << endl
        << "  :precondition (and (box-at-city ?b ?c)" << endl
        << "                     (not (destination ?b ?c))" << endl
        << "                     (truck-at-city ?t ?c)" << endl
        << "                )" << endl;
-  cout << "  :effect ";
-  cout << "(and ";
+  os << "  :effect ";
+  os << "(and ";
   if (truck_load_cost) {
-    cout << "(increase (total-cost) " << truck_load_cost << ")" << endl
+    os << "(increase (total-cost) " << truck_load_cost << ")" << endl
          << "               ";
   }
-  cout << "(box-on-truck ?b ?t)" << endl
+  os << "(box-on-truck ?b ?t)" << endl
        << "               (not (box-at-city ?b ?c))" << endl;
-  cout << "          )" << endl
+  os << "          )" << endl
        << " )" << endl
 
        << " (:action unload-box-from-truck-in-city" << endl
@@ -323,18 +323,18 @@ void LogisticsDomain::printLoadUnload(ostream& os) {
        << "  :precondition (and (box-on-truck ?b ?t)" << endl
        << "                     (truck-at-city ?t ?c)" << endl
        << "                )" << endl;
-  cout << "  :effect ";
-  cout << "(and ";
+  os << "  :effect ";
+  os << "(and ";
   if (truck_unload_cost) {
-    cout << "(increase (total-cost) " << truck_unload_cost << ")" << endl
+    os << "(increase (total-cost) " << truck_unload_cost << ")" << endl
          << "               ";
   }
-  cout << "(box-at-city ?b ?c)" << endl
+  os << "(box-at-city ?b ?c)" << endl
        << "               (not (box-on-truck ?b ?t))" << endl
        << "          )" << endl
        << " )" << endl;
 
-  cout << " (:action load-box-on-plane-in-city" << endl
+  os << " (:action load-box-on-plane-in-city" << endl
        << "  :parameters (?b - box ?p - plane ?c - city)" << endl
        << "  :precondition (and (box-at-city ?b ?c)" << endl
        << "                     (not (destination ?b ?c))" << endl
@@ -343,10 +343,10 @@ void LogisticsDomain::printLoadUnload(ostream& os) {
        << "  :effect "
        << "(and ";
   if (plane_load_cost) {
-    cout << "(increase (total-cost) " << plane_load_cost << ")" << endl
+    os << "(increase (total-cost) " << plane_load_cost << ")" << endl
          << "               ";
   }
-  cout << "(box-on-plane ?b ?p)" << endl
+  os << "(box-on-plane ?b ?p)" << endl
        << "               (not (box-at-city ?b ?c))" << endl
        << "          )" << endl
        << " )" << endl
@@ -356,19 +356,19 @@ void LogisticsDomain::printLoadUnload(ostream& os) {
 			 << "                     (plane-at-city ?p ?c)" << endl
 			 << "                )" << endl
        << "  :effect ";
-  cout << "(and ";
+  os << "(and ";
   if (plane_unload_cost) {
-    cout << "(increase (total-cost) " << plane_unload_cost << ")" << endl
+    os << "(increase (total-cost) " << plane_unload_cost << ")" << endl
          << "               ";
   }
-  cout << "(box-at-city ?b ?c)" << endl
+  os << "(box-at-city ?b ?c)" << endl
        << "               (not (box-on-plane ?b ?p))" << endl
        << "          )" << endl
        << " )" << endl;
 }
 
 void LogisticsDomain::printDriveAction(ostream& os) {
-  cout << " (:action drive-truck" << endl
+  os << " (:action drive-truck" << endl
        << "  :parameters (?t - truck ?src - city ?dst ?w1 ?w2 ?w3 - city)"
        << endl
 		   << "  :precondition (and (truck-at-city ?t ?src)" << endl
@@ -377,16 +377,16 @@ void LogisticsDomain::printDriveAction(ostream& os) {
        << "                     (wrong-drive2 ?src ?w2)" << endl
        << "                     (wrong-drive3 ?src ?w3)" << endl
 			 << "                )" << endl;
-  cout << "  :effect (and ";
+  os << "  :effect (and ";
   if (drive_cost) {
-    cout << "(increase (total-cost) " << drive_cost << ")" << endl
+    os << "(increase (total-cost) " << drive_cost << ")" << endl
          << "               ";
   }
-  cout << "(not (truck-at-city ?t ?src))" << endl
+  os << "(not (truck-at-city ?t ?src))" << endl
        << "                 (probabilistic" << endl
-       << "                   1/15 (truck-at-city ?t ?wrongdst1)" << endl
-       << "                   1/15 (truck-at-city ?t ?wrongdst2)" << endl
-       << "                   1/15 (truck-at-city ?t ?wrongdst3)" << endl
+       << "                   1/15 (truck-at-city ?t ?w1)" << endl
+       << "                   1/15 (truck-at-city ?t ?w2)" << endl
+       << "                   1/15 (truck-at-city ?t ?w3)" << endl
        << "                   4/5  (truck-at-city ?t ?dst)" << endl
        << "                 )" << endl
 		   << "          )" << endl
@@ -394,7 +394,7 @@ void LogisticsDomain::printDriveAction(ostream& os) {
 }
 
 void LogisticsDomain::printFlyAction(ostream& os) {
-  cout << " (:action fly-plane" << endl
+  os << " (:action fly-plane" << endl
        << "  :parameters (?p - plane ?src - city ?dst - city)" << endl
 		   << "  :precondition (and (plane-at-city ?p ?src)" << endl
 			 << "                     (can-fly ?src ?dst)" << endl
@@ -402,10 +402,10 @@ void LogisticsDomain::printFlyAction(ostream& os) {
        << "  :effect "
        << "(and ";
   if (fly_cost) {
-    cout << "(increase (total-cost) " << fly_cost << ")" << endl
+    os << "(increase (total-cost) " << fly_cost << ")" << endl
 	 << "              ";
   }
-  cout << "(not (plane-at-city ?p ?src))" << endl
+  os << "(not (plane-at-city ?p ?src))" << endl
        << "               (plane-at-city ?p ?dst)" << endl
        << "          )" << endl
        << " )" << endl;
