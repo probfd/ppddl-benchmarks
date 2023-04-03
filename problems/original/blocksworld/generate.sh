@@ -3,8 +3,8 @@
 export PATH=../../../probfd-generators/blocksworld/:$PATH
 
 function make-bw {
-   blocksworld -c $2 -C $3 $1 `bwstates -s 2 -n $5` \
-   1> $1.pddl 2> $1-domain.pddl
+   blocksworld -c $2 -C $3 $1 `bwstates -s 2 -n $4` \
+   1> /dev/null 2> $1-domain.pddl
 }
 
 #cmd    pXX  c  C  n
