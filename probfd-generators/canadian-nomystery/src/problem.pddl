@@ -1,6 +1,0 @@
-(define (problem canadian-transport-l6-e9-t1-p2--minP200--maxP200--s1)
-(:domain canadian-transport-l6-e9-t1-p2--minP200--maxP200--s1)
-(:init (at l3) (p-at p0 l0) (p-at p1 l2) (road-status r0 unknown) (road-status r1 unknown) (road-status r2 unknown) (road-status r3 unknown) (road-status r4 unknown) (road-status r5 unknown) (road-status r6 unknown) (road-status r7 unknown) (road-status r8 unknown))
-(:goal (and (p-at p0 l3) (p-at p1 l3)))
-(:metric minimize (total-cost))
-)
