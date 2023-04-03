@@ -1,0 +1,33 @@
+#! /bin/bash
+
+export PATH=../../../probfd-generators/probabilistic/elevators/:$PATH
+
+function make-elevators {
+    elevators $6 $2 $3 $4 $5 0.3333 > $1.pddl
+}
+
+# n = floors, m = positions, e = elevators, c = coins
+
+#cmd           pXX  n  m e c  seed
+make-elevators p01  3  4 2 3 17332
+make-elevators p02  3  5 2 3 15003
+make-elevators p03  3  5 2 4  9142
+make-elevators p04  3  6 2 4 22270
+make-elevators p05  3  6 2 5 21192
+make-elevators p06  3  6 3 5 17938
+make-elevators p07  3  7 3 5 27049
+make-elevators p08  3  7 3 6 24676
+make-elevators p09  3  8 3 6  1096
+make-elevators p10  3  8 3 7  4968
+make-elevators p11  3  8 4 7 21143
+make-elevators p12  3  9 4 7 29838
+make-elevators p13  3  9 4 8 21687
+make-elevators p14  3 10 4 8 25489
+make-elevators p15  3 10 4 9  3382
+make-elevators p16  4  5 4 3 33844
+make-elevators p17  4  6 4 3 47010
+make-elevators p18  4  6 4 4 17133
+make-elevators p19  4  7 4 4  3959
+make-elevators p20  4  7 4 5 46335
+
+rm -f generate.sh~
