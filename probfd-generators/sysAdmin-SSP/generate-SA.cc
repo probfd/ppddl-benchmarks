@@ -63,7 +63,7 @@ void print_domain(std::ostream &out) {
       << "    :effect (and " << endl
       << "      (increase (total-cost) 1)" << endl
       << "      (not (all-updated))" << endl
-      << "      (evaluate comp0)" << endl
+      << "      (evaluate computer0)" << endl
       << "      (rebooted ?c)" << endl
       << "    )" << endl
       << "  )" << endl;
@@ -79,7 +79,7 @@ void print_domain(std::ostream &out) {
     if (i != nodes - 1) {
       out << "      (evaluate computer" << i + 1 << ")" << endl;
     } else {
-      out << "      (update-status comp0)" << endl;
+      out << "      (update-status computer0)" << endl;
     }
     out << "    )" << endl << "  )" << endl;
 
@@ -99,7 +99,7 @@ void print_domain(std::ostream &out) {
     if (i != nodes - 1) {
       out << "      (evaluate computer" << i + 1 << ")" << endl;
     } else {
-      out << "      (update-status comp0)" << endl;
+      out << "      (update-status computer0)" << endl;
     }
     out << "    )" << endl << "  )" << endl;
 
@@ -120,7 +120,7 @@ void print_domain(std::ostream &out) {
       if (i != nodes - 1) {
         out << "      (evaluate computer" << i + 1 << ")" << endl;
       } else {
-        out << "      (update-status comp0)" << endl;
+        out << "      (update-status computer0)" << endl;
       }
       out << "    )" << endl << "  )" << endl;
     }

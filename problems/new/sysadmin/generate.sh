@@ -2,8 +2,6 @@
 
 export PATH=../../../probfd-generators/sysAdmin-SSP/:$PATH
 
-cp ../../../probfd-generators/sysAdmin-SSP/domain.pddl ./
-
 #usage: generate-SA [options]
 #options:
 #  -n n, --nodes=n       number of nodes in the loop
@@ -16,23 +14,26 @@ function make-SA {
    2> $1.pddl 1> $1-domain.pddl
 }
 
-rm -f p*.pddl
-
-#cmd    pXX    n    l  s
-make-SA p01    4    1  1
-make-SA p02    5    2  2
-make-SA p03    6    3  3
-make-SA p04    8    4  4
-make-SA p05   12    6  5
-make-SA p06   16    8  6
-make-SA p07   20   10  7
-make-SA p08   25   12  8
-make-SA p09   30   15  9
-make-SA p10   60   30 10
-make-SA p11  120   60 11
-make-SA p12  240  120 12
-make-SA p13  480  240 13
-make-SA p14  960  480 14
-make-SA p15 1920  960 15
+#cmd    pXX    n    l      s
+make-SA p01    3    1  14123
+make-SA p02    3    2  40127
+make-SA p03    4    3  27051
+make-SA p04    4    5  31353
+make-SA p05    5    7  40384
+make-SA p06    5   11   18445
+make-SA p07    6   13  32510
+make-SA p08    6   17  10930
+make-SA p09    7   19    631
+make-SA p10    7   29  32054
+make-SA p11    8   31  15373
+make-SA p12    8   43  27160
+make-SA p13    9   47  34795
+make-SA p14    9   61  41334
+make-SA p15   10   67  36993
+make-SA p16   10   79  36993
+make-SA p17   11   83  36993
+make-SA p18   11   97  36993
+make-SA p19   12  101  36993
+make-SA p20   12  127  36993
 
 rm -f generate.sh~
