@@ -1,0 +1,13 @@
+original - Original problems from the IPPC '04, '06 and '08, as well as
+simulated pentesting (coresec), problems from probabilistic-parc-printer
+(Trevizan 2017) and resource-constrained probabilistic planning (canadian-*).
+
+budget - Variants of the canadian-* problems where a resource (money, fuel, 
+...) is limited to [100, 120, 140, 160, 180, 200]% of the best-case cost, i.e.
+the optimal cost in the determinization.
+
+horizon - Variants of the original problems (except probabilistic-parc-printer)
+where a finite horizon is considered, fixed to [100, 120, 140, 160, 180, 200]%
+of the minimum possible number of steps until the goal is reached, i.e.
+the optimal plan length in the determinization.
+
