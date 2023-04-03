@@ -195,7 +195,7 @@ main( int argc, char **argv )
       }
       assert( states.size() >= 2 );
       
-      print_domain( std::endl );
+      print_domain( std::cerr );
       print_problem( std::cout, name, size, states[0], states[1] );
       
   } catch (const exception& e) {
