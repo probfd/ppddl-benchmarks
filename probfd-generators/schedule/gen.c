@@ -25,227 +25,227 @@ void print_domain() {
   int i, j;
   int cur_prob;
 
-  fprintf(stdout, "(define (domain %s-dom)\n", gproblem_name);
-  fprintf(stdout, " (:requirements :probabilistic-effects "
+  fprintf(stderr, "(define (domain %s-dom)\n", gproblem_name);
+  fprintf(stderr, " (:requirements :probabilistic-effects "
                   ":negative-preconditions :typing)\n");
-  fprintf(stdout, " (:types class packet timestep phase)\n");
+  fprintf(stderr, " (:types class packet timestep phase)\n");
 
   /* constants printing */
-  fprintf(stdout, " (:constants \n");
-  fprintf(stdout, "    ");
+  fprintf(stderr, " (:constants \n");
+  fprintf(stderr, "    ");
   for (i = 0; i < gnum_classes; i++) {
-    fprintf(stdout, "%c%d ", 'C', i);
+    fprintf(stderr, "%c%d ", 'C', i);
   }
-  fprintf(stdout, "- class\n");
-  fprintf(stdout, "    ");
+  fprintf(stderr, "- class\n");
+  fprintf(stderr, "    ");
   for (i = 0; i < gnum_units + 1; i++) {
-    fprintf(stdout, "%c%d ", 'U', i);
+    fprintf(stderr, "%c%d ", 'U', i);
   }
-  fprintf(stdout, "- timestep\n");
-  fprintf(stdout, "    ");
+  fprintf(stderr, "- timestep\n");
+  fprintf(stderr, "    ");
   for (i = 0; i < gnum_packets + 1; i++) {
-    fprintf(stdout, "%c%d ", 'P', i);
+    fprintf(stderr, "%c%d ", 'P', i);
   }
-  fprintf(stdout, "- packet\n");
-  fprintf(stdout, "    Arrivals-and-updating Cleanup-and-service - phase\n");
-  fprintf(stdout, " )\n");
+  fprintf(stderr, "- packet\n");
+  fprintf(stderr, "    Arrivals-and-updating Cleanup-and-service - phase\n");
+  fprintf(stderr, " )\n");
 
   /* predciates definition printing */
-  fprintf(stdout, " (:predicates\n");
-  fprintf(stdout, "   (current-phase ?s - phase)\n");
-  fprintf(stdout, "   (packet-class ?p - packet ?c - class)\n");
-  fprintf(stdout, "   (time-to-live ?p - packet ?t - timestep)\n");
-  fprintf(stdout, "   (available ?p - packet)\n");
-  fprintf(stdout, "   (current-timestep ?t - timestep)\n");
-  fprintf(stdout, "   (next-timestep ?t0 ?t1 - timestep)\n");
-  fprintf(stdout, "   (need-to-process-arrivals ?c - class)\n");
-  fprintf(stdout, "   (served ?c - class)\n");
-  fprintf(stdout, "   (alive)\n");
-  fprintf(stdout, " )\n");
+  fprintf(stderr, " (:predicates\n");
+  fprintf(stderr, "   (current-phase ?s - phase)\n");
+  fprintf(stderr, "   (packet-class ?p - packet ?c - class)\n");
+  fprintf(stderr, "   (time-to-live ?p - packet ?t - timestep)\n");
+  fprintf(stderr, "   (available ?p - packet)\n");
+  fprintf(stderr, "   (current-timestep ?t - timestep)\n");
+  fprintf(stderr, "   (next-timestep ?t0 ?t1 - timestep)\n");
+  fprintf(stderr, "   (need-to-process-arrivals ?c - class)\n");
+  fprintf(stderr, "   (served ?c - class)\n");
+  fprintf(stderr, "   (alive)\n");
+  fprintf(stderr, " )\n");
 
   /* action definition printing, changes with parameters */
-  fprintf(stdout, " (:action process-arrivals-C0\n");
-  fprintf(stdout, "  :parameters (?arriving-packet - packet ?t - timestep)\n");
-  fprintf(stdout, "  :precondition (and\n");
-  fprintf(stdout,
+  fprintf(stderr, " (:action process-arrivals-C0\n");
+  fprintf(stderr, "  :parameters (?arriving-packet - packet ?t - timestep)\n");
+  fprintf(stderr, "  :precondition (and\n");
+  fprintf(stderr,
           "                    (current-phase Arrivals-and-updating)\n");
-  fprintf(stdout, "                    (available ?arriving-packet)\n");
-  fprintf(stdout, "                    (need-to-process-arrivals C0)\n");
-  fprintf(stdout, "                    (current-timestep ?t)\n");
-  fprintf(stdout, "                )\n");
-  fprintf(stdout, "  :effect (and\n");
-  fprintf(stdout, "              (not (need-to-process-arrivals C0))\n");
-  fprintf(stdout, "              (probabilistic %d/1000\n", gnum_prob_c0);
+  fprintf(stderr, "                    (available ?arriving-packet)\n");
+  fprintf(stderr, "                    (need-to-process-arrivals C0)\n");
+  fprintf(stderr, "                    (current-timestep ?t)\n");
+  fprintf(stderr, "                )\n");
+  fprintf(stderr, "  :effect (and\n");
+  fprintf(stderr, "              (not (need-to-process-arrivals C0))\n");
+  fprintf(stderr, "              (probabilistic %d/1000\n", gnum_prob_c0);
   fprintf(
-      stdout,
+      stderr,
       "                            (and (not (available ?arriving-packet))\n");
   fprintf(
-      stdout,
+      stderr,
       "                                 (packet-class ?arriving-packet C0)\n");
   fprintf(
-      stdout,
+      stderr,
       "                                 (time-to-live ?arriving-packet ?t)\n");
-  fprintf(stdout, "                            )\n");
-  fprintf(stdout, "              )\n");
-  fprintf(stdout, "              (increase (total-cost) 1)\n");
-  fprintf(stdout, "          )\n");
-  fprintf(stdout, " )\n");
+  fprintf(stderr, "                            )\n");
+  fprintf(stderr, "              )\n");
+  fprintf(stderr, "              (increase (total-cost) 1)\n");
+  fprintf(stderr, "          )\n");
+  fprintf(stderr, " )\n");
 
   if (gnum_classes != 1) {
-    fprintf(stdout, " (:action process-arrivals\n");
-    fprintf(stdout, "  :parameters (?arriving-packet - packet ?c - class)\n");
-    fprintf(stdout, "  :precondition (and\n");
-    fprintf(stdout, "                    (not (= ?c C0))\n");
-    fprintf(stdout,
+    fprintf(stderr, " (:action process-arrivals\n");
+    fprintf(stderr, "  :parameters (?arriving-packet - packet ?c - class)\n");
+    fprintf(stderr, "  :precondition (and\n");
+    fprintf(stderr, "                    (not (= ?c C0))\n");
+    fprintf(stderr,
             "                    (current-phase Arrivals-and-updating)\n");
-    fprintf(stdout, "                    (available ?arriving-packet)\n");
-    fprintf(stdout, "                    (need-to-process-arrivals ?c))\n");
-    fprintf(stdout, "  :effect (and\n");
-    fprintf(stdout, "             (not (need-to-process-arrivals ?c))\n");
+    fprintf(stderr, "                    (available ?arriving-packet)\n");
+    fprintf(stderr, "                    (need-to-process-arrivals ?c))\n");
+    fprintf(stderr, "  :effect (and\n");
+    fprintf(stderr, "             (not (need-to-process-arrivals ?c))\n");
 
     if (gnum_classes > 2) {
-      fprintf(stdout, "             (probabilistic 110/%d\n",
+      fprintf(stderr, "             (probabilistic 110/%d\n",
               100 * (gnum_classes - 1));
-      fprintf(stdout, "                              (and (not (available "
+      fprintf(stderr, "                              (and (not (available "
                       "?arriving-packet))\n");
-      fprintf(stdout, "                                   (packet-class "
+      fprintf(stderr, "                                   (packet-class "
                       "?arriving-packet ?c)\n");
-      fprintf(stdout, "                                   (time-to-live "
+      fprintf(stderr, "                                   (time-to-live "
                       "?arriving-packet ?t)\n");
-      fprintf(stdout, "                              )\n");
-      fprintf(stdout, "             )\n");
+      fprintf(stderr, "                              )\n");
+      fprintf(stderr, "             )\n");
     } else if (gnum_classes == 2) {
-      fprintf(stdout, "             (not (available ?arriving-packet))\n");
-      fprintf(stdout, "             (packet-class ?arriving-packet ?c)\n");
-      fprintf(stdout, "             (time-to-live ?arriving-packet ?t)\n");
+      fprintf(stderr, "             (not (available ?arriving-packet))\n");
+      fprintf(stderr, "             (packet-class ?arriving-packet ?c)\n");
+      fprintf(stderr, "             (time-to-live ?arriving-packet ?t)\n");
     }
-    fprintf(stdout, "             (increase (total-cost) 1)\n");
-    fprintf(stdout, "          )\n");
-    fprintf(stdout, " )\n");
+    fprintf(stderr, "             (increase (total-cost) 1)\n");
+    fprintf(stderr, "          )\n");
+    fprintf(stderr, " )\n");
   }
 
-  fprintf(stdout, " (:action time-update\n");
-  fprintf(stdout, " :parameters (?t0 ?t1 - timestep)\n");
-  fprintf(stdout, " :precondition (and\n");
-  fprintf(stdout, "                   (current-phase Arrivals-and-updating)\n");
-  fprintf(stdout, "                   (current-timestep ?t0)\n");
-  fprintf(stdout, "                   (next-timestep ?t0 ?t1)\n");
+  fprintf(stderr, " (:action time-update\n");
+  fprintf(stderr, " :parameters (?t0 ?t1 - timestep)\n");
+  fprintf(stderr, " :precondition (and\n");
+  fprintf(stderr, "                   (current-phase Arrivals-and-updating)\n");
+  fprintf(stderr, "                   (current-timestep ?t0)\n");
+  fprintf(stderr, "                   (next-timestep ?t0 ?t1)\n");
   for (i = 0; i < gnum_classes; i++) {
-    fprintf(stdout, "                   (not (need-to-process-arrivals C%d))\n",
+    fprintf(stderr, "                   (not (need-to-process-arrivals C%d))\n",
             i);
   }
-  fprintf(stdout, "               )\n");
-  fprintf(stdout, " :effect (and \n");
-  fprintf(stdout, "            (not (current-phase Arrivals-and-updating))\n");
-  fprintf(stdout, "            (current-phase Cleanup-and-service)\n");
-  fprintf(stdout, "            (not (current-timestep ?t0))\n");
-  fprintf(stdout, "            (current-timestep ?t1)\n");
-  fprintf(stdout, "            (increase (total-cost) 1)\n");
-  fprintf(stdout, "         )\n");
-  fprintf(stdout, " )\n");
+  fprintf(stderr, "               )\n");
+  fprintf(stderr, " :effect (and \n");
+  fprintf(stderr, "            (not (current-phase Arrivals-and-updating))\n");
+  fprintf(stderr, "            (current-phase Cleanup-and-service)\n");
+  fprintf(stderr, "            (not (current-timestep ?t0))\n");
+  fprintf(stderr, "            (current-timestep ?t1)\n");
+  fprintf(stderr, "            (increase (total-cost) 1)\n");
+  fprintf(stderr, "         )\n");
+  fprintf(stderr, " )\n");
 
   cur_prob = 1;
 
   for (i = 0; i != gnum_classes; ++i) {
-    fprintf(stdout, " (:action reclaim-packet-C%d\n", i);
-    fprintf(stdout, "  :parameters (?p - packet ?t - timestep)\n");
-    fprintf(stdout, "  :precondition (and\n");
-    fprintf(stdout,
+    fprintf(stderr, " (:action reclaim-packet-C%d\n", i);
+    fprintf(stderr, "  :parameters (?p - packet ?t - timestep)\n");
+    fprintf(stderr, "  :precondition (and\n");
+    fprintf(stderr,
             "                    (current-phase Cleanup-and-service)\n");
-    fprintf(stdout, "                    (packet-class ?p C%d)\n", i);
-    fprintf(stdout, "                    (time-to-live ?p ?t)\n");
-    fprintf(stdout, "                )\n");
-    fprintf(stdout, "  :effect (and\n");
-    fprintf(stdout, "              (not (time-to-live ?p ?t))\n");
-    fprintf(stdout, "              (not (packet-class ?p C%d))\n", i);
-    fprintf(stdout, "              (available ?p)\n");
+    fprintf(stderr, "                    (packet-class ?p C%d)\n", i);
+    fprintf(stderr, "                    (time-to-live ?p ?t)\n");
+    fprintf(stderr, "                )\n");
+    fprintf(stderr, "  :effect (and\n");
+    fprintf(stderr, "              (not (time-to-live ?p ?t))\n");
+    fprintf(stderr, "              (not (packet-class ?p C%d))\n", i);
+    fprintf(stderr, "              (available ?p)\n");
     if (i == 0) {
-      fprintf(stdout, "              (probabilistic 7/10 (not (alive)))\n");
+      fprintf(stderr, "              (probabilistic 7/10 (not (alive)))\n");
     } else {
-      fprintf(stdout, "              (probabilistic %d/200 (not (alive)))\n",
+      fprintf(stderr, "              (probabilistic %d/200 (not (alive)))\n",
               (cur_prob > 10) ? 10 : cur_prob);
       cur_prob = cur_prob * 2;
     }
-    fprintf(stdout, "              (increase (total-cost) 1)\n");
-    fprintf(stdout, "          )\n");
-    fprintf(stdout, " )\n");
+    fprintf(stderr, "              (increase (total-cost) 1)\n");
+    fprintf(stderr, "          )\n");
+    fprintf(stderr, " )\n");
   }
 
-  fprintf(stdout, " (:action packet-serve\n");
-  fprintf(stdout, "  :parameters (?p - packet ?c - class ?t - timestep)\n");
-  fprintf(stdout, "  :precondition (and\n");
-  fprintf(stdout, "                    (current-phase Cleanup-and-service)\n");
-  fprintf(stdout, "                    (packet-class ?p ?c)\n");
-  fprintf(stdout, "                    (current-timestep ?t)\n");
+  fprintf(stderr, " (:action packet-serve\n");
+  fprintf(stderr, "  :parameters (?p - packet ?c - class ?t - timestep)\n");
+  fprintf(stderr, "  :precondition (and\n");
+  fprintf(stderr, "                    (current-phase Cleanup-and-service)\n");
+  fprintf(stderr, "                    (packet-class ?p ?c)\n");
+  fprintf(stderr, "                    (current-timestep ?t)\n");
   for (i = 0; i != gnum_packets; ++i) {
-    fprintf(stdout, "                    (not (time-to-live P%d ?t))\n", i);
+    fprintf(stderr, "                    (not (time-to-live P%d ?t))\n", i);
   }
-  fprintf(stdout, "                )\n");
-  fprintf(stdout, "  :effect (and\n");
+  fprintf(stderr, "                )\n");
+  fprintf(stderr, "  :effect (and\n");
   fprintf(
-      stdout,
+      stderr,
       "              (forall (?c1 - class) (need-to-process-arrivals ?c1))\n");
   fprintf(
-      stdout,
+      stderr,
       "              (forall (?u - timestep) (not (time-to-live ?p ?u)))\n");
-  fprintf(stdout, "              (not (current-phase Cleanup-and-service))\n");
-  fprintf(stdout, "              (current-phase Arrivals-and-updating)\n");
-  fprintf(stdout, "              (served ?c)\n");
-  fprintf(stdout, "              (not (packet-class ?p ?c))\n");
-  fprintf(stdout, "              (available ?p)\n");
-  fprintf(stdout, "              (increase (total-cost) 1)\n");
-  fprintf(stdout, "          )\n");
-  fprintf(stdout, " )\n");
+  fprintf(stderr, "              (not (current-phase Cleanup-and-service))\n");
+  fprintf(stderr, "              (current-phase Arrivals-and-updating)\n");
+  fprintf(stderr, "              (served ?c)\n");
+  fprintf(stderr, "              (not (packet-class ?p ?c))\n");
+  fprintf(stderr, "              (available ?p)\n");
+  fprintf(stderr, "              (increase (total-cost) 1)\n");
+  fprintf(stderr, "          )\n");
+  fprintf(stderr, " )\n");
 
-  fprintf(stdout, " (:action serve-nothing\n");
-  fprintf(stdout, "  :parameters (?t - timestep)\n");
-  fprintf(stdout, "  :precondition (and\n");
-  fprintf(stdout, "                    (current-phase Cleanup-and-service)\n");
-  fprintf(stdout, "                    (current-timestep ?t)\n");
+  fprintf(stderr, " (:action serve-nothing\n");
+  fprintf(stderr, "  :parameters (?t - timestep)\n");
+  fprintf(stderr, "  :precondition (and\n");
+  fprintf(stderr, "                    (current-phase Cleanup-and-service)\n");
+  fprintf(stderr, "                    (current-timestep ?t)\n");
   for (i = 0; i != gnum_packets; ++i) {
-    fprintf(stdout, "                    (not (time-to-live P%d ?t))\n", i);
+    fprintf(stderr, "                    (not (time-to-live P%d ?t))\n", i);
   }
-  fprintf(stdout, "                )\n");
-  fprintf(stdout, "  :effect (and    \n");
+  fprintf(stderr, "                )\n");
+  fprintf(stderr, "  :effect (and    \n");
   fprintf(
-      stdout,
+      stderr,
       "              (forall (?c1 - class) (need-to-process-arrivals ?c1))\n");
-  fprintf(stdout, "              (not (current-phase Cleanup-and-service))\n");
-  fprintf(stdout, "              (current-phase Arrivals-and-updating)\n");
-  fprintf(stdout, "              (increase (total-cost) 1)\n");
-  fprintf(stdout, "          )\n");
-  fprintf(stdout, " )\n");
-  fprintf(stdout, ")\n");
+  fprintf(stderr, "              (not (current-phase Cleanup-and-service))\n");
+  fprintf(stderr, "              (current-phase Arrivals-and-updating)\n");
+  fprintf(stderr, "              (increase (total-cost) 1)\n");
+  fprintf(stderr, "          )\n");
+  fprintf(stderr, " )\n");
+  fprintf(stderr, ")\n");
 }
 
 void print_problem() {
   int i, j;
 
-  fprintf(stderr, "(define (problem %s)\n", gproblem_name);
-  fprintf(stderr, "  (:domain %s-dom)\n", gproblem_name);
-  fprintf(stderr, "  (:objects )\n");
-  fprintf(stderr, "  (:init \n");
-  fprintf(stderr, "         (alive)\n");
-  fprintf(stderr, "         (current-phase Arrivals-and-updating)\n");
-  fprintf(stderr, "         (current-timestep U0)\n");
+  fprintf(stdout, "(define (problem %s)\n", gproblem_name);
+  fprintf(stdout, "  (:domain %s-dom)\n", gproblem_name);
+  fprintf(stdout, "  (:objects )\n");
+  fprintf(stdout, "  (:init \n");
+  fprintf(stdout, "         (alive)\n");
+  fprintf(stdout, "         (current-phase Arrivals-and-updating)\n");
+  fprintf(stdout, "         (current-timestep U0)\n");
   for (i = 0; i < gnum_classes; i++)
-    fprintf(stderr, "         (need-to-process-arrivals C%d)\n", i);
+    fprintf(stdout, "         (need-to-process-arrivals C%d)\n", i);
   for (i = 0; i < gnum_packets; i++)
-    fprintf(stderr, "         (available P%d)\n", i);
+    fprintf(stdout, "         (available P%d)\n", i);
   for (i = 0; i < gnum_units + 1; i++) {
-    fprintf(stderr, "         (next-timestep U%d U%d)\n", i,
+    fprintf(stdout, "         (next-timestep U%d U%d)\n", i,
             (i + 1) % (gnum_units + 1));
   }
-  fprintf(stderr, "  )\n");
+  fprintf(stdout, "  )\n");
 
-  fprintf(stderr, "  (:goal (and\n");
-  fprintf(stderr, "      (alive)\n");
+  fprintf(stdout, "  (:goal (and\n");
+  fprintf(stdout, "      (alive)\n");
   for (i = 0; i < gnum_classes; i++) {
-    fprintf(stderr, "      (served C%d)\n", i);
+    fprintf(stdout, "      (served C%d)\n", i);
   }
-  fprintf(stderr, "  ))\n");
-  fprintf(stderr, "  (:metric minimize (total-cost))\n");
-  fprintf(stderr, ")\n");
+  fprintf(stdout, "  ))\n");
+  fprintf(stdout, "  (:metric minimize (total-cost))\n");
+  fprintf(stdout, ")\n");
 }
 
 int process_command_line(int argc, char *argv[])
@@ -276,7 +276,7 @@ int process_command_line(int argc, char *argv[])
           break;
 
         default:
-          fprintf(stdout, "\nschedule: unknown option: %c entered\n\n", option);
+          fprintf(stderr, "\nschedule: unknown option: %c entered\n\n", option);
           return 0;
         }
       } else {
@@ -294,12 +294,12 @@ int main(int argc, char *argv[]) {
 
   /* read in command arguments */
   if (!process_command_line(argc, argv)) {
-    fprintf(stdout, "example: schedule -c 2 -u 2 -l 1000\n");
+    fprintf(stderr, "example: schedule -c 2 -u 2 -l 1000\n");
     exit(1);
   }
 
   if (gnum_plan_length < 15) {
-    fprintf(stdout, "increase plan length to more than 15");
+    fprintf(stderr, "increase plan length to more than 15");
     exit(2);
   }
 

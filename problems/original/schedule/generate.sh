@@ -6,7 +6,7 @@ export PATH=../../../probfd-generators/schedule/:$PATH
 
 function make-s {
     schedule -c $2 -u $3 -l $4 -n $1 \
-   2> $1.pddl 1> $1-domain.pddl
+   1> $1.pddl 2> $1-domain.pddl
 }
 
 rm -f p*.pddl

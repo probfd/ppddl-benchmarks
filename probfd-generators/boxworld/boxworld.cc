@@ -519,8 +519,6 @@ void usage(char *name)
     blank[i] = ' ';
   blank[blank_len] = 0;
   cerr << "usage: " << name << " [-h]" << endl
-       << blank << "[-nd]" << endl
-       << blank << "[-np]" << endl
        << blank << "[-b box-count]" << endl
        << blank << "[-c city-count]" << endl
        << blank << "[-dc drive-cost]" << endl
@@ -547,19 +545,11 @@ int main(int argc, char **argv) {
   int plane_unload_cost = 0;
   const char* domain_name = "boxworld";
   const char* problem_name = "boxworld";
-  bool domain = true;
-  bool problem = true;
 
   for (int i=1; i<argc; i++) {
 		if (!strcmp(argv[i], "-h")) {
 		    usage(*argv);
 		    return 1;
-		}
-    if (!strcmp(argv[i], "-nd")) {
-		    domain = false;
-		}
-    if (!strcmp(argv[i], "-np")) {
-		    problem = false;
 		}
     if (!strcmp(argv[i], "-pn")) {
       if (i==argc-1) {
@@ -681,12 +671,8 @@ int main(int argc, char **argv) {
        << ";; http://www.cs.rutgers.edu/~jasmuth/boxworld.tar.gz" << endl
        << ";; by John Asmuth (jasmuth@cs.rutgers.edu)" << endl << endl;
 
-  if (domain) {
-  ld.printPPDDL(cout);
-  }
-  if (problem) {
+  ld.printPPDDL(cerr);
   lp.printPPDDL(cout);
-  }
 
   for (int i=0; i<city_count; i++)
     delete c[i];
