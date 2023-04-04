@@ -20,7 +20,7 @@ make-SA p02    3    2  40127
 make-SA p03    4    3  27051
 make-SA p04    4    5  31353
 make-SA p05    5    7  40384
-make-SA p06    5   11   18445
+make-SA p06    5   11  18445
 make-SA p07    6   13  32510
 make-SA p08    6   17  10930
 make-SA p09    7   19    631
@@ -30,10 +30,10 @@ make-SA p12    8   43  27160
 make-SA p13    9   47  34795
 make-SA p14    9   61  41334
 make-SA p15   10   67  36993
-make-SA p16   10   79  36993
-make-SA p17   11   83  36993
-make-SA p18   11   97  36993
-make-SA p19   12  101  36993
-make-SA p20   12  127  36993
+make-SA p16   10   79  49847
+make-SA p17   11   83  32952
+make-SA p18   11   97  695
+make-SA p19   12  101  24043
+make-SA p20   12  127  49748
 
 rm -f generate.sh~
