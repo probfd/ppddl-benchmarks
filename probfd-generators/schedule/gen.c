@@ -9,15 +9,13 @@
 #include <time.h>
 #include <unistd.h>
 
-#define MAX_PREDICATES 10
-#define MAX_ARITY 5
-
 int gnum_classes = 2;
 int gnum_units = 2;
 int gnum_plan_length = 1000;
 int gnum_prob_c0 = 3;
 
 int gnum_packets;
+int gnum_add_packages = 0;
 
 char gproblem_name[256];
 
@@ -93,13 +91,15 @@ void print_domain() {
 
   if (gnum_classes != 1) {
     fprintf(stderr, " (:action process-arrivals\n");
-    fprintf(stderr, "  :parameters (?arriving-packet - packet ?c - class)\n");
+    fprintf(stderr, "  :parameters (?arriving-packet - packet ?c - class ?t - timestep)\n");
     fprintf(stderr, "  :precondition (and\n");
     fprintf(stderr, "                    (not (= ?c C0))\n");
     fprintf(stderr,
             "                    (current-phase Arrivals-and-updating)\n");
     fprintf(stderr, "                    (available ?arriving-packet)\n");
-    fprintf(stderr, "                    (need-to-process-arrivals ?c))\n");
+    fprintf(stderr, "                    (need-to-process-arrivals ?c)\n");
+    fprintf(stderr, "                    (current-timestep ?t)\n");
+    fprintf(stderr, "            )\n");
     fprintf(stderr, "  :effect (and\n");
     fprintf(stderr, "             (not (need-to-process-arrivals ?c))\n");
 
@@ -274,6 +274,9 @@ int process_command_line(int argc, char *argv[])
         case 'n':
           sscanf(*argv, "%s", gproblem_name);
           break;
+        case 'p':
+          sscanf(*argv, "%d", &gnum_add_packages);
+          break;
 
         default:
           fprintf(stderr, "\nschedule: unknown option: %c entered\n\n", option);
@@ -294,7 +297,7 @@ int main(int argc, char *argv[]) {
 
   /* read in command arguments */
   if (!process_command_line(argc, argv)) {
-    fprintf(stderr, "example: schedule -c 2 -u 2 -l 1000\n");
+    fprintf(stderr, "example: schedule -c 2 -u 2 -l 1000 -p 0\n");
     exit(1);
   }
 
@@ -303,7 +306,7 @@ int main(int argc, char *argv[]) {
     exit(2);
   }
 
-  gnum_packets = gnum_classes + gnum_classes * gnum_units;
+  gnum_packets = gnum_classes + gnum_add_packages;
 
   gnum_prob_c0 =
       (int)((float)1000 *

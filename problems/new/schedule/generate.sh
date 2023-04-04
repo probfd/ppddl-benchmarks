@@ -2,36 +2,30 @@
 
 export PATH=../../../probfd-generators/schedule/:$PATH
 
-# example: schedule -c 2 -u 2 -l 1000
+# example: schedule -c 2 -u 2 -l 1000 -p 2
 
 function make-s {
-    schedule -c $2 -u $3 -l $4 -n $1 \
+    schedule -c $2 -u $3 -l $4 -n $1 -p $5 \
    1> $1.pddl 2> $1-domain.pddl
 }
 
 rm -f p*.pddl
 
-#cmd   pXX  c  u    l
-make-s p01  1  2   40
-make-s p02  1  3   60
-make-s p03  1  4   80
-make-s p04  1  5  100
-make-s p05  1  6  150
-make-s p06  1  7  200
-make-s p07  1  8  500
-make-s p08  2  2   40
-make-s p09  2  3   60
-make-s p10  2  4   80
-make-s p11  2  5  100
-make-s p12  2  6  150
-make-s p13  2  7  200
-make-s p14  2  8  500
-make-s p15  3  2   40
-make-s p16  3  3   60
-make-s p17  3  4   80
-make-s p18  3  5  100
-make-s p19  3  6  150
-make-s p20  3  7  200
-make-s p21  3  8  500
+#cmd   pXX  c  u    l p
+make-s p01  1 10   50 2
+make-s p02  1 15  100 3
+make-s p03  1 20  150 4
+make-s p04  1 25  200 5
+make-s p05  1 30  250 6
+make-s p06  2  2   50 2
+make-s p07  2  3   60 3
+make-s p08  2  4   70 3
+make-s p09  2  5   80 4
+make-s p10  2  6   90 4
+make-s p11  3  3   40 2
+make-s p12  3  4   50 2
+make-s p13  3  5   60 3
+make-s p14  3  6   70 3
+make-s p15  3  7   80 4
 
 rm -f generate.sh~

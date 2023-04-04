@@ -5,7 +5,7 @@ export PATH=../../../probfd-generators/schedule/:$PATH
 # example: schedule -c 2 -u 2 -l 1000
 
 function make-s {
-    schedule -c $2 -u $3 -l $4 -n $1 \
+    schedule -c $2 -u $3 -l $4 -n $1 -p $(expr $2 + $2 \* $3)  \
    1> $1.pddl 2> $1-domain.pddl
 }
 
