@@ -13,7 +13,6 @@
 )
 (:init
 		(Uninitialized)
-		(= (total-cost) 0)
 		(Oppositeside Front Back)
 		(Oppositeside Back Front)
 		(Location dummy-sheet Some_Finisher_Tray)
@@ -76,7 +75,7 @@
 		(Stackedin sheet3 Finisher1_Tray)
 		(Stackedin sheet4 Finisher1_Tray))
 )
-;;(:metric minimize (total-cost))
+(:metric minimize (total-cost))
 )
 
 
