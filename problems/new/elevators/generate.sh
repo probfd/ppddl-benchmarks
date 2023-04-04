@@ -1,6 +1,8 @@
 #! /bin/bash
 
-export PATH=../../../probfd-generators/probabilistic/elevators/:$PATH
+export PATH=../../../probfd-generators/elevators/:$PATH
+
+cp ../../../probfd-generators/elevators/domain.pddl ./domain.pddl
 
 function make-elevators {
     elevators $6 $2 $3 $4 $5 0.3333 > $1.pddl

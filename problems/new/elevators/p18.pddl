@@ -1,0 +1,6 @@
+(define (problem elev_4_6_4_4_17133)
+  (:domain elevators)
+  (:objects f2 f3 f4 - floor p2 p3 p4 p5 p6 - pos e1 e2 e3 e4 - elevator c1 c2 c3 c4 - coin)
+  (:init (at f1 p1) (dec_f f2 f1) (dec_f f3 f2) (dec_f f4 f3) (dec_p p2 p1) (dec_p p3 p2) (dec_p p4 p3) (dec_p p5 p4) (dec_p p6 p5) (shaft e1 p3) (in e1 f4) (shaft e2 p6) (in e2 f4) (shaft e3 p4) (in e3 f2) (shaft e4 p1) (in e4 f2) (coin-at c1 f4 p3) (coin-at c2 f1 p5) (coin-at c3 f1 p3) (coin-at c4 f3 p1) (gate f2 p4) (gate f3 p4) (gate f3 p5) (gate f3 p6) (gate f4 p2) (gate f4 p3))
+  (:goal (and (have c1) (have c2) (have c3) (have c4)))
+)
