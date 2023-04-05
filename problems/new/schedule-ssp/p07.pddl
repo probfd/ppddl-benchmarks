@@ -13,8 +13,7 @@
          (available P4)
          (next-timestep U0 U1)
          (next-timestep U1 U2)
-         (next-timestep U2 U3)
-         (next-timestep U3 U0)
+         (next-timestep U2 U0)
   )
   (:goal (and
       (served C0)

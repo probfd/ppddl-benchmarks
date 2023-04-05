@@ -16,9 +16,7 @@
          (next-timestep U1 U2)
          (next-timestep U2 U3)
          (next-timestep U3 U4)
-         (next-timestep U4 U5)
-         (next-timestep U5 U6)
-         (next-timestep U6 U0)
+         (next-timestep U4 U0)
   )
   (:goal (and
       (served C0)

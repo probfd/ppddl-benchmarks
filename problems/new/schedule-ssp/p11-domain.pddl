@@ -2,9 +2,9 @@
  (:requirements :probabilistic-effects :negative-preconditions :typing)
  (:types class packet timestep phase)
  (:constants 
-    C0 C1 C2 - class
-    U0 U1 U2 U3 - timestep
-    P0 P1 P2 P3 P4 P5 - packet
+    C0 C1 - class
+    U0 U1 U2 U3 U4 U5 - timestep
+    P0 P1 P2 P3 P4 P5 P6 - packet
     Arrivals-and-updating Cleanup-and-service - phase
  )
  (:predicates
@@ -27,7 +27,7 @@
                 )
   :effect (and
               (not (need-to-process-arrivals C0))
-              (probabilistic 166/1000
+              (probabilistic 53/1000
                             (and (not (available ?arriving-packet))
                                  (packet-class ?arriving-packet C0)
                                  (time-to-live ?arriving-packet ?t)
@@ -47,12 +47,9 @@
             )
   :effect (and
              (not (need-to-process-arrivals ?c))
-             (probabilistic 110/200
-                              (and (not (available ?arriving-packet))
-                                   (packet-class ?arriving-packet ?c)
-                                   (time-to-live ?arriving-packet ?t)
-                              )
-             )
+             (not (available ?arriving-packet))
+             (packet-class ?arriving-packet ?c)
+             (time-to-live ?arriving-packet ?t)
              (increase (total-cost) 1)
           )
  )
@@ -64,7 +61,6 @@
                    (next-timestep ?t0 ?t1)
                    (not (need-to-process-arrivals C0))
                    (not (need-to-process-arrivals C1))
-                   (not (need-to-process-arrivals C2))
                )
  :effect (and 
             (not (current-phase Arrivals-and-updating))
@@ -102,20 +98,6 @@
               (increase (total-cost) 5)
           )
  )
- (:action reclaim-packet-C2
-  :parameters (?p - packet ?t - timestep)
-  :precondition (and
-                    (current-phase Cleanup-and-service)
-                    (packet-class ?p C2)
-                    (time-to-live ?p ?t)
-                )
-  :effect (and
-              (not (time-to-live ?p ?t))
-              (not (packet-class ?p C2))
-              (available ?p)
-              (increase (total-cost) 5)
-          )
- )
  (:action packet-serve
   :parameters (?p - packet ?c - class ?t - timestep)
   :precondition (and
@@ -127,6 +109,7 @@
                     (not (time-to-live P2 ?t))
                     (not (time-to-live P3 ?t))
                     (not (time-to-live P4 ?t))
+                    (not (time-to-live P5 ?t))
                 )
   :effect (and
               (forall (?c1 - class) (need-to-process-arrivals ?c1))
@@ -149,6 +132,7 @@
                     (not (time-to-live P2 ?t))
                     (not (time-to-live P3 ?t))
                     (not (time-to-live P4 ?t))
+                    (not (time-to-live P5 ?t))
                 )
   :effect (and    
               (forall (?c1 - class) (need-to-process-arrivals ?c1))

@@ -3,8 +3,8 @@
  (:types class packet timestep phase)
  (:constants 
     C0 C1 - class
-    U0 U1 U2 U3 U4 U5 - timestep
-    P0 P1 P2 P3 P4 P5 P6 - packet
+    U0 U1 U2 U3 U4 - timestep
+    P0 P1 P2 P3 P4 P5 - packet
     Arrivals-and-updating Cleanup-and-service - phase
  )
  (:predicates
@@ -27,7 +27,7 @@
                 )
   :effect (and
               (not (need-to-process-arrivals C0))
-              (probabilistic 53/1000
+              (probabilistic 61/1000
                             (and (not (available ?arriving-packet))
                                  (packet-class ?arriving-packet C0)
                                  (time-to-live ?arriving-packet ?t)
@@ -109,7 +109,6 @@
                     (not (time-to-live P2 ?t))
                     (not (time-to-live P3 ?t))
                     (not (time-to-live P4 ?t))
-                    (not (time-to-live P5 ?t))
                 )
   :effect (and
               (forall (?c1 - class) (need-to-process-arrivals ?c1))
@@ -132,7 +131,6 @@
                     (not (time-to-live P2 ?t))
                     (not (time-to-live P3 ?t))
                     (not (time-to-live P4 ?t))
-                    (not (time-to-live P5 ?t))
                 )
   :effect (and    
               (forall (?c1 - class) (need-to-process-arrivals ?c1))
