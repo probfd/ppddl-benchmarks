@@ -3,7 +3,7 @@
  (:types class packet timestep phase)
  (:constants 
     C0 - class
-    U0 U1 U2 U3 U4 U5 U6 U7 U8 U9 U10 U11 U12 U13 U14 U15 - timestep
+    U0 U1 U2 U3 U4 U5 U6 U7 U8 U9 U10 U11 U12 U13 U14 U15 U16 U17 U18 U19 U20 - timestep
     P0 P1 P2 P3 P4 - packet
     Arrivals-and-updating Cleanup-and-service - phase
  )

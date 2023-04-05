@@ -24,7 +24,12 @@
          (next-timestep U12 U13)
          (next-timestep U13 U14)
          (next-timestep U14 U15)
-         (next-timestep U15 U0)
+         (next-timestep U15 U16)
+         (next-timestep U16 U17)
+         (next-timestep U17 U18)
+         (next-timestep U18 U19)
+         (next-timestep U19 U20)
+         (next-timestep U20 U0)
   )
   (:goal (and
       (served C0)

@@ -17,7 +17,7 @@ make-s p02  1 20  100 3 5
 make-s p03  1 30  150 4 5
 make-s p04  1 40  200 5 5
 make-s p05  1 50  250 6 5
-make-s p06  2  2   50 2 5
+make-s p06  2  2   50 3 5
 make-s p07  2  3   60 3 5
 make-s p08  2  4   70 3 5
 make-s p09  2  5   80 4 5
