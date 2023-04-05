@@ -1,4 +1,4 @@
-(define (problem sysadmin-ssp-12-101-36993)
+(define (problem sysadmin-ssp-13-101-24043)
   (:domain sysadmin-ssp)
   (:init (all-updated))
   (:goal (and
@@ -15,6 +15,7 @@
     (running computer9)
     (running computer10)
     (running computer11)
+    (running computer12)
   ))
   (:metric minimize (total-cost))
 )

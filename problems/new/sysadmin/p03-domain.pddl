@@ -1,7 +1,7 @@
 (define (domain sysadmin-ssp)
   (:requirements :probabilistic-effects :negative-preconditions :typing)
   (:types computer - object)
-  (:constants computer0 computer1 computer2 computer3 - computer)
+  (:constants computer0 computer1 computer2 computer3 computer4 - computer)
   (:predicates 
     (running ?c - computer)
     (rebooted ?c - computer)
@@ -108,7 +108,7 @@
       (evaluate computer1)
       (not (rebooted computer1))
       (running computer2)
-      (running computer3)
+      (running computer4)
     )
     :effect (and 
       (all-on computer1)
@@ -128,11 +128,11 @@
       (evaluate computer2)
     )
   )
-  (:action evaluate-computer1-off-computer3
+  (:action evaluate-computer1-off-computer4
     :precondition (and
       (evaluate computer1)
       (not (rebooted computer1))
-      (not (running computer3))
+      (not (running computer4))
     )
     :effect (and 
       (one-off computer1)
@@ -192,23 +192,11 @@
     :precondition (and
       (evaluate computer2)
       (not (rebooted computer2))
-      (running computer0)
       (running computer3)
+      (running computer4)
     )
     :effect (and 
       (all-on computer2)
-      (not (evaluate computer2))
-      (evaluate computer3)
-    )
-  )
-  (:action evaluate-computer2-off-computer0
-    :precondition (and
-      (evaluate computer2)
-      (not (rebooted computer2))
-      (not (running computer0))
-    )
-    :effect (and 
-      (one-off computer2)
       (not (evaluate computer2))
       (evaluate computer3)
     )
@@ -218,6 +206,18 @@
       (evaluate computer2)
       (not (rebooted computer2))
       (not (running computer3))
+    )
+    :effect (and 
+      (one-off computer2)
+      (not (evaluate computer2))
+      (evaluate computer3)
+    )
+  )
+  (:action evaluate-computer2-off-computer4
+    :precondition (and
+      (evaluate computer2)
+      (not (rebooted computer2))
+      (not (running computer4))
     )
     :effect (and 
       (one-off computer2)
@@ -270,32 +270,20 @@
     )
     :effect (and 
       (not (evaluate computer3))
-      (update-status computer0)
+      (evaluate computer4)
     )
   )
   (:action evaluate-computer3-all-on
     :precondition (and
       (evaluate computer3)
       (not (rebooted computer3))
-      (running computer0)
       (running computer1)
+      (running computer4)
     )
     :effect (and 
       (all-on computer3)
       (not (evaluate computer3))
-      (update-status computer0)
-    )
-  )
-  (:action evaluate-computer3-off-computer0
-    :precondition (and
-      (evaluate computer3)
-      (not (rebooted computer3))
-      (not (running computer0))
-    )
-    :effect (and 
-      (one-off computer3)
-      (not (evaluate computer3))
-      (update-status computer0)
+      (evaluate computer4)
     )
   )
   (:action evaluate-computer3-off-computer1
@@ -307,7 +295,19 @@
     :effect (and 
       (one-off computer3)
       (not (evaluate computer3))
-      (update-status computer0)
+      (evaluate computer4)
+    )
+  )
+  (:action evaluate-computer3-off-computer4
+    :precondition (and
+      (evaluate computer3)
+      (not (rebooted computer3))
+      (not (running computer4))
+    )
+    :effect (and 
+      (one-off computer3)
+      (not (evaluate computer3))
+      (evaluate computer4)
     )
   )
   (:action update-status-computer3-rebooted
@@ -317,7 +317,7 @@
     )
     :effect (and 
       (not (update-status computer3))
-      (all-updated)
+      (update-status computer4)
       (not (rebooted computer3))
       (probabilistic 9/10 (running computer3))
     )
@@ -330,7 +330,7 @@
     )
     :effect (and 
       (not (update-status computer3))
-      (all-updated)
+      (update-status computer4)
       (not (all-on computer3))
       (probabilistic 1/20 (not (running computer3)))
     )
@@ -343,9 +343,81 @@
     )
     :effect (and 
       (not (update-status computer3))
-      (all-updated)
+      (update-status computer4)
       (not (one-off computer3))
       (probabilistic 1/4 (not (running computer3)))
+    )
+  )
+  (:action evaluate-computer4-rebooted
+    :precondition (and
+      (evaluate computer4)
+      (rebooted computer4)
+    )
+    :effect (and 
+      (not (evaluate computer4))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer4-all-on
+    :precondition (and
+      (evaluate computer4)
+      (not (rebooted computer4))
+      (running computer0)
+    )
+    :effect (and 
+      (all-on computer4)
+      (not (evaluate computer4))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer4-off-computer0
+    :precondition (and
+      (evaluate computer4)
+      (not (rebooted computer4))
+      (not (running computer0))
+    )
+    :effect (and 
+      (one-off computer4)
+      (not (evaluate computer4))
+      (update-status computer0)
+    )
+  )
+  (:action update-status-computer4-rebooted
+    :precondition (and
+      (update-status computer4)
+      (rebooted computer4)
+    )
+    :effect (and 
+      (not (update-status computer4))
+      (all-updated)
+      (not (rebooted computer4))
+      (probabilistic 9/10 (running computer4))
+    )
+  )
+  (:action update-status-computer4-all-on
+    :precondition (and
+      (update-status computer4)
+      (not (rebooted computer4))
+      (all-on computer4)
+    )
+    :effect (and 
+      (not (update-status computer4))
+      (all-updated)
+      (not (all-on computer4))
+      (probabilistic 1/20 (not (running computer4)))
+    )
+  )
+  (:action update-status-computer4-one-off
+    :precondition (and
+      (update-status computer4)
+      (not (rebooted computer4))
+      (one-off computer4)
+    )
+    :effect (and 
+      (not (update-status computer4))
+      (all-updated)
+      (not (one-off computer4))
+      (probabilistic 1/4 (not (running computer4)))
     )
   )
 )

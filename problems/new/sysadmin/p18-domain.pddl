@@ -1,7 +1,7 @@
 (define (domain sysadmin-ssp)
   (:requirements :probabilistic-effects :negative-preconditions :typing)
   (:types computer - object)
-  (:constants computer0 computer1 computer2 computer3 computer4 computer5 computer6 computer7 computer8 computer9 computer10 - computer)
+  (:constants computer0 computer1 computer2 computer3 computer4 computer5 computer6 computer7 computer8 computer9 computer10 computer11 - computer)
   (:predicates 
     (running ?c - computer)
     (rebooted ?c - computer)
@@ -41,10 +41,8 @@
       (running computer4)
       (running computer5)
       (running computer6)
-      (running computer7)
       (running computer8)
-      (running computer9)
-      (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer0)
@@ -124,18 +122,6 @@
       (evaluate computer1)
     )
   )
-  (:action evaluate-computer0-off-computer7
-    :precondition (and
-      (evaluate computer0)
-      (not (rebooted computer0))
-      (not (running computer7))
-    )
-    :effect (and 
-      (one-off computer0)
-      (not (evaluate computer0))
-      (evaluate computer1)
-    )
-  )
   (:action evaluate-computer0-off-computer8
     :precondition (and
       (evaluate computer0)
@@ -148,23 +134,11 @@
       (evaluate computer1)
     )
   )
-  (:action evaluate-computer0-off-computer9
+  (:action evaluate-computer0-off-computer11
     :precondition (and
       (evaluate computer0)
       (not (rebooted computer0))
-      (not (running computer9))
-    )
-    :effect (and 
-      (one-off computer0)
-      (not (evaluate computer0))
-      (evaluate computer1)
-    )
-  )
-  (:action evaluate-computer0-off-computer10
-    :precondition (and
-      (evaluate computer0)
-      (not (rebooted computer0))
-      (not (running computer10))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer0)
@@ -230,10 +204,10 @@
       (running computer4)
       (running computer5)
       (running computer6)
-      (running computer7)
       (running computer8)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer1)
@@ -313,18 +287,6 @@
       (evaluate computer2)
     )
   )
-  (:action evaluate-computer1-off-computer7
-    :precondition (and
-      (evaluate computer1)
-      (not (rebooted computer1))
-      (not (running computer7))
-    )
-    :effect (and 
-      (one-off computer1)
-      (not (evaluate computer1))
-      (evaluate computer2)
-    )
-  )
   (:action evaluate-computer1-off-computer8
     :precondition (and
       (evaluate computer1)
@@ -354,6 +316,18 @@
       (evaluate computer1)
       (not (rebooted computer1))
       (not (running computer10))
+    )
+    :effect (and 
+      (one-off computer1)
+      (not (evaluate computer1))
+      (evaluate computer2)
+    )
+  )
+  (:action evaluate-computer1-off-computer11
+    :precondition (and
+      (evaluate computer1)
+      (not (rebooted computer1))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer1)
@@ -417,10 +391,7 @@
       (running computer1)
       (running computer3)
       (running computer4)
-      (running computer5)
-      (running computer6)
-      (running computer8)
-      (running computer9)
+      (running computer7)
       (running computer10)
     )
     :effect (and 
@@ -477,47 +448,11 @@
       (evaluate computer3)
     )
   )
-  (:action evaluate-computer2-off-computer5
+  (:action evaluate-computer2-off-computer7
     :precondition (and
       (evaluate computer2)
       (not (rebooted computer2))
-      (not (running computer5))
-    )
-    :effect (and 
-      (one-off computer2)
-      (not (evaluate computer2))
-      (evaluate computer3)
-    )
-  )
-  (:action evaluate-computer2-off-computer6
-    :precondition (and
-      (evaluate computer2)
-      (not (rebooted computer2))
-      (not (running computer6))
-    )
-    :effect (and 
-      (one-off computer2)
-      (not (evaluate computer2))
-      (evaluate computer3)
-    )
-  )
-  (:action evaluate-computer2-off-computer8
-    :precondition (and
-      (evaluate computer2)
-      (not (rebooted computer2))
-      (not (running computer8))
-    )
-    :effect (and 
-      (one-off computer2)
-      (not (evaluate computer2))
-      (evaluate computer3)
-    )
-  )
-  (:action evaluate-computer2-off-computer9
-    :precondition (and
-      (evaluate computer2)
-      (not (rebooted computer2))
-      (not (running computer9))
+      (not (running computer7))
     )
     :effect (and 
       (one-off computer2)
@@ -589,8 +524,6 @@
     :precondition (and
       (evaluate computer3)
       (not (rebooted computer3))
-      (running computer0)
-      (running computer1)
       (running computer2)
       (running computer4)
       (running computer5)
@@ -599,33 +532,10 @@
       (running computer8)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer3)
-      (not (evaluate computer3))
-      (evaluate computer4)
-    )
-  )
-  (:action evaluate-computer3-off-computer0
-    :precondition (and
-      (evaluate computer3)
-      (not (rebooted computer3))
-      (not (running computer0))
-    )
-    :effect (and 
-      (one-off computer3)
-      (not (evaluate computer3))
-      (evaluate computer4)
-    )
-  )
-  (:action evaluate-computer3-off-computer1
-    :precondition (and
-      (evaluate computer3)
-      (not (rebooted computer3))
-      (not (running computer1))
-    )
-    :effect (and 
-      (one-off computer3)
       (not (evaluate computer3))
       (evaluate computer4)
     )
@@ -726,6 +636,18 @@
       (evaluate computer4)
     )
   )
+  (:action evaluate-computer3-off-computer11
+    :precondition (and
+      (evaluate computer3)
+      (not (rebooted computer3))
+      (not (running computer11))
+    )
+    :effect (and 
+      (one-off computer3)
+      (not (evaluate computer3))
+      (evaluate computer4)
+    )
+  )
   (:action update-status-computer3-rebooted
     :precondition (and
       (update-status computer3)
@@ -781,13 +703,12 @@
       (running computer0)
       (running computer1)
       (running computer2)
-      (running computer3)
       (running computer5)
       (running computer6)
       (running computer7)
       (running computer8)
-      (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer4)
@@ -824,18 +745,6 @@
       (evaluate computer4)
       (not (rebooted computer4))
       (not (running computer2))
-    )
-    :effect (and 
-      (one-off computer4)
-      (not (evaluate computer4))
-      (evaluate computer5)
-    )
-  )
-  (:action evaluate-computer4-off-computer3
-    :precondition (and
-      (evaluate computer4)
-      (not (rebooted computer4))
-      (not (running computer3))
     )
     :effect (and 
       (one-off computer4)
@@ -891,11 +800,11 @@
       (evaluate computer5)
     )
   )
-  (:action evaluate-computer4-off-computer9
+  (:action evaluate-computer4-off-computer10
     :precondition (and
       (evaluate computer4)
       (not (rebooted computer4))
-      (not (running computer9))
+      (not (running computer10))
     )
     :effect (and 
       (one-off computer4)
@@ -903,11 +812,11 @@
       (evaluate computer5)
     )
   )
-  (:action evaluate-computer4-off-computer10
+  (:action evaluate-computer4-off-computer11
     :precondition (and
       (evaluate computer4)
       (not (rebooted computer4))
-      (not (running computer10))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer4)
@@ -977,6 +886,7 @@
       (running computer8)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer5)
@@ -1104,6 +1014,18 @@
       (evaluate computer6)
     )
   )
+  (:action evaluate-computer5-off-computer11
+    :precondition (and
+      (evaluate computer5)
+      (not (rebooted computer5))
+      (not (running computer11))
+    )
+    :effect (and 
+      (one-off computer5)
+      (not (evaluate computer5))
+      (evaluate computer6)
+    )
+  )
   (:action update-status-computer5-rebooted
     :precondition (and
       (update-status computer5)
@@ -1166,6 +1088,7 @@
       (running computer8)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer6)
@@ -1293,6 +1216,18 @@
       (evaluate computer7)
     )
   )
+  (:action evaluate-computer6-off-computer11
+    :precondition (and
+      (evaluate computer6)
+      (not (rebooted computer6))
+      (not (running computer11))
+    )
+    :effect (and 
+      (one-off computer6)
+      (not (evaluate computer6))
+      (evaluate computer7)
+    )
+  )
   (:action update-status-computer6-rebooted
     :precondition (and
       (update-status computer6)
@@ -1351,10 +1286,10 @@
       (running computer3)
       (running computer4)
       (running computer5)
-      (running computer6)
       (running computer8)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer7)
@@ -1434,18 +1369,6 @@
       (evaluate computer8)
     )
   )
-  (:action evaluate-computer7-off-computer6
-    :precondition (and
-      (evaluate computer7)
-      (not (rebooted computer7))
-      (not (running computer6))
-    )
-    :effect (and 
-      (one-off computer7)
-      (not (evaluate computer7))
-      (evaluate computer8)
-    )
-  )
   (:action evaluate-computer7-off-computer8
     :precondition (and
       (evaluate computer7)
@@ -1475,6 +1398,18 @@
       (evaluate computer7)
       (not (rebooted computer7))
       (not (running computer10))
+    )
+    :effect (and 
+      (one-off computer7)
+      (not (evaluate computer7))
+      (evaluate computer8)
+    )
+  )
+  (:action evaluate-computer7-off-computer11
+    :precondition (and
+      (evaluate computer7)
+      (not (rebooted computer7))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer7)
@@ -1536,13 +1471,14 @@
       (not (rebooted computer8))
       (running computer0)
       (running computer1)
+      (running computer2)
       (running computer3)
       (running computer4)
       (running computer5)
       (running computer6)
-      (running computer7)
       (running computer9)
       (running computer10)
+      (running computer11)
     )
     :effect (and 
       (all-on computer8)
@@ -1567,6 +1503,18 @@
       (evaluate computer8)
       (not (rebooted computer8))
       (not (running computer1))
+    )
+    :effect (and 
+      (one-off computer8)
+      (not (evaluate computer8))
+      (evaluate computer9)
+    )
+  )
+  (:action evaluate-computer8-off-computer2
+    :precondition (and
+      (evaluate computer8)
+      (not (rebooted computer8))
+      (not (running computer2))
     )
     :effect (and 
       (one-off computer8)
@@ -1622,18 +1570,6 @@
       (evaluate computer9)
     )
   )
-  (:action evaluate-computer8-off-computer7
-    :precondition (and
-      (evaluate computer8)
-      (not (rebooted computer8))
-      (not (running computer7))
-    )
-    :effect (and 
-      (one-off computer8)
-      (not (evaluate computer8))
-      (evaluate computer9)
-    )
-  )
   (:action evaluate-computer8-off-computer9
     :precondition (and
       (evaluate computer8)
@@ -1651,6 +1587,18 @@
       (evaluate computer8)
       (not (rebooted computer8))
       (not (running computer10))
+    )
+    :effect (and 
+      (one-off computer8)
+      (not (evaluate computer8))
+      (evaluate computer9)
+    )
+  )
+  (:action evaluate-computer8-off-computer11
+    :precondition (and
+      (evaluate computer8)
+      (not (rebooted computer8))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer8)
@@ -1710,31 +1658,16 @@
     :precondition (and
       (evaluate computer9)
       (not (rebooted computer9))
-      (running computer0)
       (running computer1)
       (running computer2)
       (running computer3)
-      (running computer4)
       (running computer5)
-      (running computer6)
       (running computer7)
       (running computer8)
       (running computer10)
     )
     :effect (and 
       (all-on computer9)
-      (not (evaluate computer9))
-      (evaluate computer10)
-    )
-  )
-  (:action evaluate-computer9-off-computer0
-    :precondition (and
-      (evaluate computer9)
-      (not (rebooted computer9))
-      (not (running computer0))
-    )
-    :effect (and 
-      (one-off computer9)
       (not (evaluate computer9))
       (evaluate computer10)
     )
@@ -1775,35 +1708,11 @@
       (evaluate computer10)
     )
   )
-  (:action evaluate-computer9-off-computer4
-    :precondition (and
-      (evaluate computer9)
-      (not (rebooted computer9))
-      (not (running computer4))
-    )
-    :effect (and 
-      (one-off computer9)
-      (not (evaluate computer9))
-      (evaluate computer10)
-    )
-  )
   (:action evaluate-computer9-off-computer5
     :precondition (and
       (evaluate computer9)
       (not (rebooted computer9))
       (not (running computer5))
-    )
-    :effect (and 
-      (one-off computer9)
-      (not (evaluate computer9))
-      (evaluate computer10)
-    )
-  )
-  (:action evaluate-computer9-off-computer6
-    :precondition (and
-      (evaluate computer9)
-      (not (rebooted computer9))
-      (not (running computer6))
     )
     :effect (and 
       (one-off computer9)
@@ -1892,7 +1801,7 @@
     )
     :effect (and 
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-all-on
@@ -1903,17 +1812,15 @@
       (running computer1)
       (running computer2)
       (running computer3)
-      (running computer4)
-      (running computer5)
       (running computer6)
       (running computer7)
       (running computer8)
-      (running computer9)
+      (running computer11)
     )
     :effect (and 
       (all-on computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer0
@@ -1925,7 +1832,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer1
@@ -1937,7 +1844,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer2
@@ -1949,7 +1856,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer3
@@ -1961,31 +1868,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
-    )
-  )
-  (:action evaluate-computer10-off-computer4
-    :precondition (and
-      (evaluate computer10)
-      (not (rebooted computer10))
-      (not (running computer4))
-    )
-    :effect (and 
-      (one-off computer10)
-      (not (evaluate computer10))
-      (update-status computer0)
-    )
-  )
-  (:action evaluate-computer10-off-computer5
-    :precondition (and
-      (evaluate computer10)
-      (not (rebooted computer10))
-      (not (running computer5))
-    )
-    :effect (and 
-      (one-off computer10)
-      (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer6
@@ -1997,7 +1880,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer7
@@ -2009,7 +1892,7 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action evaluate-computer10-off-computer8
@@ -2021,19 +1904,19 @@
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
-  (:action evaluate-computer10-off-computer9
+  (:action evaluate-computer10-off-computer11
     :precondition (and
       (evaluate computer10)
       (not (rebooted computer10))
-      (not (running computer9))
+      (not (running computer11))
     )
     :effect (and 
       (one-off computer10)
       (not (evaluate computer10))
-      (update-status computer0)
+      (evaluate computer11)
     )
   )
   (:action update-status-computer10-rebooted
@@ -2043,7 +1926,7 @@
     )
     :effect (and 
       (not (update-status computer10))
-      (all-updated)
+      (update-status computer11)
       (not (rebooted computer10))
       (probabilistic 9/10 (running computer10))
     )
@@ -2056,7 +1939,7 @@
     )
     :effect (and 
       (not (update-status computer10))
-      (all-updated)
+      (update-status computer11)
       (not (all-on computer10))
       (probabilistic 1/20 (not (running computer10)))
     )
@@ -2069,9 +1952,198 @@
     )
     :effect (and 
       (not (update-status computer10))
-      (all-updated)
+      (update-status computer11)
       (not (one-off computer10))
       (probabilistic 1/4 (not (running computer10)))
+    )
+  )
+  (:action evaluate-computer11-rebooted
+    :precondition (and
+      (evaluate computer11)
+      (rebooted computer11)
+    )
+    :effect (and 
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-all-on
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (running computer0)
+      (running computer1)
+      (running computer3)
+      (running computer4)
+      (running computer5)
+      (running computer6)
+      (running computer7)
+      (running computer8)
+      (running computer9)
+      (running computer10)
+    )
+    :effect (and 
+      (all-on computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer0
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer0))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer1
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer1))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer3
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer3))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer4
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer4))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer5
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer5))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer6
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer6))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer7
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer7))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer8
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer8))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer9
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer9))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action evaluate-computer11-off-computer10
+    :precondition (and
+      (evaluate computer11)
+      (not (rebooted computer11))
+      (not (running computer10))
+    )
+    :effect (and 
+      (one-off computer11)
+      (not (evaluate computer11))
+      (update-status computer0)
+    )
+  )
+  (:action update-status-computer11-rebooted
+    :precondition (and
+      (update-status computer11)
+      (rebooted computer11)
+    )
+    :effect (and 
+      (not (update-status computer11))
+      (all-updated)
+      (not (rebooted computer11))
+      (probabilistic 9/10 (running computer11))
+    )
+  )
+  (:action update-status-computer11-all-on
+    :precondition (and
+      (update-status computer11)
+      (not (rebooted computer11))
+      (all-on computer11)
+    )
+    :effect (and 
+      (not (update-status computer11))
+      (all-updated)
+      (not (all-on computer11))
+      (probabilistic 1/20 (not (running computer11)))
+    )
+  )
+  (:action update-status-computer11-one-off
+    :precondition (and
+      (update-status computer11)
+      (not (rebooted computer11))
+      (one-off computer11)
+    )
+    :effect (and 
+      (not (update-status computer11))
+      (all-updated)
+      (not (one-off computer11))
+      (probabilistic 1/4 (not (running computer11)))
     )
   )
 )
