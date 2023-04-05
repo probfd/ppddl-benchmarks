@@ -20,7 +20,7 @@ make-zt p06  4  3  2   6554
 make-zt p07  4  3  3  24564
 make-zt p08  4  4  3  27436
 make-zt p09  4  3  4  29223
-make-zt p10  4  4  4  15832
+make-zt p10  4  4  4   7229
 make-zt p11  5  4  3  21350
 make-zt p12  5  4  4  14893
 make-zt p13  5  5  4  12510
