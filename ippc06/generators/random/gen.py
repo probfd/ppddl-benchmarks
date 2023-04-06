@@ -31,7 +31,7 @@ def main():
     found = 0
     while(found == 0):
         os.system("rm -f ttt validproblem")
-        os.system("genreset -i 20 -a 5 -s 5 -d 3 -e 5 -h 0.05 -n 0 -p 6 -r 100 -m 50;ulimit -St 10;  ff -o det_domain -f b-problem -r ttt");
+        os.system("./genreset -i 20 -a 5 -s 5 -d 3 -e 5 -h 0.05 -n 0 -p 6 -r 100 -m 50; ulimit -St 10;  ./ff -o det_domain -f b-problem -r ttt");
 
         #check valid problem
         if os.path.exists("validproblem"):
@@ -40,4 +40,7 @@ def main():
     
 main()
 os.system("rm -f ttt action_table a-problem validproblem b-problem det_domain prob_domain prob_domain_reset")
-os.system("mv b-problem_reset random-problem-reset")
+os.system("awk '/\(define \(problem/{n++}{print >\"split\" n \".txt\" }' b-problem_reset")
+os.system("mv split.txt domain.pddl")
+os.system("mv split1.txt problem.pddl")
+os.system("rm b-problem_reset")

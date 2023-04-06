@@ -1214,7 +1214,7 @@ int main(int argc, char *argv[])
     char *rwl = malloc(sizeof(char) * 100);
     char *rprob = malloc(sizeof(char) * 100);
 
-    strcpy(com, "ffmod -o det_domain -f a-problem -l ");
+    strcpy(com, "./ffmod -o det_domain -f a-problem -l ");
     sprintf(rwl, "%d", grandom_walk_length);
     sprintf(rprob, " -t %f", g_path_prob_limit);
     strcat(com, rwl);

@@ -25,7 +25,7 @@
 #include "parse.h"
   
   /* default yywrap function - always treat EOF as an EOF  */
-#define fct_pddlwrap() 1 
+#define fct_pddlwrap(...) 1 
 
 int gbracket_count = 0;
 

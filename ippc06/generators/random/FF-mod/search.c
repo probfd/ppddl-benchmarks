@@ -108,7 +108,7 @@
 
 /* in agenda driven algorithm, the current set of goals is this
  */
-State lcurrent_goals;
+static State lcurrent_goals;
 
 
 
