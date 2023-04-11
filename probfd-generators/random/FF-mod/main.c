@@ -203,7 +203,7 @@ FactList *gorig_constant_list = NULL;
  */
 FactList *gpredicates_and_types = NULL;
 
-
+unsigned int g_seed;
 
 
 
@@ -512,10 +512,11 @@ int main( int argc, char *argv[] )
 
   /* command line treatment
    */
-  if ( argc == 1 || ( argc == 2 && *++argv[0] == '?' ) ) {
+  if ( argc == 1 || ( argc >= 2 && *++argv[0] == '?' ) ) {
     ff_usage();
     exit( 1 );
   }
+  g_seed = (unsigned int)time( NULL );
   if ( !process_command_line( argc, argv ) ) {
     ff_usage();
     exit( 1 );
@@ -747,7 +748,7 @@ int main( int argc, char *argv[] )
     FILE *b_file_det = fopen("b-problem", "a");
     FILE *b_file_prob = fopen("b-problem_reset", "a");
 
-    srand( (unsigned int)time( NULL ) );
+    srand( g_seed );
     make_state(&temp_state, gnum_ft_conn);
     make_state(&tmp_state, gnum_ft_conn);
     source_to_dest(&temp_state, &ginitial_state);
@@ -1049,6 +1050,9 @@ Bool process_command_line( int argc, char *argv[] )
 	case 't':
 	  sscanf( *argv, "%f", &g_path_prob_limit );
 	  break;
+  case 's':
+	  sscanf( *argv, "%d", &g_seed );
+	  break;
 	default:
 	  printf( "\nff: unknown option: %c entered\n\n", option );
 	  return FALSE;
@@ -1174,7 +1178,10 @@ void make_new_problem(State ssss, FILE *problem_file)
     printf( ") \n");
   }
 
-  fprintf(problem_file, ")))\n");
+  fprintf(problem_file, "))\n");
+  /*fprintf(problem_file, " (:metric minimize (total-cost)\n");*/
+  fprintf(problem_file, ")\n");
+
   
   fclose(problem_file);
   

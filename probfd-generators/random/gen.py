@@ -49,7 +49,7 @@ args = parser.parse_args()
 found = 0
 while(found == 0):
     os.system("rm -f ttt validproblem")
-    os.system(f"./genreset -i {args.i} -a {args.a} -s {args.s} -d {args.d} -e {args.e} -h {args.h} -n {args.n} -p {args.p} -r {args.r} -m {args.m} -z {args.z} -y {args.domain_file} -x {args.problem_file}; ulimit -St 10;  ./ff -o det_domain -f b-problem -r ttt");
+    os.system(f"./genreset -i {args.i} -a {args.a} -s {args.s} -d {args.d} -e {args.e} -h {args.h} -n {args.n} -p {args.p} -r {args.r} -m {args.m} -z {args.z}; ulimit -St 10;  ./ff -o det_domain -f b-problem -r ttt")
 
     #check valid problem
     if os.path.exists("validproblem"):
@@ -57,6 +57,8 @@ while(found == 0):
         found = 1
     else:
         args.z += 1
-            
+
 os.system("rm -f ttt action_table a-problem validproblem b-problem det_domain prob_domain prob_domain_reset")
-os.system("rm b-problem_reset")
+os.system("csplit -f xxx b-problem_reset /problem/")
+os.system(f"mv xxx00 {args.problem_file}")
+os.system(f"mv xxx01 {args.domain_file}")

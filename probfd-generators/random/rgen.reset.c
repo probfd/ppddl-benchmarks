@@ -128,8 +128,6 @@ int gnum_prob_negated_preconds = 30; /* among 100 */
 int gnum_prob_negated_effects = 30; /* among 100 */
 float g_path_prob_limit = 0.3; 
 long g_random_seed;
-char g_domain_filename[1024];
-char g_problem_filename[1024];
 
 void print_lifted_predicate(lifted_predicate_type pred, FILE *fp) 
 {
@@ -737,12 +735,6 @@ int process_command_line( int argc, char *argv[] )
   case 'z':
 	  sscanf( *argv, "%d", &g_random_seed);
 	  break;
-  case 'x':
-	  sscanf( *argv, "%s", g_domain_filename);
-	  break;
-  case 'y':
-	  sscanf( *argv, "%s", g_problem_filename);
-	  break;
 	  
 	default:
 	  printf( "\nrgen: unknown option: %c entered\n\n", option );
@@ -902,7 +894,6 @@ void print_b_problem_reset (FILE *b_problem_file)
   }
 
   fprintf(b_problem_file, " \n)\n");
-  fprintf(b_problem_file, ")\n");
 
 }
 
@@ -945,13 +936,11 @@ int main(int argc, char *argv[])
   FILE *problem_file = fopen("a-problem", "w");
   FILE *b_problem_file = fopen("b-problem", "w");
   FILE *prob_file_reset = fopen("prob_domain_reset", "w");
-
+  FILE *b_problem_reset = fopen("b-problem_reset", "w");
 
   int temp_pred_num, cur_action_arity, cur_num_effs, temp_object_num, temp_neg_num;
   int andeff_num;
   int valid_action_cnt;
-
-  
     
   printf("starting \n");
 
@@ -959,9 +948,6 @@ int main(int argc, char *argv[])
 
   if(!process_command_line(argc, argv))
     exit(3);
-
-  FILE *b_domain_reset = fopen(g_domain_filename, "w");
-  FILE *b_problem_reset = fopen(g_problem_filename, "w");
 
   /* generate predicates */
   num_predicates = gnum_predicates;
@@ -1213,7 +1199,7 @@ int main(int argc, char *argv[])
   print_a_problem(problem_file);
   /* print_pddl_prob(actions, b_problem_file ); */
   print_b_problem(b_problem_file);
-  print_reset_domain_prob (actions, b_domain_reset);
+  print_reset_domain_prob (actions, b_problem_reset);
   print_b_problem_reset (b_problem_reset);
     
   /* closing files */
@@ -1222,7 +1208,6 @@ int main(int argc, char *argv[])
   fclose(at_file);
   fclose(problem_file);
   fclose(b_problem_file);
-  fclose(b_domain_reset);
   fclose(b_problem_reset);
 
   /* run FF and get a problem  */
@@ -1230,12 +1215,15 @@ int main(int argc, char *argv[])
     char *com = malloc(sizeof(char) * 1000);
     char *rwl = malloc(sizeof(char) * 100);
     char *rprob = malloc(sizeof(char) * 100);
+    char *rseed = malloc(sizeof(char) * 100);
 
     strcpy(com, "./ffmod -o det_domain -f a-problem -l ");
     sprintf(rwl, "%d", grandom_walk_length);
     sprintf(rprob, " -t %f", g_path_prob_limit);
+    sprintf(rseed, " -s %d", g_random_seed);
     strcat(com, rwl);
     strcat(com,rprob);
+    strcat(com,rseed);
 
     printf("%s\n", com);
     
