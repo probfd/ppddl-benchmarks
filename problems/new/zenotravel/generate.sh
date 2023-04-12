@@ -11,7 +11,7 @@ function make-zt {
 }
 
 #cmd    pXX  c  p  a      s
-make-zt p01  2  2  2   3846
+make-zt p01  2  2  2    38
 make-zt p02  3  2  2  17462
 make-zt p03  3  3  2   3674
 make-zt p04  3  2  3  12861
