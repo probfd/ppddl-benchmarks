@@ -1,24 +1,17 @@
-; Canadian Transport sequential-3cities-3nodes-100size-2degree-100mindistance-3trucks-4packages-2024seed
+; Canadian Transport sequential-1cities-5nodes-180size-5degree-180mindistance-1trucks-3packages-13566seed
 
-(define (problem canadian-transport-sequential-3cities-3nodes-100size-2degree-100mindistance-3trucks-4packages-2024seed)
+(define (problem canadian-transport-sequential-1cities-5nodes-180size-5degree-180mindistance-1trucks-3packages-13566seed)
  (:domain canadian-transport)
  (:objects
   city-1-loc-1 - location
   city-1-loc-2 - location
   city-1-loc-3 - location
-  city-2-loc-1 - location
-  city-2-loc-2 - location
-  city-2-loc-3 - location
-  city-3-loc-1 - location
-  city-3-loc-2 - location
-  city-3-loc-3 - location
+  city-1-loc-4 - location
+  city-1-loc-5 - location
   truck-1 - vehicle
-  truck-2 - vehicle
-  truck-3 - vehicle
   package-1 - package
   package-2 - package
   package-3 - package
-  package-4 - package
   capacity-0 - capacity-number
   capacity-1 - capacity-number
   capacity-2 - capacity-number
@@ -32,88 +25,56 @@
   (capacity-predecessor capacity-1 capacity-2)
   (capacity-predecessor capacity-2 capacity-3)
   (capacity-predecessor capacity-3 capacity-4)
-  ; 30,123 -> 95,41
+  ; 256,8 -> 135,168
   (road_unknown city-1-loc-2 city-1-loc-1)
-  (= (road-length city-1-loc-2 city-1-loc-1) 11)
-  (= (plow-cost city-1-loc-2 city-1-loc-1) 100)
-  ; 95,41 -> 30,123
+  (= (road-length city-1-loc-2 city-1-loc-1) 21)
+  (= (plow-cost city-1-loc-2 city-1-loc-1) 180)
+  ; 135,168 -> 256,8
   (road_unknown city-1-loc-1 city-1-loc-2)
-  (= (road-length city-1-loc-1 city-1-loc-2) 11)
-  (= (plow-cost city-1-loc-1 city-1-loc-2) 100)
-  ; 144,130 -> 95,41
+  (= (road-length city-1-loc-1 city-1-loc-2) 21)
+  (= (plow-cost city-1-loc-1 city-1-loc-2) 180)
+  ; 326,294 -> 135,168
   (road_unknown city-1-loc-3 city-1-loc-1)
-  (= (road-length city-1-loc-3 city-1-loc-1) 11)
-  (= (plow-cost city-1-loc-3 city-1-loc-1) 100)
-  ; 95,41 -> 144,130
+  (= (road-length city-1-loc-3 city-1-loc-1) 23)
+  (= (plow-cost city-1-loc-3 city-1-loc-1) 180)
+  ; 135,168 -> 326,294
   (road_unknown city-1-loc-1 city-1-loc-3)
-  (= (road-length city-1-loc-1 city-1-loc-3) 11)
-  (= (plow-cost city-1-loc-1 city-1-loc-3) 100)
-  ; 81,117 -> 175,200
-  (road_unknown city-2-loc-3 city-2-loc-1)
-  (= (road-length city-2-loc-3 city-2-loc-1) 13)
-  (= (plow-cost city-2-loc-3 city-2-loc-1) 100)
-  ; 175,200 -> 81,117
-  (road_unknown city-2-loc-1 city-2-loc-3)
-  (= (road-length city-2-loc-1 city-2-loc-3) 13)
-  (= (plow-cost city-2-loc-1 city-2-loc-3) 100)
-  ; 81,117 -> 188,72
-  (road_unknown city-2-loc-3 city-2-loc-2)
-  (= (road-length city-2-loc-3 city-2-loc-2) 12)
-  (= (plow-cost city-2-loc-3 city-2-loc-2) 100)
-  ; 188,72 -> 81,117
-  (road_unknown city-2-loc-2 city-2-loc-3)
-  (= (road-length city-2-loc-2 city-2-loc-3) 12)
-  (= (plow-cost city-2-loc-2 city-2-loc-3) 100)
-  ; 131,23 -> 127,145
-  (road_unknown city-3-loc-2 city-3-loc-1)
-  (= (road-length city-3-loc-2 city-3-loc-1) 13)
-  (= (plow-cost city-3-loc-2 city-3-loc-1) 100)
-  ; 127,145 -> 131,23
-  (road_unknown city-3-loc-1 city-3-loc-2)
-  (= (road-length city-3-loc-1 city-3-loc-2) 13)
-  (= (plow-cost city-3-loc-1 city-3-loc-2) 100)
-  ; 223,181 -> 127,145
-  (road_unknown city-3-loc-3 city-3-loc-1)
-  (= (road-length city-3-loc-3 city-3-loc-1) 11)
-  (= (plow-cost city-3-loc-3 city-3-loc-1) 100)
-  ; 127,145 -> 223,181
-  (road_unknown city-3-loc-1 city-3-loc-3)
-  (= (road-length city-3-loc-1 city-3-loc-3) 11)
-  (= (plow-cost city-3-loc-1 city-3-loc-3) 100)
-  (road_unknown city-1-loc-3 city-2-loc-3)
-  (= (road-length city-1-loc-3 city-2-loc-3) 14)
-  (= (plow-cost city-1-loc-3 city-2-loc-3) 100)
-  (road_unknown city-2-loc-3 city-1-loc-3)
-  (= (road-length city-2-loc-3 city-1-loc-3) 14)
-  (= (plow-cost city-2-loc-3 city-1-loc-3) 100)
-  (road_unknown city-1-loc-3 city-3-loc-2)
-  (= (road-length city-1-loc-3 city-3-loc-2) 22)
-  (= (plow-cost city-1-loc-3 city-3-loc-2) 100)
-  (road_unknown city-3-loc-2 city-1-loc-3)
-  (= (road-length city-3-loc-2 city-1-loc-3) 22)
-  (= (plow-cost city-3-loc-2 city-1-loc-3) 100)
-  (road_unknown city-2-loc-2 city-3-loc-2)
-  (= (road-length city-2-loc-2 city-3-loc-2) 16)
-  (= (plow-cost city-2-loc-2 city-3-loc-2) 100)
-  (road_unknown city-3-loc-2 city-2-loc-2)
-  (= (road-length city-3-loc-2 city-2-loc-2) 16)
-  (= (plow-cost city-3-loc-2 city-2-loc-2) 100)
-  (at truck-1 city-1-loc-3)
+  (= (road-length city-1-loc-1 city-1-loc-3) 23)
+  (= (plow-cost city-1-loc-1 city-1-loc-3) 180)
+  ; 4,305 -> 135,168
+  (road_unknown city-1-loc-4 city-1-loc-1)
+  (= (road-length city-1-loc-4 city-1-loc-1) 19)
+  (= (plow-cost city-1-loc-4 city-1-loc-1) 180)
+  ; 135,168 -> 4,305
+  (road_unknown city-1-loc-1 city-1-loc-4)
+  (= (road-length city-1-loc-1 city-1-loc-4) 19)
+  (= (plow-cost city-1-loc-1 city-1-loc-4) 180)
+  ; 33,3 -> 135,168
+  (road_unknown city-1-loc-5 city-1-loc-1)
+  (= (road-length city-1-loc-5 city-1-loc-1) 20)
+  (= (plow-cost city-1-loc-5 city-1-loc-1) 180)
+  ; 135,168 -> 33,3
+  (road_unknown city-1-loc-1 city-1-loc-5)
+  (= (road-length city-1-loc-1 city-1-loc-5) 20)
+  (= (plow-cost city-1-loc-1 city-1-loc-5) 180)
+  ; 33,3 -> 256,8
+  (road_unknown city-1-loc-5 city-1-loc-2)
+  (= (road-length city-1-loc-5 city-1-loc-2) 23)
+  (= (plow-cost city-1-loc-5 city-1-loc-2) 180)
+  ; 256,8 -> 33,3
+  (road_unknown city-1-loc-2 city-1-loc-5)
+  (= (road-length city-1-loc-2 city-1-loc-5) 23)
+  (= (plow-cost city-1-loc-2 city-1-loc-5) 180)
+  (at truck-1 city-1-loc-1)
   (capacity truck-1 capacity-3)
-  (at truck-2 city-3-loc-2)
-  (capacity truck-2 capacity-2)
-  (at truck-3 city-1-loc-3)
-  (capacity truck-3 capacity-4)
-  (at package-1 city-3-loc-2)
-  (at package-2 city-3-loc-1)
-  (at package-3 city-1-loc-2)
-  (at package-4 city-3-loc-3)
+  (at package-1 city-1-loc-3)
+  (at package-2 city-1-loc-1)
+  (at package-3 city-1-loc-5)
  )
  (:goal (and
-  (at package-1 city-2-loc-1)
-  (at package-2 city-1-loc-3)
+  (at package-1 city-1-loc-1)
+  (at package-2 city-1-loc-5)
   (at package-3 city-1-loc-3)
-  (at package-4 city-2-loc-3)
  ))
  (:metric minimize (total-cost))
 )
