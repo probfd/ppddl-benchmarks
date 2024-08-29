@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/python3
 
 # generation of random domain and problem
 # use slightly modified FF  for

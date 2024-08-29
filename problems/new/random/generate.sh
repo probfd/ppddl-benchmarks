@@ -3,10 +3,8 @@
 export PATH=../../../probfd-generators/random/:$PATH
 
 function make-random {
-    cd ../../../probfd-generators/random/ &&
-    ./gen.py -i $2 -a $3 -s $4 -d $5 -e $6 -h $7 -n $8 -p $9 -r ${10} -m ${11} -z ${12} --domain-file $1.pddl --problem-file $1-domain.pddl  &&
-    mv $1-domain.pddl $1.pddl ../../problems/new/random/ &&
-    cd ../../problems/new/random/
+    generate.py -i $2 -a $3 -s $4 -d $5 -e $6 -h $7 -n $8 -p $9 -r ${10} \
+    -m ${11} -z ${12} --domain-file $1.pddl --problem-file $1-domain.pddl
 }
 
 # various parameters are involved

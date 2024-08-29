@@ -3,7 +3,7 @@
 export PATH=../../../probfd-generators/canadian-transport/:$PATH
 
 function make-problem {
-   generator.py $2 $3 $4 $5 $6 $7 $8 $9 ${10} > $1.pddl
+   generate.py $2 $3 $4 $5 $6 $7 $8 $9 ${10} > $1.pddl
 }
 
 # <cost-mode:DISTANCE,SIZE,SQUARE_SIZE> <cities> <nodes> <size^(1/2)> <degree> <mindistance> <nr-trucks> <nr-packages> <seed>")

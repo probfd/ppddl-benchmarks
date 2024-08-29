@@ -1,6 +1,6 @@
 #! /bin/bash
 
-export PATH=../../../probfd-generators/probabilistic/tireworld/:$PATH
+export PATH=../../../probfd-generators/tireworld/:$PATH
 
 function make-tw {
     tire --nodes $2 --edges $3 --prob 0.5 --seed $4 > $1.pddl
