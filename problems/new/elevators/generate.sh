@@ -2,7 +2,7 @@
 
 export PATH=../../../probfd-generators/elevators/:$PATH
 
-cp ../../../probfd-generators/elevators/domain.pddl ./domain.pddl
+cp ../../../probfd-generators/elevators/domain.pddl .
 
 function make-elevators {
     elevators $6 $2 $3 $4 $5 0.3333 > $1.pddl

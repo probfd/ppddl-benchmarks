@@ -22,5 +22,5 @@ make-rovers p08  3 3 5 715297
 make-rovers p09  3 3 6 178341
 make-rovers p10  3 3 6 527693
 
-rm -f generate.sh~
+rm -f generate.sh~ problem.budget
 

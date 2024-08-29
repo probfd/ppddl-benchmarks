@@ -22,5 +22,5 @@ make-tpp p08  4  4 487533
 make-tpp p09  4  4 546889
 make-tpp p10  4  4 975098
 
-rm -f generate.sh~
+rm -f generate.sh~ problem.budget
 

@@ -2,7 +2,7 @@
 
 export PATH=../../../probfd-generators/rectangle-tireworld/:$PATH
 
-cp ../../../probfd-generators/rectangle-tireworld/domain.pddl ./
+cp ../../../probfd-generators/rectangle-tireworld/domain.pddl .
 
 #usage: generate-RTW [options]
 #options:

@@ -2,7 +2,7 @@
 
 export PATH=../../../probfd-generators/ex-blocksworld/:$PATH
 
-cp ../../../probfd-generators/ex-blocksworld/domain.pddl ./
+cp ../../../probfd-generators/ex-blocksworld/domain.pddl .
 
 function make-bw {
 #./ex-blocksworld <name-suffix> <blocks-in-goal> `./bwstates -s 2 -n <#-blocks> -r <seed>`
