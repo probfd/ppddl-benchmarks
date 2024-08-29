@@ -6,30 +6,28 @@ PROFILE_OBJECTS = $(SOURCES:%.cc=%.profile.o)
 RELEASE_OBJECTS = $(SOURCES:%.cc=%.release.o)
 
 CC = g++
-CCOPT = -g -Wall -W -Wno-sign-compare -pedantic -O3 -Wno-deprecated
-RELEASEOPT = -g -Wall -W -Wno-sign-compare -pedantic -DNDEBUG -O3 -Wno-deprecated
+CCOPT = -g -std=c++11 -Wall -W -Wno-sign-compare -pedantic -O3 -Wno-deprecated
+RELEASEOPT = -g -std=c++11 -Wall -W -Wno-sign-compare -pedantic -DNDEBUG -O3 -Wno-deprecated
 LINKOPT =
 
 search: $(OBJECTS)
-	$(CC) $(LINKOPT) $(OBJECTS:%=obj/%) -o rovers
+	$(CC) $(LINKOPT) $(OBJECTS:%=%) -o rovers
 
 release: release-search
 
 release-search: $(RELEASE_OBJECTS)
-	$(CC) $(RELEASEOPT) $(RELEASE_OBJECTS:%=obj/%) \
+	$(CC) $(RELEASEOPT) $(RELEASE_OBJECTS:%=%) \
 	  -o release-search
 
 $(OBJECTS): %.o: %.cc
-	$(CC) $(CCOPT) -c $< -o obj/$@
+	$(CC) $(CCOPT) -c $< -o $@
 
 $(RELEASE_OBJECTS): %.release.o: %.cc
-	$(CC) $(RELEASEOPT) -c $< -o obj/$@
+	$(CC) $(RELEASEOPT) -c $< -o $@
 
 clean:
-	rm -f $(OBJECTS:%=obj/%) $(RELEASE_OBJECTS:%=obj/%) *~ *.pyc
+	rm -f $(OBJECTS:%=%) $(RELEASE_OBJECTS:%=%) *~ *.pyc
 	rm -f sas_plan
-
-veryclean: clean
 	rm -f rovers
 
-.PHONY: release clean veryclean
+.PHONY: release clean

@@ -15,4 +15,4 @@ main:
 	$(COMPILER) $(CFLAGS) -o $(BIN) main.cc
 
 clean:
-	rm -f tpp
+	rm -f tpp tpp.dSYM

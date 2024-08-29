@@ -48,10 +48,9 @@
 #include "stdio.h"
 #include "bwstates.h"
 
+#include <unistd.h>
 
-main(argc,argv)
-int argc;
-char *argv[];
+int main(int argc, char **argv)
 {
     int S;                /* Number of states required */
     state sigma;          /* Structure holding the state */
