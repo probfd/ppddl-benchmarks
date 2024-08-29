@@ -467,12 +467,12 @@ void print_problem()
                     printf("       (light_preference c%d c%d none)\n", i, j);
                     continue;
                 }
-                if ((i == r_route[(loc + 1) * 2]))
+                if (i == r_route[(loc + 1) * 2])
                 {
                     printf("       (light_preference c%d c%d north_south)\n", i, j);
                     continue;
                 }
-                if ((j == r_route[(loc + 1) * 2 + 1]))
+                if (j == r_route[(loc + 1) * 2 + 1])
                 {
                     printf("       (light_preference c%d c%d east_west)\n", i, j);
                     continue;
@@ -600,7 +600,7 @@ int process_command_line(int argc, char *argv[])
                     sscanf(*argv, "%d", &gnum_y_coord);
                     break;
                 case 's':
-                    sscanf(*argv, "%d", &seed);
+                    sscanf(*argv, "%ld", &seed);
                     srand(seed);
                     break;
 

@@ -733,10 +733,10 @@ int process_command_line( int argc, char *argv[] )
 	  sscanf( *argv, "%f", &g_path_prob_limit);
 	  break;
   case 'z':
-	  sscanf( *argv, "%d", &g_random_seed);
-	  break;
-	  
-	default:
+      sscanf(*argv, "%ld", &g_random_seed);
+      break;
+
+    default:
 	  printf( "\nrgen: unknown option: %c entered\n\n", option );
 	  return 0;
 	}
@@ -883,8 +883,8 @@ void print_reset_domain_prob (prob_action_type* actions, FILE *prob_file)
 void print_b_problem_reset (FILE *b_problem_file) 
 {
   int i, object_num, fact_num;
-  
-  fprintf(b_problem_file, "(define (problem random-problem%d) \n", g_random_seed);
+
+  fprintf(b_problem_file, "(define (problem random-problem%ld) \n", g_random_seed);
   fprintf(b_problem_file, " (:domain prob_domain) \n");
   /* no objects needed, constants define them */
   fprintf(b_problem_file, " (:init \n");
@@ -1220,7 +1220,7 @@ int main(int argc, char *argv[])
     strcpy(com, "./ffmod -o det_domain -f a-problem -l ");
     sprintf(rwl, "%d", grandom_walk_length);
     sprintf(rprob, " -t %f", g_path_prob_limit);
-    sprintf(rseed, " -s %d", g_random_seed);
+    sprintf(rseed, " -s %ld", g_random_seed);
     strcat(com, rwl);
     strcat(com,rprob);
     strcat(com,rseed);

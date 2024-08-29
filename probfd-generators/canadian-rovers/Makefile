@@ -10,7 +10,7 @@ CCOPT = -g -std=c++11 -Wall -W -Wno-sign-compare -pedantic -O3 -Wno-deprecated
 RELEASEOPT = -g -std=c++11 -Wall -W -Wno-sign-compare -pedantic -DNDEBUG -O3 -Wno-deprecated
 LINKOPT =
 
-search: $(OBJECTS)
+rovers: $(OBJECTS)
 	$(CC) $(LINKOPT) $(OBJECTS:%=%) -o rovers
 
 release: release-search

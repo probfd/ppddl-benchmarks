@@ -1,5 +1,5 @@
 boxworld: boxworld.cc
-	g++ boxworld.cc -o boxworld
+	g++ -Wno-deprecated-declarations boxworld.cc -o boxworld
 
 clean:
-	rm boxworld
+	rm -f boxworld

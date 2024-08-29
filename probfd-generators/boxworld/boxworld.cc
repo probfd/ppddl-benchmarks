@@ -676,7 +676,7 @@ int main(int argc, char **argv) {
 
   for (int i=0; i<city_count; i++)
     delete c[i];
-  delete c;
+  delete[] c;
 
   return 0;
 }

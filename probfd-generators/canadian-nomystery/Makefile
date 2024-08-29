@@ -14,7 +14,7 @@ LINKOPT =
 CCOPT += -g
 LINKOPT += -g
 
-search: $(OBJECTS)
+nomystery: $(OBJECTS)
 	$(CC) $(LINKOPT) $(OBJECTS:%=%) -o nomystery
 
 release: release-search

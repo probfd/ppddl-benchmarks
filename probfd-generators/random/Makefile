@@ -4,4 +4,4 @@ genreset: rgen.reset.c
 genreverse: rgen.rev.c
 	gcc -g rgen.rev.c -o genreverse
 clean:
-	rm -f genreset genreverse
+	rm -rf genreset genreverse genreset.dSYM
