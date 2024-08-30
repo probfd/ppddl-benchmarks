@@ -11,56 +11,35 @@
 #include <queue>
 #include <set>
 #include <sstream>
-#include <stdlib.h>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
-#define MAX_WEIGTH 25
+#include "random.h"
+
+static constexpr int MAX_WEIGTH = 25;
+
 using namespace std;
 
 typeStatus typing;
 
-int myrnd(int have, int largest1, int largest2)
-{
-    if (have == largest1)
-    {
+static int myrnd(std::mt19937& rng, int have, int largest1, int largest2) {
+    if (have == largest1) {
         return 0;
     }
-    return rand() % min(largest2, (largest1 - have + 1));
+    return random_int(rng, min(largest2 - 1, largest1 - have));
 }
 
-int rnd(int limit)
-{
-    return (int)((((double)((long int)limit) * random())) / (RAND_MAX + 1.0));
-}
-
-int rnd1(int limit)
-{
-    return 1 + (int)((((double)((long int)limit) * random())) / (RAND_MAX + 1.0));
-}
-
-int rnd2(int limit) { return limit / 2 + rnd(limit / 2); }
-
-int rnd3(int locs, int limit)
-{
-    return (int)(locs * (1.0 + (double)(((long int)(limit - 1)) * random()) /
-                                   (RAND_MAX + 1.0)));
-}
-
-Waypoint::Waypoint(int locs) : visited_s(false), visited_r(false)
-{
-    int x = rnd(locs);
-    soil = (x % 2 == 0);
-    x = rnd(locs);
-    rock = (x % 2 == 0);
-    x = rnd(10);
-    sunny = (x < 3);
+Waypoint::Waypoint(std::mt19937 &rng, int locs) : visited_s(false), visited_r(false) {
+    soil = (random_int(rng, locs - 1) % 2 == 0);
+    rock = (random_int(rng, locs - 1) % 2 == 0);
+    sunny = (random_int(rng, 9) < 3); // 30%
 }
 
 /*Camera::Camera(int rovs, int obs) :
-        cal_targ(rnd(obs)), onboard(rnd(rovs)) {
+        cal_targ(random_int(obs)), onboard(random_int(rovs)) {
 
-        int x = rnd(7);
+        int x = random_int(7);
         colour=(x%2==0);
         x/=2;
         high_res=(x%2==0);
@@ -68,63 +47,44 @@ Waypoint::Waypoint(int locs) : visited_s(false), visited_r(false)
         low_res=(x%2==0);
 }*/
 
-Camera::Camera(int rover, int obs) : cal_targ(rnd(obs)), onboard(rover)
-{
-    int x = rnd(7);
-    colour = (x % 2 == 0);
-    x /= 2;
-    high_res = (x % 2 == 0);
-    x /= 2;
-    low_res = (x % 2 == 0);
+Camera::Camera(std::mt19937 &rng, int rover, int obs) : cal_targ(random_int(rng, obs - 1)), onboard(rover) {
+    unsigned int x = random_int(rng, 1, 7); // at least 1 bit, i.e., one mode, is set
+    colour = x & 1;
+    high_res = x & 2;
+    low_res = x & 4;
 }
 
-int Camera::getmode() const
-{
-    int nmodes = colour + high_res + low_res;
-    int tmode = rnd1(nmodes);
-    nmodes = 0;
-    if (colour && tmode)
-    {
-        --tmode;
-        nmodes = 3;
-    };
-    if (high_res && tmode)
-    {
-        --tmode;
-        nmodes = 1;
-    };
-    if (low_res && tmode)
-    {
-        nmodes = 2;
-    };
-    return nmodes;
+int Camera::getmode(std::mt19937 &rng) const {
+    int modes[3] = {};
+    int i = 0;//colour + high_res + low_res;
+
+    if (colour) modes[i++] = 3;
+    if (high_res) modes[i++] = 1;
+    if (low_res) modes[i++] = 2;
+
+    if (i == 0) abort();
+
+    return modes[random_int(rng, 0, i - 1)];
 }
 
-Objective::Objective(int locs)
-{
-    int x = rnd1(locs);
-    for (int i = 0; i < x; i++)
-    {
-        int y = rnd(locs);
-        vis_from.push_back(y);
+Objective::Objective(std::mt19937 &rng, int locs) {
+    int x = random_int(rng, 1, locs);
+    for (int i = 0; i < x; i++) {
+        vis_from.push_back(random_int(rng, locs - 1));
     }
 }
 
-void Map::explore(graph &g, int start, set<int> &reached)
-{
+void Map::explore(graph &g, int start, set<int> &reached) {
     queue<int> togo;
 
     togo.push(start);
     reached.insert(start);
-    while (!togo.empty())
-    {
+    while (!togo.empty()) {
         int loc = togo.front();
         togo.pop();
 
-        for (set<int>::const_iterator i = g[loc].begin(); i != g[loc].end(); ++i)
-        {
-            if (find(reached.begin(), reached.end(), *i) == reached.end())
-            {
+        for (auto i = g[loc].begin(); i != g[loc].end(); ++i) {
+            if (reached.find(*i) == reached.end()) {
                 togo.push(*i);
                 reached.insert(*i);
             };
@@ -132,18 +92,14 @@ void Map::explore(graph &g, int start, set<int> &reached)
     };
 }
 
-void Map::connect(graph &g)
-{
+void Map::connect(std::mt19937 &rng, graph &g) {
     set<int> reached;
-    int start = rnd(waypoints);
+    int start = random_int(rng, waypoints - 1);
     explore(g, start, reached);
-    while (reached.size() != waypoints)
-    {
+    while (reached.size() != waypoints) {
         int next = -1;
-        for (int i = 0; i < waypoints; ++i)
-        {
-            if (find(reached.begin(), reached.end(), i) == reached.end())
-            {
+        for (int i = 0; i < waypoints; ++i) {
+            if (reached.find(i) == reached.end()) {
                 next = i;
                 break;
             }
@@ -156,42 +112,31 @@ void Map::connect(graph &g)
     };
 }
 
-Map::Map(int s) : waypoints(s)
-{
-    for (int i = 0; i < s; ++i)
-    {
-        for (int j = 0; j < 5; ++j)
-        {
-            int f = rnd(s);
-            int t = rnd(s);
-            if (f == t)
-            {
+Map::Map(std::mt19937 &rng, int s) : waypoints(s) {
+    for (int i = 0; i < s; ++i) {
+        for (int j = 0; j < 5; ++j) {
+            int f = random_int(rng, s - 1);
+            int t = random_int(rng, s - 1);
+            if (f == t) {
                 continue;
             }
-            if (path[t].find(f) == path[t].end())
-            {
+            if (path[t].find(f) == path[t].end()) {
                 path[f].insert(t);
             }
         };
     };
-    connect(path);
+    connect(rng, path);
 }
 
-void Map::write(ostream &o) const
-{
+void Map::write(ostream &o) const {
 
-    for (graph::const_iterator i = path.begin(); i != path.end(); ++i)
-    {
-        for (set<int>::const_iterator j = i->second.begin(); j != i->second.end();
-             ++j)
-        {
-            if (i->first == *j)
-            {
+    for (auto i = path.begin(); i != path.end(); ++i) {
+        for (auto j = i->second.begin(); j != i->second.end(); ++j) {
+            if (i->first == *j) {
                 continue;
             }
             if (path.find(*j)->second.find(i->first) != path.find(*j)->second.end() &&
-                *j < i->first)
-            {
+                *j < i->first) {
                 continue;
             }
 
@@ -206,18 +151,15 @@ int Map::size() const { return waypoints; }
 // TODO: return to the original way of making rovers
 /*
 Rover::Rover(int locs, Map & m) :
-        location(rnd(locs)) {
+        location(random_int(locs - 1)) {
         //cout << "Start of Rover" << endl;
         //cout << "location: " << location << " locs: " << locs << endl;
-        rechargerate=rnd1(10)+10;
-        int x = rnd(7);
-        soil=x%2==0 ? true : false;
-        x/=2;
-        rock=x%2==0 ? true : false;
-        x/=2;
-        image=x%2==0 ? true : false;
+        rechargerate=random_int(10) + 10;
+        soil = random_int(rng, 1) == 0;
+        rock = random_int(rng, 1) == 0;
+        image = random_int(rng, 1) == 0;
 
-        int radius = locs/3 + rnd(locs);
+        int radius = locs/3 + random_int(locs - 1);
         vector<int> reachables;
 
         reachables.push_back(location);
@@ -234,7 +176,7 @@ m.path[i].find(l)!=m.path[i].end()) { int j = 0; for (; j<travs.size(); ++j) {
                                         }
                                 }
                                 if (j == travs.size()) {
-                                        int y = rnd(10);
+                                        int y = random_int(9);
                                         if (y>2 || travs.empty()) {
                                                 travs.push_back(make_pair(l,
 i)); travs.push_back(make_pair(i, l)); reachables.push_back(i);
@@ -248,111 +190,89 @@ i)); travs.push_back(make_pair(i, l)); reachables.push_back(i);
         //cout << "End of Rover" << endl;
 }*/
 
-Rover::Rover(int locs, Map &m) : location(rnd(locs))
-{
+Rover::Rover(std::mt19937& rng, int locs, Map &m) : location(random_int(rng, locs - 1)) {
     // cout << "Start of Rover" << endl;
     // cout << "location: " << location << " locs: " << locs << endl;
-    rechargerate = rnd1(10) + 10;
+    rechargerate = random_int(rng, 11, 20);
     soil = true;
     rock = true;
     image = true;
 
-    for (graph::const_iterator i = m.path.begin(); i != m.path.end(); ++i)
-    {
-        for (set<int>::const_iterator j = i->second.begin(); j != i->second.end();
-             ++j)
-        {
-            if (i->first == *j)
-            {
+    for (auto i = m.path.begin(); i != m.path.end(); ++i) {
+        for (auto j = i->second.begin(); j != i->second.end();
+             ++j) {
+            if (i->first == *j) {
                 continue;
             }
 
             if (m.path.find(*j)->second.find(i->first) !=
-                    m.path.find(*j)->second.end() &&
-                *j < i->first)
-            {
+                m.path.find(*j)->second.end() &&
+                *j < i->first) {
                 continue;
             }
 
-            travs.push_back(make_pair(i->first, *j));
-            travs.push_back(make_pair(*j, i->first));
+            travs.emplace_back(i->first, *j);
+            travs.emplace_back(*j, i->first);
         }
     }
 }
 
-void Rover::makeVisible(int gp, Map mp)
-{
-
+void Rover::makeVisible(std::mt19937& rng, int gp, Map mp) {
     vector<pair<int, int>>::const_iterator vi = travs.begin();
-    for (; (vi != travs.end()); ++vi)
-    {
+    for (; (vi != travs.end()); ++vi) {
         int l1 = vi->first;
         int l2 = vi->second;
 
         if (mp.path[l1].find(gp) != mp.path[l1].end() ||
-            mp.path[l2].find(gp) != mp.path[l2].end())
-        {
+            mp.path[l2].find(gp) != mp.path[l2].end()) {
 
             break;
         }
     }
-    if (vi == travs.end())
-    {
-        int w = rnd(travs.size());
+    if (vi == travs.end()) {
+        int w = random_int(rng, static_cast<int>(travs.size()) - 1);
         pair<int, int> *it = &travs[w];
         mp.path[gp].insert(it->first);
         mp.path[it->first].insert(gp);
     }
 }
 
-void Rover::makeChargeable(vector<Waypoint> &waypoints)
-{
+void Rover::makeChargeable(std::mt19937& rng, vector<Waypoint> &waypoints) {
     vector<pair<int, int>>::const_iterator vi = travs.begin();
-    for (; (vi != travs.end()); ++vi)
-    {
+    for (; (vi != travs.end()); ++vi) {
         int l1 = vi->first;
 
-        if (waypoints[l1].sunny)
-        {
+        if (waypoints[l1].sunny) {
             break;
         }
     }
-    if (vi == travs.end())
-    {
-        int w = rnd(travs.size());
+    if (vi == travs.end()) {
+        int w = random_int(rng, static_cast<int>(travs.size()) - 1);
         pair<int, int> *it = &travs[w];
         waypoints[it->first].sunny = true;
     }
 }
 
-ostream &operator<<(ostream &o, const Goal &g)
-{
+ostream &operator<<(ostream &o, const Goal &g) {
     o << g.s1 << g.i << g.s2;
     return o;
 }
 
 vector<pair<int, int>> getsuitable(vector<Rover> rovers,
-                                   vector<Objective> objectives)
-{
+                                   vector<Objective> objectives) {
     vector<pair<int, int>> ps;
-    for (int k = 0; k < rovers.size(); ++k)
-    {
+    for (int k = 0; k < rovers.size(); ++k) {
 
-        for (int v = 0; v < objectives.size(); ++v)
-        {
-            for (vector<int>::iterator w = objectives[v].vis_from.begin();
-                 w != objectives[v].vis_from.end(); ++w)
-            {
+        for (int v = 0; v < objectives.size(); ++v) {
+            for (auto w = objectives[v].vis_from.begin();
+                 w != objectives[v].vis_from.end(); ++w) {
                 vector<pair<int, int>>::const_iterator vi = rovers[k].travs.begin();
-                for (; (vi != rovers[k].travs.end()); ++vi)
-                {
+                for (; (vi != rovers[k].travs.end()); ++vi) {
 
-                    if (vi->second == *w || vi->first == *w)
-                    {
+                    if (vi->second == *w || vi->first == *w) {
 
-                        if (!rovers[k].cams.empty())
-                        {
-                            ps.push_back(make_pair(v, k));
+                        if (!rovers[k].cams.empty()) {
+                            ps.emplace_back(v, k);
                         }
                     }
                 }
@@ -362,24 +282,18 @@ vector<pair<int, int>> getsuitable(vector<Rover> rovers,
     return ps;
 }
 
-vector<int> rock_sites(vector<Rover> rovers, vector<Waypoint> waypoints)
-{
+vector<int> rock_sites(vector<Rover> rovers, vector<Waypoint> waypoints) {
     set<pair<int, int>> ps;
-    for (int k = 0; k < rovers.size(); ++k)
-    {
+    for (int k = 0; k < rovers.size(); ++k) {
 
-        for (int v = 0; v < waypoints.size(); ++v)
-        {
+        for (int v = 0; v < waypoints.size(); ++v) {
 
             vector<pair<int, int>>::const_iterator vi = rovers[k].travs.begin();
-            for (; (vi != rovers[k].travs.end()); ++vi)
-            {
+            for (; (vi != rovers[k].travs.end()); ++vi) {
 
-                if (vi->second == v || vi->first == v)
-                {
+                if (vi->second == v || vi->first == v) {
 
-                    if (rovers[k].rock && waypoints[v].rock)
-                    {
+                    if (rovers[k].rock && waypoints[v].rock) {
                         ps.insert(make_pair(k, v));
                     }
                 }
@@ -391,39 +305,30 @@ vector<int> rock_sites(vector<Rover> rovers, vector<Waypoint> waypoints)
     return vps;
 }
 
-vector<int> soil_sites(vector<Rover> rovers, vector<Waypoint> waypoints)
-{
+vector<int> soil_sites(vector<Rover> rovers, vector<Waypoint> waypoints) {
     set<pair<int, int>> ps;
-    for (int k = 0; k < rovers.size(); ++k)
-    {
-
-        for (int v = 0; v < waypoints.size(); ++v)
-        {
-
+    for (int k = 0; k < rovers.size(); ++k) {
+        for (int v = 0; v < waypoints.size(); ++v) {
             vector<pair<int, int>>::const_iterator vi = rovers[k].travs.begin();
-            for (; (vi != rovers[k].travs.end()); ++vi)
-            {
+            for (; (vi != rovers[k].travs.end()); ++vi) {
 
-                if (vi->second == v || vi->first == v)
-                {
+                if (vi->second == v || vi->first == v) {
 
-                    if (rovers[k].soil && waypoints[v].soil)
-                    {
+                    if (rovers[k].soil && waypoints[v].soil) {
                         ps.insert(make_pair(k, v));
                     }
                 }
             }
         }
     }
+
     vector<int> vps(ps.size());
     transform(ps.begin(), ps.end(), vps.begin(), select2nd<pair<int, int>>());
     return vps;
 }
 
-RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
-    : seed(s), probtype(d.probtype)
-{
-    srandom(s);
+RoverDom::RoverDom(std::mt19937& rng, unsigned long long s, const RoverDescriptor &d)
+        : seed(s), probtype(d.probtype) {
     numRovers = d.numRovers;
     numWaypoints = d.numWaypoints;
     numCameras = d.numCameras;
@@ -433,14 +338,13 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
     minProb = d.minProb;
     maxProb = d.maxProb;
 
-    Map mp(numWaypoints);
+    Map mp(rng, numWaypoints);
     m = mp;
 
-    GP = rnd(numWaypoints);
+    GP = random_int(rng, numWaypoints - 1);
     // cout << "line: 337" << endl;
     bool make_one_rover = false;
-    if (numRovers == 1)
-    {
+    if (numRovers == 1) {
         // this is to make sure that a problem with rover
         // looks like exactly the problem with two rovers when
         // the seed numbers are the same.
@@ -448,34 +352,29 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
         numRovers = 2;
     }
 
-    for (int i = 0; i < numRovers; ++i)
-    {
-        Rover r(numWaypoints, mp);
+    for (int i = 0; i < numRovers; ++i) {
+        Rover r(rng, numWaypoints, mp);
 
-        r.makeVisible(GP, mp);
+        r.makeVisible(rng, GP, mp);
         // exit(0);
         rovers.push_back(r);
     };
 
     // assigning all the cameras to the first rover
-    for (int i = 0; i < numCameras; ++i)
-    {
-        Camera c(0, numObjectives);
+    for (int i = 0; i < numCameras; ++i) {
+        Camera c(rng, 0, numObjectives);
         rovers[c.onboard].image = true;
-        rovers[c.onboard].cams.push_back(cameras.size());
+        rovers[c.onboard].cams.push_back(static_cast<int>(cameras.size()));
         cameras.push_back(c);
     }
 
     // making the camera on the other rover the same as those on the first one.
     vector<Camera> temp = cameras;
-    for (int i = 1; i < rovers.size(); ++i)
-    {
-        for (int c = 0; c < temp.size(); ++c)
-        {
-            Camera camera = temp[c];
+    for (int i = 1; i < rovers.size(); ++i) {
+        for (auto camera : temp) {
             camera.onboard = i;
             rovers[i].image = true;
-            rovers[i].cams.push_back(cameras.size());
+            rovers[i].cams.push_back(static_cast<int>(cameras.size()));
             cameras.push_back(camera);
         }
     }
@@ -495,33 +394,27 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
         }
     }*/
 
-    for (int i = 0; i < numObjectives; ++i)
-    {
-        Objective o(numWaypoints);
+    for (int i = 0; i < numObjectives; ++i) {
+        Objective o(rng, numWaypoints);
         objectives.push_back(o);
-    };
+    }
 
-    for (int i = 0; i < numWaypoints; ++i)
-    {
-        Waypoint w(numWaypoints);
+    for (int i = 0; i < numWaypoints; ++i) {
+        Waypoint w(rng, numWaypoints);
         waypoints.push_back(w);
-        for (int j = 0; j < rovers.size(); ++j)
-        {
-            for (vector<pair<int, int>>::iterator k = rovers[j].travs.begin();
-                 k != rovers[j].travs.end(); ++k)
-            {
-                if ((*k).first == waypoints.size() || (*k).second == waypoints.size())
-                {
+        for (int j = 0; j < rovers.size(); ++j) {
+            for (auto k = rovers[j].travs.begin();
+                 k != rovers[j].travs.end(); ++k) {
+                if ((*k).first == waypoints.size() || (*k).second == waypoints.size()) {
                     w.can_visit.insert(j);
                 }
             }
         }
-    };
-    for (int i = 0; i < numRovers; ++i)
-    {
+    }
 
-        rovers[i].makeChargeable(waypoints);
-    };
+    for (int i = 0; i < numRovers; ++i) {
+        rovers[i].makeChargeable(rng, waypoints);
+    }
 
     // cout << numgoals << endl;
     // int numsoilgoals = rand() % (min(numgoals, numWaypoints - 1));// + numgoals
@@ -532,55 +425,50 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
     //         numimagegoals = numgoals - numrockgoals - numsoilgoals;
     //     }
     // }
-    // int numsoilgoals = rnd1(numgoals) + numgoals/3;
-    // int numrockgoals = rnd1(numgoals) + numgoals/3;
-    // int numimagegoals = rnd1(numgoals) + numgoals/3;
+    // int numsoilgoals = random_int(1, numgoals) + numgoals/3;
+    // int numrockgoals = random_int(1, numgoals) + numgoals/3;
+    // int numimagegoals = random_int(1, numgoals) + numgoals/3;
     // cout << "#image_goals: " << numimagegoals << endl;
+
     vector<int> accessible_for_soil = soil_sites(rovers, waypoints);
     vector<int> accessible_for_rock = rock_sites(rovers, waypoints);
     vector<pair<int, int>> image_suitable_rovers =
-        getsuitable(rovers, objectives);
+            getsuitable(rovers, objectives);
     set<int> ss;
     copy(accessible_for_soil.begin(), accessible_for_soil.end(),
          inserter(ss, ss.begin()));
-    int MAXSOIL = ss.size();
+    int MAXSOIL = static_cast<int>(ss.size());
     ss.clear();
     copy(accessible_for_rock.begin(), accessible_for_rock.end(),
          inserter(ss, ss.begin()));
-    int MAXROCK = ss.size();
+    int MAXROCK = static_cast<int>(ss.size());
     ss.clear();
 
-    int numimagegoals = myrnd(0, numgoals, image_suitable_rovers.size() + 1);
-    int numsoilgoals = myrnd(numimagegoals, numgoals, MAXSOIL);
-    int numrockgoals = myrnd(numsoilgoals + numimagegoals, numgoals, MAXROCK);
-    bool canaddmore = numimagegoals < (int)image_suitable_rovers.size() ||
-                      numsoilgoals < (int)accessible_for_soil.size() ||
-                      numrockgoals < (int)accessible_for_rock.size();
-    while (canaddmore && numimagegoals + numsoilgoals + numrockgoals < numgoals)
-    {
+    int numimagegoals = myrnd(rng, 0, numgoals, static_cast<int>(image_suitable_rovers.size()) + 1);
+    int numsoilgoals = myrnd(rng, numimagegoals, numgoals, MAXSOIL);
+    int numrockgoals = myrnd(rng, numsoilgoals + numimagegoals, numgoals, MAXROCK);
+    bool canaddmore = numimagegoals < (int) image_suitable_rovers.size() ||
+                      numsoilgoals < (int) accessible_for_soil.size() ||
+                      numrockgoals < (int) accessible_for_rock.size();
+    while (canaddmore && numimagegoals + numsoilgoals + numrockgoals < numgoals) {
         numimagegoals +=
-            myrnd(numimagegoals + numsoilgoals + numrockgoals, numgoals,
-                  image_suitable_rovers.size() - numimagegoals + 1);
-        numsoilgoals += myrnd(numimagegoals + numsoilgoals + numrockgoals, numgoals,
+                myrnd(rng, numimagegoals + numsoilgoals + numrockgoals, numgoals,
+                      static_cast<int>(image_suitable_rovers.size()) - numimagegoals + 1);
+        numsoilgoals += myrnd(rng, numimagegoals + numsoilgoals + numrockgoals, numgoals,
                               MAXSOIL - numsoilgoals);
-        numrockgoals += myrnd(numimagegoals + numsoilgoals + numrockgoals, numgoals,
+        numrockgoals += myrnd(rng, numimagegoals + numsoilgoals + numrockgoals, numgoals,
                               MAXROCK - numrockgoals);
-        canaddmore = numimagegoals < (int)image_suitable_rovers.size() ||
-                     numsoilgoals < (int)accessible_for_soil.size() ||
-                     numrockgoals < (int)accessible_for_rock.size();
+        canaddmore = numimagegoals < (int) image_suitable_rovers.size() ||
+                     numsoilgoals < (int) accessible_for_soil.size() ||
+                     numrockgoals < (int) accessible_for_rock.size();
     }
 
-    if (!accessible_for_soil.empty())
-    {
-        for (int i = 0; i < numsoilgoals;)
-        {
-
-            int fi = rnd(accessible_for_soil.size());
+    if (!accessible_for_soil.empty()) {
+        for (int i = 0; i < numsoilgoals;) {
+            int fi = random_int(rng, static_cast<int>(accessible_for_soil.size()) - 1);
             int *s = &accessible_for_soil[fi];
 
-            if (!waypoints[*s].visited_s)
-            {
-
+            if (!waypoints[*s].visited_s) {
                 Goal g("(communicated_soil_data waypoint", *s, ")", 2);
                 waypoints[*s].visited_s = true;
                 thegoals.push_back(g);
@@ -594,17 +482,12 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
     // copy(accessible_for_rock.begin(), accessible_for_rock.end(), inserter(ss,
     //         ss.begin()));
 
-    if (!accessible_for_rock.empty())
-    {
-        for (int i = 0; i < numrockgoals;)
-        {
-
-            int fi = rnd(accessible_for_rock.size());
+    if (!accessible_for_rock.empty()) {
+        for (int i = 0; i < numrockgoals;) {
+            int fi = random_int(rng, static_cast<int>(accessible_for_rock.size()) - 1);
             int *s = &accessible_for_rock[fi];
 
-            if (!waypoints[*s].visited_r)
-            {
-
+            if (!waypoints[*s].visited_r) {
                 Goal g("(communicated_rock_data waypoint", *s, ")", 2);
                 waypoints[*s].visited_r = true;
                 thegoals.push_back(g);
@@ -614,111 +497,96 @@ RoverDom::RoverDom(unsigned int s, const RoverDescriptor &d)
         }
     }
     // cout << "image_suitable.size(): " << image_suitable_rovers.size() << endl;
-    numimagegoals = min((int)image_suitable_rovers.size(), numimagegoals);
+    numimagegoals = min((int) image_suitable_rovers.size(), numimagegoals);
     // cout << "line: 440" << endl;
-    for (int i = 0; i < numimagegoals;)
-    {
-        int fi = rnd(image_suitable_rovers.size());
+
+    for (int i = 0; i < numimagegoals;) {
+        int fi = random_int(rng, static_cast<int>(image_suitable_rovers.size()) - 1);
         pair<int, int> *f = &image_suitable_rovers[fi];
-        int x = rnd(rovers[(*f).second].cams.size());
+        int x = random_int(rng, static_cast<int>(rovers[(*f).second].cams.size()) - 1);
         int w = (*f).first;
 
         int xth = (rovers[(*f).second].cams)[x];
 
-        int mode = cameras[xth].getmode();
-        switch (mode)
-        {
-        case 1:
-        {
-            if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
-                     1) == objectives[w].requests.end())
-            {
-                Goal g("(communicated_image_data objective", w, " high_res)", 3);
-                objectives[w].requests.push_back(1);
-                thegoals.push_back(g);
-                goal_objectives.insert(w);
-                i++;
+        int mode = cameras[xth].getmode(rng);
+        switch (mode) {
+            case 1: {
+                if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
+                         1) == objectives[w].requests.end()) {
+                    Goal g("(communicated_image_data objective", w, " high_res)", 3);
+                    objectives[w].requests.push_back(1);
+                    thegoals.push_back(g);
+                    goal_objectives.insert(w);
+                    i++;
+                }
+                break;
             }
-            break;
-        };
 
-        case 2:
-        {
-            if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
-                     2) == objectives[w].requests.end())
-            {
-                Goal g("(communicated_image_data objective", w, " low_res)", 2);
-                objectives[w].requests.push_back(2);
-                thegoals.push_back(g);
-                goal_objectives.insert(w);
-                i++;
+            case 2: {
+                if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
+                         2) == objectives[w].requests.end()) {
+                    Goal g("(communicated_image_data objective", w, " low_res)", 2);
+                    objectives[w].requests.push_back(2);
+                    thegoals.push_back(g);
+                    goal_objectives.insert(w);
+                    i++;
+                }
+                break;
             }
-            break;
-        };
-        default:
-        {
-            if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
-                     3) == objectives[w].requests.end())
-            {
-                Goal g("(communicated_image_data objective", w, " colour)", 2);
-                objectives[w].requests.push_back(3);
-                thegoals.push_back(g);
-                goal_objectives.insert(w);
-                i++;
+
+            default: {
+                if (find(objectives[w].requests.begin(), objectives[w].requests.end(),
+                         3) == objectives[w].requests.end()) {
+                    Goal g("(communicated_image_data objective", w, " colour)", 2);
+                    objectives[w].requests.push_back(3);
+                    thegoals.push_back(g);
+                    goal_objectives.insert(w);
+                    i++;
+                }
+                break;
             }
-            break;
-        }
         }
     }
-    if (make_one_rover)
-    {
+
+    if (make_one_rover) {
         rovers.pop_back();
     }
 }
 
-void RoverDom::set_initial_energy(vector<int> &energy)
-{
+void RoverDom::set_initial_energy(vector<int> &energy) {
     initial_energy = energy;
 }
 
-vector<vector<int>> RoverDom::get_graph()
-{
-
+vector<vector<int>> RoverDom::get_graph() {
     vector<vector<int>> output;
-    int n = waypoints.size();
+    int n = static_cast<int>(waypoints.size());
     output.resize(n);
-    for (int i = 0; i < n; ++i)
-    {
+    for (int i = 0; i < n; ++i) {
         output[i].resize(n, 0);
     }
 
-    if (rovers.size() > 2)
-    {
+    if (rovers.size() > 2) {
         cerr << "Solver does not support more than two rovers" << endl;
         exit(1);
     }
 
-    for (graph::const_iterator i = m.path.begin(); i != m.path.end(); ++i)
-    {
-        for (set<int>::const_iterator j = i->second.begin(); j != i->second.end();
-             ++j)
-        {
-            if (i->first == *j)
-            {
+    for (graph::const_iterator i = m.path.begin(); i != m.path.end(); ++i) {
+        for (auto j = i->second.begin(); j != i->second.end(); ++j) {
+            if (i->first == *j) {
                 continue;
             }
             if (m.path.find(*j)->second.find(i->first) !=
-                    m.path.find(*j)->second.end() &&
-                *j < i->first)
-            {
+                m.path.find(*j)->second.end() &&
+                *j < i->first) {
                 continue;
             }
             int from = i->first;
             int to = *j;
             output[from][to] = 1;
             output[to][from] = 1;
-        };
-    };
+        }
+    }
+
     return output;
 }
 
@@ -726,27 +594,23 @@ set<int> RoverDom::get_soil_locations() { return goal_soils; }
 
 set<int> RoverDom::get_rock_locations() { return goal_rocks; }
 
-vector<pair<int, vector<int>>> RoverDom::get_objectives()
-{
+vector<pair<int, vector<int>>> RoverDom::get_objectives() {
     vector<pair<int, vector<int>>> output;
     set<int>::iterator curr, end = goal_objectives.end();
-    for (curr = goal_objectives.begin(); curr != end; ++curr)
-    {
+    for (curr = goal_objectives.begin(); curr != end; ++curr) {
         int i = (*curr);
         vector<int> locations;
-        for (int j = 0; j < objectives[i].vis_from.size(); ++j)
-        {
-            locations.push_back(objectives[i].vis_from[j]);
+        for (int j : objectives[i].vis_from) {
+            locations.push_back(j);
         }
-        output.push_back(make_pair(i, locations));
+        output.emplace_back(i, locations);
     }
     return output;
 }
 
 int RoverDom::get_lander_location() { return GP; }
 
-vector<Rover> RoverDom::get_rovers()
-{
+vector<Rover> RoverDom::get_rovers() {
     // assert(rovers.size() == 1);
     // return rovers[0].location;
     return rovers;
@@ -762,19 +626,13 @@ vector<Rover> RoverDom::get_rovers()
         weigthed_graph = rs.get_weigthed_graph();
 }*/
 
-void RoverDom::write_domain(ostream &o) const
-{
+void RoverDom::write_domain(ostream &o) const {
     size_t num_roads = 0;
-    for (size_t i = 0; i < weigthed_graph.size(); i++)
-    {
-        for (size_t j = i + 1; j < weigthed_graph[i].size(); j++)
-        {
-            if (weigthed_graph[i][j] != -1)
-            {
+    for (size_t i = 0; i < weigthed_graph.size(); i++) {
+        for (size_t j = i + 1; j < weigthed_graph[i].size(); j++) {
+            if (weigthed_graph[i][j] != -1) {
                 num_roads++;
-            }
-            else if (weigthed_graph[j][i] != -1)
-            {
+            } else if (weigthed_graph[j][i] != -1) {
                 num_roads++;
             }
         }
@@ -795,14 +653,12 @@ void RoverDom::write_domain(ostream &o) const
     o << ")\n(:requirements :typing :action-costs)\n(:types rover waypoint store "
          "camera mode lander objective road)\n\n";
     o << "(:constants ";
-    for (size_t i = 0; i < num_roads; i++)
-    {
+    for (size_t i = 0; i < num_roads; i++) {
         o << "road" << i << " ";
     }
     o << "- road\n";
     o << "            ";
-    for (size_t i = 0; i < weigthed_graph.size(); i++)
-    {
+    for (size_t i = 0; i < weigthed_graph.size(); i++) {
         o << "waypoint" << i << " ";
     }
     o << "- waypoint)\n\n";
@@ -897,12 +753,9 @@ void RoverDom::write_domain(ostream &o) const
       << ")\n\n";
 
     size_t curroad = 0;
-    for (size_t i = 0; i < weigthed_graph.size(); ++i)
-    {
-        for (size_t j = i + 1; j < weigthed_graph.size(); ++j)
-        {
-            if (weigthed_graph[i][j] != -1)
-            {
+    for (size_t i = 0; i < weigthed_graph.size(); ++i) {
+        for (size_t j = i + 1; j < weigthed_graph.size(); ++j) {
+            if (weigthed_graph[i][j] != -1) {
                 o << "(:action try-navigate-l" << i << "-l" << j << "\n"
                   << "    :parameters (?x - rover)\n"
                   << "    :precondition (and (can_traverse ?x waypoint" << i
@@ -967,12 +820,10 @@ void RoverDom::write_domain(ostream &o) const
     o << ")\n";
 }
 
-void RoverDom::write(ostream &o) const
-{
+void RoverDom::write(ostream &o) const {
     int max_initial_energy = -1;
-    for (int i = 0; i < initial_energy.size(); ++i)
-    {
-        max_initial_energy = max(max_initial_energy, initial_energy[i]);
+    for (int i : initial_energy) {
+        max_initial_energy = max(max_initial_energy, i);
     }
     max_initial_energy = max(max_initial_energy, MAX_WEIGTH);
 
@@ -1003,32 +854,26 @@ void RoverDom::write(ostream &o) const
     o << ")\n(:objects\n\t";
 
     o << "general ";
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Lander\n\t";
     }
 
     o << "colour high_res low_res ";
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Mode\n\t";
     }
 
-    for (int i = 0; i < numRovers; ++i)
-    {
+    for (int i = 0; i < numRovers; ++i) {
         o << "rover" << i << " ";
     };
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Rover\n\t";
     }
 
-    for (int i = 0; i < numRovers; ++i)
-    {
+    for (int i = 0; i < numRovers; ++i) {
         o << "rover" << i << "store ";
     };
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Store\n\t";
     }
     // for (int i = 0; i < numWaypoints; ++i) {
@@ -1038,21 +883,17 @@ void RoverDom::write(ostream &o) const
     //     o << "- Waypoint\n\t";
     // }
 
-    for (int i = 0; i < cameras.size(); ++i)
-    {
+    for (int i = 0; i < cameras.size(); ++i) {
         o << "camera" << i << " ";
     };
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Camera\n\t";
     }
 
-    for (int i = 0; i < numObjectives; ++i)
-    {
+    for (int i = 0; i < numObjectives; ++i) {
         o << "objective" << i << " ";
     };
-    if (typing == ON)
-    {
+    if (typing == ON) {
         o << "- Objective\n\t";
     }
 
@@ -1068,12 +909,9 @@ void RoverDom::write(ostream &o) const
     o << ")\n(:init\n";
 
     size_t num_roads = 0;
-    for (size_t i = 0; i < weigthed_graph.size(); i++)
-    {
-        for (size_t j = i + 1; j < weigthed_graph.size(); j++)
-        {
-            if (weigthed_graph[i][j] != -1)
-            {
+    for (size_t i = 0; i < weigthed_graph.size(); i++) {
+        for (size_t j = i + 1; j < weigthed_graph.size(); j++) {
+            if (weigthed_graph[i][j] != -1) {
                 o << "    (road_isunknown road" << num_roads << ")\n";
                 num_roads++;
             }
@@ -1117,12 +955,10 @@ void RoverDom::write(ostream &o) const
     //     }
     // }
 
-    if (typing == OFF)
-    {
+    if (typing == OFF) {
         o << "\t(lander general)\n";
     }
-    if (typing == OFF)
-    {
+    if (typing == OFF) {
         o << "\t(mode colour)\n";
         o << "\t(mode high_res)\n";
         o << "\t(mode low_res)\n";
@@ -1131,18 +967,14 @@ void RoverDom::write(ostream &o) const
     /*if (probtype==RoverDescriptor::NUMERIC)
         o << "\t(= (recharges) 0)\n";*/
 
-    for (int i = 0; i < waypoints.size(); ++i)
-    {
-        if (typing == OFF)
-        {
+    for (int i = 0; i < waypoints.size(); ++i) {
+        if (typing == OFF) {
             o << "\t(waypoint waypoint" << i << ")\n";
         };
-        if (waypoints[i].soil)
-        {
+        if (waypoints[i].soil) {
             o << "\t(at_soil_sample waypoint" << i << ")\n";
         }
-        if (waypoints[i].rock)
-        {
+        if (waypoints[i].rock) {
             o << "\t(at_rock_sample waypoint" << i << ")\n";
         }
 
@@ -1156,27 +988,21 @@ void RoverDom::write(ostream &o) const
     o << "\t(channel_free general)\n";
 
     // assert(rovers.size() == 1);
-    for (int i = 0; i < rovers.size(); ++i)
-    {
+    for (int i = 0; i < rovers.size(); ++i) {
         if (probtype == RoverDescriptor::HARD ||
             probtype == RoverDescriptor::HARD_COST ||
-            probtype == RoverDescriptor::TIMED)
-        {
+            probtype == RoverDescriptor::TIMED) {
             o << "\t(energy rover" << i << " level" << initial_energy[i] << ")"
               << endl;
-        }
-        else if (probtype == RoverDescriptor::METRIC)
-        {
+        } else if (probtype == RoverDescriptor::METRIC) {
             o << "\t(= (energy rover" << i << ") " << initial_energy[i] << ")\n";
         }
 
-        if (probtype == RoverDescriptor::TIMED)
-        {
+        if (probtype == RoverDescriptor::TIMED) {
             o << "\t(= (recharge-rate rover" << i << ") " << rovers[i].rechargerate
               << ")\n";
         }
-        if (typing == OFF)
-        {
+        if (typing == OFF) {
             o << "\t(rover rover" << i << ")\n";
             o << "\t(store rover" << i << "store)\n";
         };
@@ -1187,21 +1013,17 @@ void RoverDom::write(ostream &o) const
         o << "\t(store_of rover" << i << "store rover" << i << ")\n";
         o << "\t(empty rover" << i << "store)\n";
 
-        if (rovers[i].soil)
-        {
+        if (rovers[i].soil) {
             o << "\t(equipped_for_soil_analysis rover" << i << ")\n";
         }
-        if (rovers[i].rock)
-        {
+        if (rovers[i].rock) {
             o << "\t(equipped_for_rock_analysis rover" << i << ")\n";
         }
-        if (rovers[i].image)
-        {
+        if (rovers[i].image) {
             o << "\t(equipped_for_imaging rover" << i << ")\n";
         }
 
-        for (int j = 0; j < rovers[i].travs.size(); ++j)
-        {
+        for (int j = 0; j < rovers[i].travs.size(); ++j) {
             int from = (rovers[i].travs)[j].first;
             int to = (rovers[i].travs)[j].second;
             o << "\t(can_traverse rover" << i << " waypoint" << from << " waypoint"
@@ -1209,10 +1031,8 @@ void RoverDom::write(ostream &o) const
         }
     };
 
-    for (int i = 0; i < cameras.size(); ++i)
-    {
-        if (typing == OFF)
-        {
+    for (int i = 0; i < cameras.size(); ++i) {
+        if (typing == OFF) {
             o << "\t(camera camera" << i << ")\n";
         };
         o << "\t(on_board camera" << i << " ";
@@ -1222,40 +1042,32 @@ void RoverDom::write(ostream &o) const
         /*o << "\t(calibration_target camera" << i << " ";
         target(o, cameras[i]);
         o << ")\n";*/
-        for (int j = 0; j < numObjectives; ++j)
-        {
+        for (int j = 0; j < numObjectives; ++j) {
             o << "\t(calibration_target camera" << i << " objective" << j << " )\n";
         }
 
-        if (cameras[i].colour)
-        {
+        if (cameras[i].colour) {
             o << "\t(supports camera" << i << " colour)\n";
         }
-        if (cameras[i].high_res)
-        {
+        if (cameras[i].high_res) {
             o << "\t(supports camera" << i << " high_res)\n";
         }
-        if (cameras[i].low_res)
-        {
+        if (cameras[i].low_res) {
             o << "\t(supports camera" << i << " low_res)\n";
         }
     };
 
-    for (int i = 0; i < objectives.size(); ++i)
-    {
-        if (typing == OFF)
-        {
+    for (int i = 0; i < objectives.size(); ++i) {
+        if (typing == OFF) {
             o << "\t(objective objective" << i << ")\n";
         };
         set<int> printed;
-        for (int j = 0; j < objectives[i].vis_from.size(); ++j)
-        {
+        for (int j = 0; j < objectives[i].vis_from.size(); ++j) {
             // Hootan: this line is changed to diversify generated instances.
             // o << "\t(visible_from objective" << i << " waypoint" << j << ")\n";
             int l = objectives[i].vis_from[j];
-            set<int>::iterator it = printed.find(l);
-            if (it == printed.end())
-            {
+            auto it = printed.find(l);
+            if (it == printed.end()) {
                 o << "\t(visible_from objective" << i << " waypoint" << l << ")\n";
                 printed.insert(l);
             }
@@ -1263,8 +1075,7 @@ void RoverDom::write(ostream &o) const
     };
 
     if (probtype == RoverDescriptor::SOFT ||
-        probtype == RoverDescriptor::HARD_COST)
-    {
+        probtype == RoverDescriptor::HARD_COST) {
         o << "\t(= (total-cost) 0)\n";
     }
 
@@ -1283,14 +1094,12 @@ void RoverDom::write(ostream &o) const
     }*/
 }
 
-ostream &operator<<(ostream &o, const RoverDom &d)
-{
+ostream &operator<<(ostream &o, const RoverDom &d) {
     d.write(o);
     return o;
 }
 
-void usage()
-{
+void usage() {
     cout << "Usage: rovergen <seed> [-c|-o|-s|-t|-n|-m|-u|-f <filename>]\n";
     cout << "\t\t <#rovers> <#waypoints> <#objectives> <#cameras> <#goals> "
             "<#problems> <C> \n\n";
@@ -1304,8 +1113,7 @@ void usage()
 
 RoverDescriptor commandLine(int &seed, int &num_problems,
                             string &domain_filename, string &problem_filename,
-                            int argc, char *argv[])
-{
+                            int argc, char *argv[]) {
     RoverDescriptor::ProblemType probtype = RoverDescriptor::STRIPS;
     typing = ON;
 
@@ -1316,8 +1124,7 @@ RoverDescriptor commandLine(int &seed, int &num_problems,
     int minprob = 200;
     int maxprob = 200;
 
-    if (argc <= 0)
-    {
+    if (argc <= 0) {
         usage();
     }
 
@@ -1326,90 +1133,76 @@ RoverDescriptor commandLine(int &seed, int &num_problems,
     --argc;
     ++argv;
 
-    while (argc > 0)
-    {
-        if (*argv[0] == '-')
-        {
+    while (argc > 0) {
+        if (*argv[0] == '-') {
             // cout << argv[0][1] << endl;
-            switch (char o = argv[0][1])
-            {
+            switch (char o = argv[0][1]) {
 
-            case 'c':
-                probtype = RoverDescriptor::HARD_COST;
-                break;
-            case 'o':
-                probtype = RoverDescriptor::SOFT;
-                // cout << "soft" << endl;
-                break;
-            case 't':
-                probtype = RoverDescriptor::TIMED;
-                break;
-            case 's':
-                probtype = RoverDescriptor::SIMPLETIMED;
-                break;
-            case 'n':
-                probtype = RoverDescriptor::HARD;
-                break;
-            case 'm':
-                probtype = RoverDescriptor::METRIC;
-                break;
-            case 'u':
-                typing = OFF;
-                break;
-            default:
-                if (std::string(*argv) == "--problem-file")
-                {
-                    --argc;
-                    ++argv;
-                    problem_filename = string(argv[0]);
+                case 'c':
+                    probtype = RoverDescriptor::HARD_COST;
                     break;
-                }
-                else if (std::string(*argv) == "--domain-file")
-                {
-                    --argc;
-                    ++argv;
-                    domain_filename = string(argv[0]);
+                case 'o':
+                    probtype = RoverDescriptor::SOFT;
+                    // cout << "soft" << endl;
                     break;
-                }
-
-                --argc;
-                ++argv;
-                if (argc < 0)
-                {
-                    usage();
-                }
-                switch (o)
-                {
-                case 'x':
-                    maxprob = atoi(argv[0]);
+                case 't':
+                    probtype = RoverDescriptor::TIMED;
                     break;
-                case 'z':
-                    minprob = atoi(argv[0]);
+                case 's':
+                    probtype = RoverDescriptor::SIMPLETIMED;
+                    break;
+                case 'n':
+                    probtype = RoverDescriptor::HARD;
+                    break;
+                case 'm':
+                    probtype = RoverDescriptor::METRIC;
+                    break;
+                case 'u':
+                    typing = OFF;
                     break;
                 default:
-                    usage();
+                    if (std::string(*argv) == "--problem-file") {
+                        --argc;
+                        ++argv;
+                        problem_filename = string(argv[0]);
+                        break;
+                    } else if (std::string(*argv) == "--domain-file") {
+                        --argc;
+                        ++argv;
+                        domain_filename = string(argv[0]);
+                        break;
+                    }
+
+                    --argc;
+                    ++argv;
+                    if (argc < 0) {
+                        usage();
+                    }
+                    switch (o) {
+                        case 'x':
+                            maxprob = atoi(argv[0]);
+                            break;
+                        case 'z':
+                            minprob = atoi(argv[0]);
+                            break;
+                        default:
+                            usage();
+                            break;
+                    };
                     break;
-                };
-                break;
             };
             --argc;
             ++argv;
-        }
-        else
-        {
-            if (nxt == num_params)
-            {
+        } else {
+            if (nxt == num_params) {
                 usage();
             }
-            if (nxt == num_params - 1)
-            {
-                C = atof(argv[0]);
+            if (nxt == num_params - 1) {
+                C = static_cast<float>(atof(argv[0]));
                 ++argv;
                 --argc;
                 nxt++;
-            }
-            else
-            {
+            } else {
                 val[nxt++] = atoi(argv[0]);
                 ++argv;
                 --argc;
@@ -1417,8 +1210,7 @@ RoverDescriptor commandLine(int &seed, int &num_problems,
         };
     };
 
-    if (nxt < num_params)
-    {
+    if (nxt < num_params) {
         usage();
     }
     num_problems = val[5];
@@ -1426,8 +1218,7 @@ RoverDescriptor commandLine(int &seed, int &num_problems,
                            maxprob, probtype);
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     Logger logger("main", Logger::NONE);
 
     std::string _domain_file = "domain.pddl";
@@ -1439,12 +1230,12 @@ int main(int argc, char *argv[])
     RoverDescriptor d = commandLine(seed, num_problems, _domain_file,
                                     _problem_file, --argc, ++argv);
 
-    RoverDom rp(seed, d);
+    std::mt19937 rng(seed);
+    RoverDom rp(rng, seed, d);
     RoverSolver solver(MAX_WEIGTH, rp);
     // rp.use_solver(solver, d.C);
     assert(num_problems > 0);
-    if (num_problems > 1 && rp.get_rovers().size() == 1)
-    {
+    if (num_problems > 1 && rp.get_rovers().size() == 1) {
         cerr << "Error: A problem with only one rover has only one pareto-optimal "
                 "point."
              << endl;
@@ -1452,57 +1243,51 @@ int main(int argc, char *argv[])
     }
     size_t NUMPROBS = 0;
     vector<vector<int>> pareto_points;
-    solver.solve(pareto_points);
+    solver.solve(rng, pareto_points);
     int costoffset = 0;
     int nUm = 0;
+
     const vector<Goal> &goals = rp.get_goals();
-    for (size_t i = 0; i < goals.size(); i++)
-    {
+    for (const auto & goal : goals) {
         costoffset += 3;
-        if (goals[i].cost == 2)
+        if (goal.cost == 2)
             nUm++;
     }
+
     if (nUm)
         costoffset -= 1;
-    cout << "goal: " << goals.size() << " (" << nUm << ")" << endl;
-    for (int i = 0; i < pareto_points.size(); ++i)
-    {
-        for (int j = 0; j < pareto_points[i].size(); ++j)
-        {
+
+    //cout << "goal: " << goals.size() << " (" << nUm << ")" << endl;
+    for (auto & pareto_point : pareto_points) {
+        for (int j : pareto_point) {
             ofstream o;
             ostringstream name;
             name << "problem";
-            if (NUMPROBS > 0)
-            {
+            if (NUMPROBS > 0) {
                 name << NUMPROBS;
             }
             name << ".budget";
-            cout << "moving requires: " << pareto_points[i][j] << endl;
-            cout << "sending / clearing requires: " << costoffset << endl;
+            //cout << "moving requires: " << j << endl;
+            //cout << "sending / clearing requires: " << costoffset << endl;
             o.open(name.str().c_str());
-            o << (costoffset + pareto_points[i][j]);
+            o << (costoffset + j);
             o.close();
             NUMPROBS++;
         }
         // cout << endl;
     }
-    vector<int> results;
-    if (rp.get_rovers().size() != 1)
-    {
 
-        int num_pareto = pareto_points.size();
+    vector<int> results;
+    if (rp.get_rovers().size() != 1) {
+        int num_pareto = static_cast<int>(pareto_points.size());
         logger.log<int>("total num paretos: ", num_pareto);
-        if (num_pareto % 2 == 0)
-        {
+        if (num_pareto % 2 == 0) {
             num_pareto = (num_pareto / 2) - 1;
-        }
-        else
-        {
+        } else {
             num_pareto = (num_pareto / 2);
         }
 
-        if (num_problems > num_pareto)
-        {
+        if (num_problems > num_pareto) {
             cerr << "Error: the number of meaningful pareto-optimal points to test: "
                  << num_pareto << " is less than what is requested: " << num_problems
                  << endl;
@@ -1515,15 +1300,11 @@ int main(int argc, char *argv[])
         logger.log<int>("mod: ", mod);
         int index = 0;
         logger.log<int>("num interesting paretos: ", num_pareto);
-        while (results.size() != num_problems)
-        {
-            if (mod > 0)
-            {
+        while (results.size() != num_problems) {
+            if (mod > 0) {
                 index += (budget + 2);
                 mod--;
-            }
-            else
-            {
+            } else {
                 index += (budget + 1);
             }
 
@@ -1531,38 +1312,29 @@ int main(int argc, char *argv[])
             assert(index <= num_pareto);
             results.push_back(index);
         }
-    }
-    else
-    {
+    } else {
         results.push_back(0);
     }
     logger.debug(string("indices: ") +=
-                 logger.to_string<vector<int>::iterator, int>(results.begin(),
-                                                              results.end()));
+                         logger.to_string<vector<int>::iterator, int>(results.begin(),
+                                                                      results.end()));
     rp.set_weigthed_graph(solver.get_weigthed_graph());
     vector<vector<int>> &probs = rp.get_probabilities();
     vector<vector<int>> weighted_graph = solver.get_weigthed_graph();
     probs.resize(weighted_graph.size());
-    for (size_t i = 0; i < weighted_graph.size(); i++)
-    {
+    for (size_t i = 0; i < weighted_graph.size(); i++) {
         probs[i].resize(weighted_graph.size(), 0);
     }
-    for (size_t i = 0; i < weighted_graph.size(); i++)
-    {
-        for (size_t j = i + 1; j < weighted_graph.size(); j++)
-        {
-            float p = -1;
-            if (weighted_graph[i][j] != -1)
-            {
-                p = rp.get_min_prob() + rnd(rp.get_max_prob() + 1 - rp.get_min_prob());
+    for (size_t i = 0; i < weighted_graph.size(); i++) {
+        for (size_t j = i + 1; j < weighted_graph.size(); j++) {
+            int p = -1;
+            if (weighted_graph[i][j] != -1) {
+                p = random_int(rng, rp.get_min_prob(), rp.get_max_prob());
                 probs[i][j] = p;
             }
-            if (weighted_graph[j][i] != -1)
-            {
-                if (p < 0)
-                {
-                    p = rp.get_min_prob() +
-                        rnd(rp.get_max_prob() + 1 - rp.get_min_prob());
+            if (weighted_graph[j][i] != -1) {
+                if (p < 0) {
+                    p = random_int(rng, rp.get_min_prob(), rp.get_max_prob());
                 }
                 probs[j][i] = p;
             }
@@ -1570,13 +1342,10 @@ int main(int argc, char *argv[])
     }
 
     // reverse(results.begin(), results.end());
-    for (int i = 0; i < results.size(); ++i)
-    {
+    for (int index : results) {
         vector<int> energy;
-        int index = results[i];
-        for (int j = 0; j < pareto_points[index].size(); ++j)
-        {
-            int value = pareto_points[index][j] * d.C;
+        for (int j : pareto_points[index]) {
+            int value = static_cast<int>(j * d.C);
             logger.log<int>("value: ", value);
             energy.push_back(value);
         }

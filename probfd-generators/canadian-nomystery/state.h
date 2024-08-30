@@ -3,24 +3,32 @@
 
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
-class State{
+class State {
 
 public:
-	int delivered;
-	int in_truck;
-	int location;
+    int delivered;
+    int in_truck;
+    int location;
 
-	State(int delivered_, int in_truck_, int location_) : delivered(delivered_), in_truck(in_truck_), location(location_){}
-	State(vector<int>& truck, vector<int>& delivered, int loc);
-	State(const State& curr, int loc);
-	State(int loc);
-	State(){}
+    State(int delivered_, int in_truck_, int location_) : delivered(delivered_), in_truck(in_truck_),
+                                                          location(location_) {}
 
-	bool operator==(const State& other);
-	void dump();
-	size_t hash() const;
+    State(vector<int> &truck, vector<int> &delivered, int loc);
+
+    State(const State &curr, int loc);
+
+    explicit State(int loc);
+
+    State() = default;
+
+    friend bool operator==(const State &left, const State &right) = default;
+
+    void dump() const;
+
+    size_t hash() const;
 };
 
 #endif

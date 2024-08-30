@@ -1,5 +1,8 @@
-#include <stdio.h>
-#include <math.h>
+#ifndef BWSTATES_H
+#define BWSTATES_H
+
+#include <cstdio>
+#include <cmath>
 
 /*
 * The constant SZ is the maximum number of blocks allowed in a state.
@@ -23,23 +26,29 @@
 
 typedef float bigarray[SZZ];
 
-typedef struct {   /* A tower is distinguished by its top and bottom blocks */
-  int top;
-  int bottom;
-} TOWER, *tower;
+struct Tower {   /* A tower is distinguished by its top and bottom blocks */
+    int top;
+    int bottom;
+};
 
-typedef struct {            /* A partial state of Blocks World */
-  int N;                    /* The number of blocks */
-  int S[SZ+1];              /* The ON relation considered as a function */
-  TOWER rooted[SZ+1];       /* The towers which are on the table */
-  TOWER floating[SZ+1];     /* The towers which are not yet on anything */
-  int nrt, nft;             /* The numbers of rooted and floating towers */
-} STATE, *state;
+struct State {            /* A partial state of Blocks World */
+    int N;                    /* The number of blocks */
+    int S[SZ + 1];              /* The ON relation considered as a function */
+    Tower rooted[SZ + 1];       /* The towers which are on the table */
+    Tower floating[SZ + 1];     /* The towers which are not yet on anything */
+    int nrt, nft;             /* The numbers of rooted and floating towers */
+};
 
 
 void get_options(int argc, char *argv[], int *size, int *states, long *seed);
+
 int pos(int N, int x, int y);
-void make_ratio(int N, float ratio[]);
-void make_state(state sigma, float ratio[]);
-void print_state(state sigma);
-double drand48();
+
+void make_ratio(int N, std::vector<float>& ratio);
+
+void make_state(State &sigma, std::vector<float>& ratio, std::mt19937 &rng);
+
+void print_state(const State &sigma);
+
+
+#endif // BWSTATES_H

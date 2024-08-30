@@ -1,70 +1,81 @@
 #include <cstring>
 #include <iostream>
-#include <stdlib.h>
+#include <string>
 
-void print_problem(std::ostream &os, int n, int m, int nelev, int ncoin,
-                   int seed, float prob) {
-  os << "(define (problem elev_" << n << "_" << m << "_" << nelev << "_"
-     << ncoin << "_" << seed << ")" << std::endl
-     << "  (:domain elevators)" << std::endl;
+#include "random.h"
 
-  os << "  (:objects";
-  for (int f = 2; f <= n; ++f)
-    os << " f" << f;
-  os << " - floor";
-  for (int p = 2; p <= m; ++p)
-    os << " p" << p;
-  os << " - pos";
-  for (int e = 1; e <= nelev; ++e)
-    os << " e" << e;
-  os << " - elevator";
-  for (int c = 1; c <= ncoin; ++c)
-    os << " c" << c;
-  os << " - coin)" << std::endl;
+void print_problem(std::ostream &os, std::mt19937 &rng, int n, int m, int nelev, int ncoin,
+                   unsigned int seed, float prob) {
+    os << "(define (problem elev_" << n << "_" << m << "_" << nelev << "_"
+       << ncoin << "_" << seed << ")" << std::endl
+       << "  (:domain elevators)" << std::endl;
 
-  os << "  (:init (at f1 p1)";
-  for (int f = 2; f <= n; ++f)
-    os << " (dec_f f" << f << " f" << f - 1 << ")";
-  for (int p = 2; p <= m; ++p)
-    os << " (dec_p p" << p << " p" << p - 1 << ")";
-  for (int e = 1; e <= nelev; ++e)
-    os << " (shaft e" << e << " p" << 1 + (lrand48() % m) << ") (in e" << e
-       << " f" << 1 + (lrand48() % n) << ")";
-  for (int c = 1; c <= ncoin; ++c)
-    os << " (coin-at c" << c << " f" << 1 + (lrand48() % n) << " p"
-       << 1 + (lrand48() % m) << ")";
-  for (int f = 2; f <= n; ++f) {
+    os << "  (:objects";
+    for (int f = 2; f <= n; ++f)
+        os << " f" << f;
+    os << " - floor";
     for (int p = 2; p <= m; ++p)
-      if (drand48() < prob)
-        os << " (gate f" << f << " p" << p << ")";
-  }
-  os << ")" << std::endl;
+        os << " p" << p;
+    os << " - pos";
+    for (int e = 1; e <= nelev; ++e)
+        os << " e" << e;
+    os << " - elevator";
+    for (int c = 1; c <= ncoin; ++c)
+        os << " c" << c;
+    os << " - coin)" << std::endl;
 
-  os << "  (:goal (and";
-  for (int c = 1; c <= ncoin; ++c)
-    os << " (have c" << c << ")";
-  os << "))" << std::endl << ")" << std::endl;
+    os << "  (:init (at f1 p1)";
+    for (int f = 2; f <= n; ++f)
+        os << " (dec_f f" << f << " f" << f - 1 << ")";
+    for (int p = 2; p <= m; ++p)
+        os << " (dec_p p" << p << " p" << p - 1 << ")";
+    for (int e = 1; e <= nelev; ++e)
+        os << " (shaft e" << e << " p" << 1 + random_int(rng, m - 1) << ") (in e" << e
+           << " f" << 1 + random_int(rng, n - 1) << ")";
+    for (int c = 1; c <= ncoin; ++c)
+        os << " (coin-at c" << c << " f" << 1 + random_int(rng, n - 1) << " p"
+           << 1 + random_int(rng, m - 1) << ")";
+    for (int f = 2; f <= n; ++f) {
+        for (int p = 2; p <= m; ++p)
+            if (random_double(rng) < prob)
+                os << " (gate f" << f << " p" << p << ")";
+    }
+    os << ")" << std::endl;
+
+    os << "  (:goal (and";
+    for (int c = 1; c <= ncoin; ++c)
+        os << " (have c" << c << ")";
+    os << "))" << std::endl << ")" << std::endl;
 }
 
 int main(int argc, char **argv) {
-  if ((argc == 1) || !strcmp(argv[1], "-?")) {
-    std::cerr << "usage: ./elevators <seed> <n> <m> <#elev> <#coins> <p>"
-              << std::endl;
-    return 1;
-  }
+    if (argc < 7 || !strcmp(argv[1], "-?")) {
+        std::cerr << "usage: ./elevators <seed> <n> <m> <#elev> <#coins> <p>"
+                  << std::endl;
+        return 1;
+    }
 
-  unsigned short seed = (unsigned short)atoi(argv[1]);
-  int n = atoi(argv[2]);
-  int m = atoi(argv[3]);
-  int e = atoi(argv[4]);
-  int c = atoi(argv[5]);
-  float p = atof(argv[6]);
+    unsigned int seed;
+    int n;
+    int m;
+    int e;
+    int c;
+    float p;
 
-  unsigned short s[3];
-  s[0] = s[1] = s[2] = seed;
-  seed48(s);
-  srand48(seed);
+    try {
+        seed = std::stoi(argv[1]);
+        n = std::stoi(argv[2]);
+        m = std::stoi(argv[3]);
+        e = std::stoi(argv[4]);
+        c = std::stoi(argv[5]);
+        p = std::stof(argv[6]);
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+        return 1;
+    }
 
-  print_problem(std::cout, n, m, e, c, seed, p);
-  return 0;
+    std::mt19937 rng(seed);
+
+    print_problem(std::cout, rng, n, m, e, c, seed, p);
+    return 0;
 }

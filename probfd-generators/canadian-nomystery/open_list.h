@@ -26,33 +26,62 @@
 
 #include <vector>
 #include <queue>
-using namespace std;
+#include <utility>
 
 template<class Entry>
 class OpenList {
     class IsWorse {
-		public:
-		bool operator() (const pair <int, Entry>& a, const pair<int, Entry>& b) const {
-			return a.first > b.first;
-		};
+    public:
+        bool operator()(const std::pair<int, Entry> &a, const std::pair<int, Entry> &b) const {
+            return a.first > b.first;
+        };
     };
 
-    priority_queue<pair<int, Entry>, vector<pair<int, Entry> >,
-	typename OpenList<Entry>::IsWorse > queue;
-public:
-    OpenList();
-    ~OpenList();
+    std::priority_queue<std::pair<int, Entry>, std::vector<std::pair<int, Entry>>,
+            typename OpenList<Entry>::IsWorse> queue;
 
+public:
     void insert(int key, const Entry &entry);
+
     Entry remove_min();
+
     void clear();
 
     int min() const;
+
     bool empty() const;
 };
 
-#include "open_list.cc"
+/*
+  Priority_queue based implementation of an open list.
+*/
 
-// HACK! Need a better strategy of dealing with templates, also in the Makefile.
+template<class Entry>
+inline void OpenList<Entry>::insert(int key, const Entry &entry) {
+    queue.push(std::make_pair(key, entry));
+}
+
+template<class Entry>
+inline int OpenList<Entry>::min() const {
+    return queue.top.first();
+}
+
+template<class Entry>
+inline Entry OpenList<Entry>::remove_min() {
+    Entry best = queue.top().second;
+    queue.pop();
+    return best;
+}
+
+template<class Entry>
+inline bool OpenList<Entry>::empty() const {
+    return queue.empty();
+}
+
+template<class Entry>
+inline void OpenList<Entry>::clear() {
+    queue = std::priority_queue<std::pair<int, Entry>, std::vector<std::pair<int, Entry> >,
+            typename OpenList<Entry>::IsWorse>();
+}
 
 #endif

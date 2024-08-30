@@ -1,20 +1,10 @@
-#include <cerrno>
 #include <cstdio>
-#include <fstream>
-#include <getopt.h>
 #include <iostream>
-#include <math.h>
 #include <vector>
 
+#include "getopt.h"
+
 using namespace std;
-
-int z;
-
-/* Program options. */
-static struct option long_options[] = {{"zones", required_argument, 0, 'z'},
-                                       {"help", no_argument, 0, '?'},
-                                       {0, 0, 0, 0}};
-static const char OPTION_STRING[] = "z:?";
 
 /* Displays help. */
 static void display_help() {
@@ -29,33 +19,28 @@ static void display_help() {
 }
 
 int main(int argc, char **argv) {
-
-  z = 0;
+  int z = 0;
 
   try {
     /*
      * Get command line options.
      */
-    while (1) {
-      int option_index = 0;
-      int c =
-          getopt_long(argc, argv, OPTION_STRING, long_options, &option_index);
-      if (c == -1) {
-        break;
-      }
-      switch (c) {
-      case 'z':
-        z = atoi(optarg);
-        break;
-      case '?':
-        display_help();
-        return 0;
-      case ':':
-      default:
-        cerr << "Try `generate-SnR --help' for more information." << endl;
-        return -1;
-      }
-    }
+      int option;
+
+      while ((option = getopt(argc, argv, "z:h")) != -1)
+          switch (option) {
+              case 'z':
+                  sscanf_s(optarg, "%d", &z);
+                  break;
+              case 'h':
+                  display_help();
+                  return 0;
+              case '?':
+              default:
+                  cerr << "Try `generate-SnR -h' for more information."
+                       << endl;
+                  return -1;
+          }
 
     if (z < 1) {
       cerr << "You need to specify z (greater or equal to 1)." << endl;
@@ -95,7 +80,8 @@ int main(int argc, char **argv) {
      * define goal and metric
      */
     cout << "  (:goal (human-rescued))" << endl
-         << "  (:metric minimize (total-cost))" << endl
+         << "  (:goal-reward 1)" << endl
+         << "  (:metric maximize (reward))" << endl
          << ")" << endl;
 
   } catch (const exception &e) {

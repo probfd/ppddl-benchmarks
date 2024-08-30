@@ -3,41 +3,52 @@
 
 #include "successor_generator.h"
 
-#include <ctype.h>
+#include <cctype>
 #include <iostream>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <string>
 #include <vector>
+#include <random>
 
 using namespace std;
-#define NOT_CONNECTED -1
 
-void usage(void);
+static constexpr int NOT_CONNECTED = -1;
+
+void usage();
+
 bool process_command_line(int argc, char *argv[]);
+
 void dump_problem();
+
 void g_dump(int input);
-void create_random_graph();
+
+void create_random_graph(std::mt19937& rng);
+
 void compile_problem(vector<int> &initial_state, vector<int> &goal);
-void select_initials_goals();
+
+void select_initials_goals(std::mt19937& rng);
 
 struct LocationInfo {
-  int initials;
-  int goals;
-  LocationInfo() {
-    initials = 0;
-    goals = 0;
-  }
-  void dump() {
-    cout << "initials: ";
-    g_dump(initials);
-    cout << "goals: ";
-    g_dump(goals);
-  }
+    int initials;
+    int goals;
+
+    LocationInfo() {
+        initials = 0;
+        goals = 0;
+    }
+
+    void dump() {
+        cout << "initials: ";
+        g_dump(initials);
+        cout << "goals: ";
+        g_dump(goals);
+    }
 };
 
 void output_pddl_problem(FILE *f, int B);
+
 void output_pddl_domain(FILE *f);
 
 extern int g_encoding;

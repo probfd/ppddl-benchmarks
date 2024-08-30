@@ -4,7 +4,7 @@
 ;; Comment: Good plans are those that avoid putting blocks on table since the probability of detonation is higher
 
 (define (domain exploding-blocksworld)
-  (:requirements :typing :probabilistic-effects)
+  (:requirements :typing :probabilistic-effects :rewards)
   (:types block - object)
   (:predicates
     (on ?b1 ?b2 - block)
@@ -21,7 +21,6 @@
     :parameters (?b1 ?b2 - block)
     :precondition (and (emptyhand) (clear ?b1) (on ?b1 ?b2) (no-destroyed ?b1))
     :effect (and
-      (increase (total-cost) 1)
       (holding ?b1)
       (clear ?b2)
       (not (emptyhand))
@@ -32,7 +31,6 @@
     :parameters (?b - block)
     :precondition (and (emptyhand) (clear ?b) (on-table ?b) (no-destroyed ?b))
     :effect (and
-      (increase (total-cost) 1)
       (holding ?b)
       (not (emptyhand))
       (not (on-table ?b))
@@ -46,7 +44,6 @@
       (no-destroyed-table)
     )
     :effect (and
-      (increase (total-cost) 1)
       (emptyhand)
       (on-table ?b)
       (not (holding ?b))
@@ -63,7 +60,6 @@
       (no-destroyed-table)
     )
     :effect (and
-      (increase (total-cost) 1)
       (emptyhand)
       (on-table ?b)
       (not (holding ?b))
@@ -78,7 +74,6 @@
       (no-destroyed ?b2)
     )
     :effect (and
-      (increase (total-cost) 1)
       (emptyhand)
       (on ?b1 ?b2) 
       (not (holding ?b1))
@@ -98,7 +93,6 @@
       (no-destroyed ?b2)
     )
     :effect (and
-      (increase (total-cost) 1)
       (emptyhand)
       (on ?b1 ?b2)
       (not (holding ?b1))

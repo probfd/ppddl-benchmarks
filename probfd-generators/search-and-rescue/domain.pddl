@@ -5,7 +5,7 @@
 ;; modified by me
 
 (define (domain search-and-rescue)
-  (:requirements :typing :negative-preconditions :probabilistic-effects)
+  (:requirements :typing :negative-preconditions :probabilistic-effects :rewards)
 
   (:types zone - object)
 
@@ -30,7 +30,6 @@
       (not (human-onboard))
     )
     :effect (and
-      (increase (total-cost) 1)
       (not (at ?loc))
       (at base)
     )
@@ -45,7 +44,6 @@
       (human-onboard)
     )
     :effect (and
-      (increase (total-cost) 1)
       (not (at ?loc))
       (at base)
       (probabilistic 0.05 (not (human-alive)))
@@ -63,7 +61,6 @@
       (human-alive)
     )
     :effect (and
-      (increase (total-cost) 1)
       (not (at ?loc))
       (at ?newloc)
     )
@@ -80,7 +77,6 @@
       (human-alive)
     )
     :effect (and
-      (increase (total-cost) 1)
       (not (at ?loc))
       (at ?newloc)
       (probabilistic 0.05 (not (human-alive)))
@@ -97,7 +93,6 @@
       (not (explored ?loc))
     )
     :effect (and
-      (increase (total-cost) 1)
       (explored ?loc)
       (probabilistic 0.7 (landable ?loc))
     )
@@ -111,7 +106,6 @@
       (human-alive)
     )
     :effect (and
-      (increase (total-cost) 1)
       (on-ground)
       (human-rescued)
     )
@@ -127,7 +121,6 @@
       (landable ?loc)
     )
     :effect (and
-      (increase (total-cost) 1)
       (on-ground)
       (probabilistic 0.2 (not (human-alive)) 0.8 (human-onboard))
     )
@@ -137,7 +130,6 @@
     :parameters (?loc - zone)
     :precondition (and (on-ground) (at ?loc)) ;  (not (= ?loc base))
     :effect (and
-      (increase (total-cost) 1)
       (not (on-ground))
     )
   )

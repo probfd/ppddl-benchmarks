@@ -6,16 +6,16 @@
 #define ROVER_SOLVER_H
 
 
-#include "string.h"
+#include <cstring>
 #include <cassert>
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <vector>
-#include <sys/times.h>
 #include <climits>
 #include <set>
 #include <map>
+#include <random>
 
 class RoverDom;
 
@@ -34,7 +34,7 @@ public:
 class RoverSolver{
 public:
 	RoverSolver(int max_weigth, RoverDom& problem);
-	void solve(vector<vector<int> >& pareto_points);
+	void solve(std::mt19937& rng, vector<vector<int> >& pareto_points);
 	vector<vector<int> > get_pareto_points() {return pareto_points;}
 	vector<vector<int> > get_weigthed_graph() {return rename_vertices(weigthed_graph);}
 	
@@ -69,25 +69,25 @@ private:
 	vector<vector<int> > weigthed_graph;
 
 	vector<int> get_first_subset(int k);
-	vector<int> get_successor(vector<int>& T, int k);
+	vector<int> get_successor(vector<int>& T, int k) const;
 
 	void update_g_p(int i, vector<int>& T);
 	void init_g_p();
-	void test_init();
+	void test_init(std::mt19937& rng);
 	void update_total_min(int v, int rank, vector<int>& T);
 
-	int rank(vector<int>& T);
-	int mask(int i);
+	int rank(vector<int>& T) const;
+	int mask(int i) const;
 	
-	void print_solution(vector<int>& solution);
+	static void print_solution(vector<int>& solution);
 	void init();
-	void print_vector(vector<int>& T);
-	void print_2d_vector(vector<vector<int> >& T);
-	int rename_location(int l);
+	static void print_vector(vector<int>& T);
+	static void print_2d_vector(vector<vector<int> >& T);
+	int rename_location(int l) const;
 	set<int> rename_location(set<int>& input);
 	
-	vector<vector<int> > rename_vertices(vector<vector<int> >& input);
-	vector<vector<int> > assign_weights(int max, vector<vector<int> >& input);
+	vector<vector<int>> rename_vertices(vector<vector<int> >& input) const;
+	vector<vector<int>> assign_weights(std::mt19937& rng, int max, vector<vector<int> >& input) const;
 	void all_shortest_path(vector<vector<int> >& input);
 	bool is_solution(int v, vector<int>& T);
 	int num_samples(int location);
