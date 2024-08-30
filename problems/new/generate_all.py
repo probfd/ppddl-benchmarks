@@ -3,6 +3,8 @@
 import os
 import subprocess
 import argparse
+import glob
+import shutil
 
 class color:
    PURPLE = '\033[95m'
@@ -29,6 +31,11 @@ for f in sorted(os.scandir("."), key=lambda e: e.name):
         if not os.path.isfile(os.path.join(f, "generate.py")):
             continue
         
-        print(f"{color.BOLD}{color.BLUE}Generating problems for {f.name}...{color.END}")
-        subprocess.run(["python", "generate.py"], cwd=f)
+        if args.clean:
+            print(f"{color.BOLD}{color.BLUE}Cleaning generate PDDL files for {f.name}...{color.END}")
             
+            for file in glob.glob(os.path.join(f, "p*.pddl")):
+                os.remove(file)
+        else:
+            print(f"{color.BOLD}{color.BLUE}Generating problems for {f.name}...{color.END}")
+            subprocess.run(["python", "generate.py"], cwd=f)
