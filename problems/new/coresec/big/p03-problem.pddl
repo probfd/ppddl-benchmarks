@@ -2,7 +2,6 @@
 (define (problem CoreSecP)
 (:domain CoreSec)
 (:init
-    (= (total-cost) 0)
     (controlling internet)
     (hacl internet host0 p80)
     (hacl host0 host1 p80)
