@@ -1,0 +1,38 @@
+
+(define (problem tetris-6-12-0-1734)
+(:domain tetris)
+(:objects
+    hpos0 hpos1 hpos2 hpos3 hpos4 hpos5 - Hposition
+    vpos0 vpos1 vpos2 vpos3 vpos4 vpos5 vpos6 vpos7 vpos8 vpos9 vpos10 vpos11 - Vposition
+    rnd0 rnd1 rnd2 - round
+)
+(:init
+    (ABOVE vpos1 vpos0)
+    (ABOVE vpos2 vpos1)
+    (ABOVE vpos3 vpos2)
+    (ABOVE vpos4 vpos3)
+    (ABOVE vpos5 vpos4)
+    (ABOVE vpos6 vpos5)
+    (ABOVE vpos7 vpos6)
+    (ABOVE vpos8 vpos7)
+    (ABOVE vpos9 vpos8)
+    (ABOVE vpos10 vpos9)
+    (ABOVE vpos11 vpos10)
+    (LEFT hpos0 hpos1)
+    (LEFT hpos1 hpos2)
+    (LEFT hpos2 hpos3)
+    (LEFT hpos3 hpos4)
+    (LEFT hpos4 hpos5)
+    (NEXT rnd0 rnd1)
+    (NEXT rnd1 rnd2)
+    
+    (currentRound rnd0)
+    (playerMoved)
+)
+(:goal (and
+    (currentRound rnd2)
+    (playerMoved)
+))
+(:metric minimize (total-cost))
+)
+
