@@ -83,7 +83,6 @@ int main(int argc, char **argv) {
          << "  (:goal-reward 1)" << endl
          << "  (:metric maximize (reward))" << endl
          << ")" << endl;
-
   } catch (const exception &e) {
     cerr << endl << "generate-SnR: " << e.what() << endl;
     return 1;

@@ -5,7 +5,12 @@
 ;; modified by me
 
 (define (domain search-and-rescue)
-  (:requirements :typing :negative-preconditions :probabilistic-effects :rewards)
+  (:requirements
+    :typing
+    :negative-preconditions
+    :probabilistic-effects
+    :rewards
+  )
 
   (:types zone - object)
 

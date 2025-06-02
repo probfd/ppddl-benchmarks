@@ -185,11 +185,10 @@ print_problem( std::ostream &os, std::mt19937& rng, const char *name, int size, 
   os << ")" << std::endl
      << "  (:goal (and";
   print_state( os, rng, goal, gblocks, false );
-  os << "  )" << std::endl << ")" << std::endl
+  os << "  ))" << std::endl
      << "  (:goal-reward 1)" << std::endl
      << "  (:metric maximize (reward))" << std::endl
      << ")" << std::endl;
-
 }
 
 int
