@@ -45,7 +45,10 @@ void print_problem(std::ostream &os, std::mt19937 &rng, int n, int m, int nelev,
     os << "  (:goal (and";
     for (int c = 1; c <= ncoin; ++c)
         os << " (have c" << c << ")";
-    os << "))" << std::endl << ")" << std::endl;
+    os << "))" << std::endl;
+
+    os << "  (:metric minimize (total-cost))" << std::endl;
+    os << << ")" << std::endl;
 }
 
 int main(int argc, char **argv) {
