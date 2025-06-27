@@ -1179,7 +1179,7 @@ void make_new_problem(State ssss, FILE *problem_file)
   }
 
   fprintf(problem_file, "))\n");
-  /*fprintf(problem_file, " (:metric minimize (total-cost)\n");*/
+  fprintf(problem_file, " (:metric minimize (total-cost))\n");
   fprintf(problem_file, ")\n");
 
   

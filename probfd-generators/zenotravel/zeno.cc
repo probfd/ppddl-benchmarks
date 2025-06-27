@@ -51,7 +51,11 @@ void make_problem(std::ostream &os, std::mt19937& rng, unsigned int suffix, int 
     for (int p = 0; p < n_persons; ++p) {
         os << " (at-person p" << p << " c" << random_int(rng, n_cities - 1) << ")";
     }
-    os << "))" << std::endl << ")" << std::endl;
+    os << "))" << std::endl;
+
+    os << "  (:metric minimize (total-cost))" << std::endl;
+    
+    os << ")" << std::endl;
 }
 
 int main(int argc, char **argv) {
