@@ -12,4 +12,5 @@
          (at-aircraft a3 c2) (fuel-level a3 f1) (not-refueling a3)
   )
   (:goal (and (at-person p0 c3) (at-person p1 c4) (at-person p2 c4) (at-person p3 c0)))
+  (:metric minimize (total-cost))
 )
