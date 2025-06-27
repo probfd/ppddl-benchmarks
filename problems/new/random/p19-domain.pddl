@@ -22,19 +22,25 @@
 		 (TA ?Z ?Z) 
 		 (QK ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (TQ ?Y)) (not (ET ?X ?Y)) (ET ?X ?X) (not (TA ?Y ?X)) (TQ ?Z) )  
           )
- )
+ ))
 (:action PWS
  :parameters (?X )
  :precondition (and 
 		 (TA ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (GD ?X) (not (TA ?X ?X)) (ET ?X ?X) (XG ?X) (QK ?X) )  
           )
- )
+ ))
 (:action EVY
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -43,11 +49,14 @@
 		 (TQ ?Z) 
 		 (GD ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 71/100 (and (not (CY ?Y)) (not (QK ?Z)) (XG ?Z) )  
 		 29/100 (and (ET ?Z ?X) )  
           )
- )
+ ))
 (:action QDI
  :parameters (?X ?Y )
  :precondition (and 
@@ -56,21 +65,27 @@
 		 (QK ?X) 
 		 (TQ ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 75/100 (and (GD ?Y) )  
 		 25/100 (and (XG ?X) )  
           )
- )
+ ))
 (:action BSX
  :parameters (?X )
  :precondition (and 
 		 (XG ?X) 
 		 (QK ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (QK ?X)) (not (XG ?X)) )  
           )
- )
+ ))
 (:action AAR
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -78,24 +93,33 @@
 		 (GD ?Z) 
 		 (TQ ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (XG ?Y) (ET ?Y ?X) )  
           )
- )
+ ))
 (:action DFM
  :parameters (?X ?Y )
  :precondition (and 
 		 (QK ?X) 
 		 (ET ?Y ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 60/100 (and (not (QK ?X)) )  
 		 40/100 (and (not (QK ?X)) (GD ?X) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (TQ ?x)) 
       (not (TA ?x TF)) 
@@ -124,11 +148,14 @@
       (not (ET ?x NJ)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (TA ZA GA) 
 (GD NL) 
@@ -176,4 +203,4 @@
 (TQ ZA) 
 (ET GL GL) 
 (TA ZA GL) 
-)))
+))))

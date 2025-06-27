@@ -18,10 +18,13 @@
 		 (PC ?X ?Y) 
 		 (VW ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (PC ?X ?Y)) (not (VW ?X)) (VW ?Y) (GX ?Z ?Y) )  
           )
- )
+ ))
 (:action DGC
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -29,22 +32,28 @@
 		 (DX ?X ?Z) 
 		 (DX ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 26/100 (and (not (DX ?X ?Z)) (FW ?Y) (PC ?Z ?Z) (not (DX ?X ?X)) )  
 		 57/100 (and (not (DX ?X ?Z)) (not (DX ?X ?X)) (GX ?Y ?X) (GX ?Z ?Y) (FW ?Z) (WY ?Z ?X) )  
 		 17/100 (and (not (DX ?X ?X)) (not (GX ?Y ?Z)) )  
           )
- )
+ ))
 (:action KUW
  :parameters (?X ?Y )
  :precondition (and 
 		 (FW ?Y) 
 		 (GX ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (FW ?Y)) (DX ?X ?Y) )  
           )
- )
+ ))
 (:action KBS
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -55,13 +64,16 @@
 		 (BO ?Y ?X) 
 		 (PC ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 56/100 (and (VW ?Y) (not (DX ?Z ?Z)) )  
 		 13/100 (and (not (FW ?Z)) (WY ?Y ?Y) (VW ?X) (DX ?Z ?Y) (GX ?Z ?X) (VW ?Z) )  
 		 6/100 (and (WY ?Z ?Z) (DX ?X ?Z) (PC ?Z ?X) (not (WY ?Y ?Z)) )  
 		 25/100 (and (VW ?Y) (not (PC ?Y ?Y)) )  
           )
- )
+ ))
 (:action NOB
  :parameters (?X ?Y )
  :precondition (and 
@@ -70,19 +82,25 @@
 		 (DX ?Y ?Y) 
 		 (PC ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (GX ?X ?Y)) )  
           )
- )
+ ))
 (:action YFZ
  :parameters (?X )
  :precondition (and 
 		 (DX ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (DX ?X ?X)) )  
           )
- )
+ ))
 (:action FIO
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -92,14 +110,20 @@
 		 (WY ?Y ?Z) 
 		 (WY ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 15/100 (and (DX ?X ?Y) (not (VW ?Y)) (not (FW ?X)) (PC ?X ?Y) (not (BO ?Z ?X)) )  
 		 85/100 (and (WY ?Y ?X) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (VW ?x)) 
       (not (BO ?x XG)) 
@@ -155,11 +179,14 @@
       (not (FW ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (VW FR) 
 (GX VC EW) 
@@ -205,4 +232,4 @@
 (PC EW KX) 
 (PC FR AB) 
 (WY LY UP) 
-)))
+))))

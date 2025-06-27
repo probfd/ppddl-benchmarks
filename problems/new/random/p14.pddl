@@ -9,4 +9,5 @@
 (NI HU  HU ) 
 (KT ID  ID ) 
 ))
+(:metric minimize (total-cost))
 )

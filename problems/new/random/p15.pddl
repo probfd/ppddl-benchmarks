@@ -10,4 +10,5 @@
 (HO FD  FD ) 
 (HO VY  VY ) 
 ))
+(:metric minimize (total-cost))
 )

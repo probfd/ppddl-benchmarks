@@ -9,4 +9,5 @@
 (GB TJ ) 
 (SE GO ) 
 ))
+(:metric minimize (total-cost))
 )

@@ -8,4 +8,5 @@
 (IQ WB  WB ) 
 (HN WB  WB ) 
 ))
+(:metric minimize (total-cost))
 )

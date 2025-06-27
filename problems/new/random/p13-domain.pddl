@@ -17,11 +17,14 @@
 		 (WE ?Y) 
 		 (UO ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 10/100 (and (not (UO ?X ?X)) (QH ?Y ?Y) (not (WE ?Y)) )  
 		 90/100 (and (not (WE ?Y)) )  
           )
- )
+ ))
 (:action ZVU
  :parameters (?X ?Y )
  :precondition (and 
@@ -30,24 +33,30 @@
 		 (QJ ?X) 
 		 (QJ ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 49/100 (and (not (QJ ?Y)) (OO ?Y ?X) (not (QJ ?X)) )  
 		 24/100 (and (not (QJ ?X)) (not (UO ?X ?Y)) (OO ?X ?Y) (UO ?X ?X) (not (WE ?Y)) )  
 		 0/100 (and (not (WE ?Y)) )  
 		 27/100 (and (OO ?X ?X) (not (UO ?X ?Y)) (not (WE ?Y)) )  
           )
- )
+ ))
 (:action VML
  :parameters (?X ?Y )
  :precondition (and 
 		 (QH ?X ?Y) 
 		 (UO ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 99/100 (and (not (UO ?Y ?Y)) (GS ?Y) (QJ ?X) (not (QH ?X ?Y)) )  
 		 1/100 (and (QJ ?Y) (not (QH ?X ?Y)) (OO ?Y ?Y) (not (UO ?Y ?Y)) (OO ?X ?X) )  
           )
- )
+ ))
 (:action YJJ
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -55,23 +64,29 @@
 		 (QH ?X ?Y) 
 		 (WE ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 12/100 (and (UO ?X ?Y) (not (UO ?Z ?Y)) (QH ?Z ?Y) (not (WE ?Y)) )  
 		 4/100 (and (not (WE ?Y)) )  
 		 28/100 (and (QJ ?Y) )  
 		 56/100 (and (OO ?X ?Z) (not (QH ?X ?Y)) (not (UO ?Z ?Y)) (not (WE ?Y)) )  
           )
- )
+ ))
 (:action SQH
  :parameters (?X ?Y )
  :precondition (and 
 		 (QH ?Y ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 48/100 (and (GS ?X) (not (QH ?Y ?X)) (GS ?Y) )  
 		 52/100 (and (GS ?X) (OO ?Y ?Y) )  
           )
- )
+ ))
 (:action DVL
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -81,13 +96,19 @@
 		 (QH ?Y ?Z) 
 		 (UO ?Z ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (UO ?Y ?Z) (not (QH ?Z ?Z)) (not (WE ?Y)) (QJ ?Z) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (QH ?x SV)) 
       (not (QH ?x KI)) 
@@ -124,11 +145,14 @@
       (not (OO ?x IM)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (UO PE BZ) 
 (QH FI BZ) 
@@ -164,4 +188,4 @@
 (QH BR FI) 
 (QH FI BR) 
 (UO IM IM) 
-)))
+))))

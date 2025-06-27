@@ -16,12 +16,15 @@
  :precondition (and 
 		 (US ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 18/100 (and (not (US ?X ?X)) (NI ?X ?X) (KT ?X ?X) (CV ?X ?X) )  
 		 79/100 (and (KT ?X ?X) (not (US ?X ?X)) (NI ?X ?X) )  
 		 3/100 (and (not (US ?X ?X)) (CV ?X ?X) )  
           )
- )
+ ))
 (:action GRJ
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -31,26 +34,32 @@
 		 (NI ?X ?Z) 
 		 (US ?Y ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 26/100 (and (not (NI ?Y ?Y)) (CV ?Z ?Z) )  
 		 62/100 (and (not (ZE ?X)) (KT ?X ?Y) (CV ?Z ?X) (CV ?Y ?Y) )  
 		 7/100 (and (not (NI ?Y ?Y)) (NI ?X ?X) )  
 		 1/100 (and (NI ?X ?X) )  
 		 4/100 (and (not (US ?Y ?Z)) (VS ?X) )  
           )
- )
+ ))
 (:action DNC
  :parameters (?X ?Y )
  :precondition (and 
 		 (NI ?Y ?Y) 
 		 (VS ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 88/100 (and (ZE ?Y) (CV ?X ?Y) (US ?X ?X) )  
 		 0/100 (and (ZE ?Y) (not (VS ?X)) )  
 		 12/100 (and (not (VS ?X)) )  
           )
- )
+ ))
 (:action ZWH
  :parameters (?X ?Y )
  :precondition (and 
@@ -59,11 +68,14 @@
 		 (NI ?Y ?Y) 
 		 (US ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 35/100 (and (VS ?Y) (KT ?X ?X) (not (US ?Y ?X)) (not (NI ?X ?X)) )  
 		 65/100 (and (VS ?X) )  
           )
- )
+ ))
 (:action DWL
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -71,10 +83,13 @@
 		 (VS ?Z) 
 		 (ZE ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (US ?Y ?X) (not (ZE ?X)) )  
           )
- )
+ ))
 (:action LUP
  :parameters (?X ?Y )
  :precondition (and 
@@ -83,13 +98,19 @@
 		 (NI ?X ?X) 
 		 (ZE ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (CV ?X ?Y) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (CV ?x IW)) 
       (not (CV ?x FW)) 
@@ -135,11 +156,14 @@
       (not (VS ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (ZE IG) 
 (US ZJ HQ) 
@@ -177,4 +201,4 @@
 (NI WX HQ) 
 (US IG ZJ) 
 (VS FW) 
-)))
+))))

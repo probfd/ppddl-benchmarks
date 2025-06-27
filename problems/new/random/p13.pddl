@@ -11,4 +11,5 @@
 (OO PE  PE ) 
 (OO RA  RA ) 
 ))
+(:metric minimize (total-cost))
 )

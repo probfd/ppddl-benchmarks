@@ -16,30 +16,39 @@
  :precondition (and 
 		 (VY ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 42/100 (and (not (VY ?X)) )  
 		 58/100 (and (WN ?X) (not (VY ?X)) )  
           )
- )
+ ))
 (:action JAC
  :parameters (?X ?Y )
  :precondition (and 
 		 (FY ?X) 
 		 (VY ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (TU ?X ?Y) (LT ?Y) (not (VY ?Y)) (LT ?X) )  
           )
- )
+ ))
 (:action BQI
  :parameters (?X )
  :precondition (and 
 		 (VY ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (VY ?X)) (GC ?X ?X) )  
           )
- )
+ ))
 (:action VTD
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -49,31 +58,43 @@
 		 (VY ?Y) 
 		 (VY ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (WN ?Z)) )  
           )
- )
+ ))
 (:action HSA
  :parameters (?X )
  :precondition (and 
 		 (WN ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (LT ?X) (not (WN ?X)) (VY ?X) )  
           )
- )
+ ))
 (:action BBP
  :parameters (?X )
  :precondition (and 
 		 (FY ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (FY ?X)) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (GC ?x SF)) 
       (not (GC ?x AA)) 
@@ -101,11 +122,14 @@
       (not (TU ?x XE)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (FY QO) 
 (FY PF) 
@@ -147,4 +171,4 @@
 (WN XE) 
 (GC XE XE) 
 (WN TQ) 
-)))
+))))

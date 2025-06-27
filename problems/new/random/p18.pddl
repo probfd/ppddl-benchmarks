@@ -10,4 +10,5 @@
 (DX XG  AB ) 
 (PC XG  AB ) 
 ))
+(:metric minimize (total-cost))
 )

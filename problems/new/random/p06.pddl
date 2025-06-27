@@ -8,4 +8,5 @@
 (CL RA ) 
 (LD DC ) 
 ))
+(:metric minimize (total-cost))
 )

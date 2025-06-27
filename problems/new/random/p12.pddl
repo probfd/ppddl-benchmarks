@@ -8,4 +8,5 @@
 (BT GD  PG ) 
 (WK GD ) 
 ))
+(:metric minimize (total-cost))
 )

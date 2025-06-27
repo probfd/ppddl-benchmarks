@@ -21,4 +21,5 @@
 (YM WI ) 
 (SY WI  WI ) 
 ))
+(:metric minimize (total-cost))
 )

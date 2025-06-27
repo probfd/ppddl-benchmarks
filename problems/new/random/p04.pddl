@@ -8,4 +8,5 @@
 (KL PJ  PJ ) 
 (KL YN  FK ) 
 ))
+(:metric minimize (total-cost))
 )

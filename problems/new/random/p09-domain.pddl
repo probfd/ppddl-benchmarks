@@ -17,13 +17,16 @@
 		 (YN ?X ?X) 
 		 (PR ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 13/100 (and (HN ?X ?X) (YN ?Y ?Y) )  
 		 28/100 (and (not (YN ?X ?Y)) (CO ?Y ?X) )  
 		 36/100 (and (not (YN ?X ?X)) (IQ ?X ?X) (PR ?Y ?X) (CO ?Y ?Y) )  
 		 23/100 (and (not (PR ?X ?Y)) )  
           )
- )
+ ))
 (:action QHX
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -33,11 +36,14 @@
 		 (PR ?Z ?Y) 
 		 (PR ?X ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 62/100 (and (not (PR ?X ?Z)) (not (CO ?Z ?Y)) (PR ?Z ?Z) )  
 		 38/100 (and (CO ?Y ?X) (HN ?X ?Y) (not (CO ?Z ?Y)) (IQ ?Y ?Y) )  
           )
- )
+ ))
 (:action PZL
  :parameters (?X ?Y )
  :precondition (and 
@@ -47,33 +53,42 @@
 		 (HN ?X ?X) 
 		 (CO ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 47/100 (and (CO ?X ?Y) (not (IQ ?X ?X)) (YN ?X ?X) )  
 		 23/100 (and (YN ?X ?Y) (not (HN ?X ?X)) )  
 		 2/100 (and (YN ?X ?Y) (not (HN ?Y ?Y)) )  
 		 20/100 (and (not (PR ?Y ?Y)) )  
 		 8/100 (and (not (PR ?Y ?Y)) (YN ?Y ?X) (YN ?X ?Y) )  
           )
- )
+ ))
 (:action DXE
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (PR ?X ?Y) 
 		 (YN ?Y ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 62/100 (and (not (YN ?Y ?X)) (CO ?X ?Z) (PR ?Z ?X) )  
 		 14/100 (and (not (YN ?Y ?X)) (IQ ?X ?Z) )  
 		 23/100 (and (CO ?Y ?X) (HN ?Z ?Z) )  
 		 1/100 (and (not (YN ?Y ?X)) (not (PR ?X ?Y)) )  
           )
- )
+ ))
 (:action ATM
  :parameters (?X ?Y )
  :precondition (and 
 		 (IQ ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 78/100 (and (YN ?Y ?X) (HN ?X ?X) )  
 		 9/100 (and (not (IQ ?X ?X)) )  
 		 7/100 (and (HN ?X ?Y) (not (IQ ?X ?X)) )  
@@ -81,10 +96,13 @@
 		 2/100 (and (not (IQ ?X ?X)) (PR ?X ?X) )  
 		 4/100 (and (YN ?X ?Y) (YN ?Y ?X) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (CO ?x MS)) 
       (not (CO ?x XW)) 
@@ -138,11 +156,14 @@
       (not (IQ ?x WQ)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (YN QS WB) 
 (IQ QS MS) 
@@ -170,4 +191,4 @@
 (IQ XW RQ) 
 (YN WB WQ) 
 (HN XW VN) 
-)))
+))))

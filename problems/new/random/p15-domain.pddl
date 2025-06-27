@@ -20,10 +20,13 @@
 		 (GN ?X ?X) 
 		 (QG ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (VP ?X ?X) )  
           )
- )
+ ))
 (:action IQC
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -31,11 +34,14 @@
 		 (ZY ?Z ?X) 
 		 (OV ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 13/100 (and (not (QG ?Z)) (VP ?Z ?Y) (not (OV ?X)) (GN ?Z ?Z) )  
 		 87/100 (and (not (QG ?Z)) )  
           )
- )
+ ))
 (:action QZO
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -44,10 +50,13 @@
 		 (QG ?X) 
 		 (VP ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (HO ?X ?Z)) (QG ?Y) (ZY ?X ?Y) )  
           )
- )
+ ))
 (:action YZJ
  :parameters (?X )
  :precondition (and 
@@ -56,19 +65,25 @@
 		 (HO ?X ?X) 
 		 (QG ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (QG ?X)) (VP ?X ?X) (not (GN ?X ?X)) (not (HO ?X ?X)) )  
           )
- )
+ ))
 (:action NTE
  :parameters (?X )
  :precondition (and 
 		 (OV ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (HO ?X ?X) (not (OV ?X)) )  
           )
- )
+ ))
 (:action VCY
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -77,17 +92,23 @@
 		 (OV ?Z) 
 		 (ZY ?Z ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 26/100 (and (not (OV ?Z)) (not (ZY ?Z ?X)) )  
 		 28/100 (and (not (OV ?Z)) (not (ZY ?Z ?X)) (QG ?Y) (not (VP ?Y ?X)) (VP ?Z ?Y) (OV ?Y) )  
 		 39/100 (and (not (OV ?Z)) (not (VP ?Y ?X)) (ZY ?Z ?Z) )  
 		 2/100 (and (HO ?X ?Z) (HO ?X ?X) (not (VP ?Y ?X)) )  
 		 5/100 (and (VP ?X ?X) (QG ?X) (VP ?Z ?X) (HO ?Y ?X) (HO ?X ?Z) (not (ZY ?Z ?X)) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (QG ?x)) 
       (not (VP ?x AH)) 
@@ -133,11 +154,14 @@
       (not (GN ?x NL)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (OV NM) 
 (QG IK) 
@@ -177,4 +201,4 @@
 (OV WL) 
 (QG AH) 
 (OV VY) 
-)))
+))))

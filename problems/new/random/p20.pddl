@@ -8,4 +8,5 @@
 (BI FW  PG ) 
 (BI XZ  JQ ) 
 ))
+(:metric minimize (total-cost))
 )

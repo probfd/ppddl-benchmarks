@@ -15,14 +15,17 @@
 		 (WH ?Y) 
 		 (ZJ ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 47/100 (and (ZJ ?X ?X) (not (WH ?Y)) (WH ?X) (not (ZJ ?Y ?Y)) )  
 		 9/100 (and (not (ZJ ?Y ?Y)) )  
 		 28/100 (and (not (WH ?Y)) )  
 		 6/100 (and (YT ?Y) (XJ ?X) (not (ZJ ?Y ?Y)) )  
 		 10/100 (and (XJ ?Y) (not (ZJ ?Y ?Y)) (ZJ ?X ?Y) )  
           )
- )
+ ))
 (:action BRZ
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -30,10 +33,13 @@
 		 (WH ?Y) 
 		 (XJ ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (WH ?Y)) (YT ?Y) (ZJ ?Y ?Z) (YT ?X) )  
           )
- )
+ ))
 (:action YEV
  :parameters (?X ?Y )
  :precondition (and 
@@ -42,26 +48,35 @@
 		 (YT ?Y) 
 		 (XJ ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 58/100 (and (WH ?Y) )  
 		 42/100 (and (XJ ?Y) )  
           )
- )
+ ))
 (:action OGF
  :parameters (?X ?Y )
  :precondition (and 
 		 (ZJ ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 76/100 (and (not (ZJ ?X ?X)) (WH ?Y) )  
 		 1/100 (and (YT ?X) )  
 		 7/100 (and (not (ZJ ?X ?X)) (YT ?Y) )  
 		 16/100 (and (XJ ?Y) (not (ZJ ?X ?X)) (YT ?Y) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (WH ?x)) 
       (not (XJ ?x)) 
@@ -78,11 +93,14 @@
       (not (ZJ ?x GO)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (ZJ AH VG) 
 (ZJ OD KO) 
@@ -102,4 +120,4 @@
 (YT VG) 
 (ZJ OD XO) 
 (WH VG) 
-)))
+))))

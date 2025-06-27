@@ -11,4 +11,5 @@
 (GQ YC ) 
 (GQ SA ) 
 ))
+(:metric minimize (total-cost))
 )

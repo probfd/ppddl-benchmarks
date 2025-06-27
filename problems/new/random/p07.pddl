@@ -24,4 +24,5 @@
 (TM YH  EM ) 
 (DW YH  ET ) 
 ))
+(:metric minimize (total-cost))
 )

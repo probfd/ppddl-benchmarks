@@ -15,4 +15,5 @@
 (ET GL  VA ) 
 (ET NL  NL ) 
 ))
+(:metric minimize (total-cost))
 )

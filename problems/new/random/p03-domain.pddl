@@ -14,34 +14,43 @@
  :precondition (and 
 		 (QI ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 90/100 (and (CT ?X ?X) (not (QI ?X ?X)) )  
 		 10/100 (and (CF ?X) (not (QI ?X ?X)) )  
           )
- )
+ ))
 (:action MHH
  :parameters (?X ?Y )
  :precondition (and 
 		 (CF ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 84/100 (and (CT ?X ?Y) )  
 		 9/100 (and (FO ?Y ?X) (FO ?X ?Y) (not (CF ?X)) )  
 		 4/100 (and (FO ?Y ?X) (FO ?X ?Y) )  
 		 0/100 (and (not (CF ?X)) )  
 		 3/100 (and (not (CF ?X)) (CT ?Y ?X) )  
           )
- )
+ ))
 (:action WOT
  :parameters (?X )
  :precondition (and 
 		 (QI ?X ?X) 
 		 (FO ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (CF ?X) )  
           )
- )
+ ))
 (:action IPW
  :parameters (?X ?Y )
  :precondition (and 
@@ -49,14 +58,20 @@
 		 (CF ?Y) 
 		 (CF ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 77/100 (and (not (CF ?X)) (CT ?X ?Y) )  
 		 23/100 (and (FO ?X ?X) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (QI ?x HM)) 
       (not (QI ?x VL)) 
@@ -91,11 +106,14 @@
       (not (CT ?x MY)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (FO UG UG) 
 (FO PF QL) 
@@ -111,4 +129,4 @@
 (QI UG PF) 
 (FO HM SK) 
 (FO VL QL) 
-)))
+))))

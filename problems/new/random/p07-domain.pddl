@@ -14,32 +14,41 @@
  :precondition (and 
 		 (DW ?Y ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (MU ?Z) (DW ?X ?Y) )  
           )
- )
+ ))
 (:action CWL
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (DW ?X ?Z) 
 		 (TM ?Z ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 14/100 (and (YK ?Y) (MU ?Z) )  
 		 65/100 (and (not (TM ?Z ?Z)) (YK ?X) (MU ?Z) (MU ?Y) )  
 		 21/100 (and (MU ?X) (MU ?Z) (not (DW ?X ?Z)) )  
           )
- )
+ ))
 (:action UBG
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (DW ?X ?Y) 
 		 (MU ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (MU ?X) (not (DW ?X ?Y)) (TM ?Z ?X) )  
           )
- )
+ ))
 (:action NFP
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -48,10 +57,13 @@
 		 (MU ?X) 
 		 (MU ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (TM ?Y ?X) (YK ?Z) )  
           )
- )
+ ))
 (:action WOP
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -59,16 +71,22 @@
 		 (MU ?Z) 
 		 (DW ?Z ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 52/100 (and (not (DW ?Z ?X)) )  
 		 23/100 (and (not (MU ?Z)) (not (YK ?Z)) )  
 		 1/100 (and (not (DW ?Z ?X)) (TM ?Z ?Y) (not (MU ?Z)) (not (YK ?Z)) )  
 		 24/100 (and (not (DW ?Z ?X)) (not (MU ?Z)) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (MU ?x)) 
       (not (YK ?x)) 
@@ -94,11 +112,14 @@
       (not (DW ?x AZ)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (DW ZH CE) 
 (DW ZH XT) 
@@ -122,4 +143,4 @@
 (MU AZ) 
 (TM EM XT) 
 (DW EM ZH) 
-)))
+))))

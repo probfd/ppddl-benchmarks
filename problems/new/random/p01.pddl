@@ -7,4 +7,5 @@
  (:goal (and 
 (CN GK ) 
 ))
+(:metric minimize (total-cost))
 )

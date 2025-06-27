@@ -9,35 +9,45 @@
 (not-clear)
  )
 (:action FDW
- :parameters (?X ?Y )
- :precondition (and 
+  :parameters (?X ?Y )
+  :precondition (and 
 		 (RH ?Y) 
 		 (SZ ?X) 
 		 (CN ?X) 
   )
- :effect (probabilistic 
-		 100/100 (and (RH ?X) )  
-          )
- )
+    :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 100/100 (and (RH ?X)))
+	)
+)
 (:action HDE
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (RH ?Z) 
   )
- :effect (probabilistic 
-		 27/100 (and (not (RH ?Z)) (CN ?Y) )  
-		 73/100 (and (SZ ?X) )  
-          )
- )
+    :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
+		    27/100 (and (not (RH ?Z)) (CN ?Y) )  
+		    73/100 (and (SZ ?X) )  
+        )
+    )
+)
 (:action HAM
  :parameters (?X )
  :precondition (and 
 		 (CN ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+		(probabilistic 
 		 32/100 (and (not (CN ?X)) (RH ?X) )  
 		 68/100 (and (not (CN ?X)) )  
           )
+ )
  )
 (:action reset1 
  :precondition (not-clear)
@@ -52,7 +62,10 @@
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+		(and (not-clear)
               (not (clear))
 (CN OT) 
 (SZ XO) 
@@ -64,4 +77,4 @@
 (CN JI) 
 (RH JI) 
 (RH OT) 
-)))
+))))

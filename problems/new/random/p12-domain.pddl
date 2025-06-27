@@ -16,11 +16,14 @@
 		 (BT ?Z ?Y) 
 		 (BT ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 69/100 (and (LK ?Y ?Y) (MY ?Z ?Z) )  
 		 31/100 (and (LK ?X ?Y) (LK ?Y ?Y) (GU ?X ?X) (not (BT ?X ?Y)) )  
           )
- )
+ ))
 (:action EXV
  :parameters (?X ?Y )
  :precondition (and 
@@ -28,41 +31,53 @@
 		 (GU ?X ?Y) 
 		 (WK ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 94/100 (and (LK ?Y ?X) )  
 		 4/100 (and (LK ?Y ?Y) (not (WK ?Y)) )  
 		 0/100 (and (BT ?Y ?Y) )  
 		 2/100 (and (not (GU ?X ?Y)) (LK ?X ?Y) (BT ?X ?Y) )  
           )
- )
+ ))
 (:action DYR
  :parameters (?X ?Y )
  :precondition (and 
 		 (GU ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (GU ?Y ?Y)) (LK ?Y ?X) )  
           )
- )
+ ))
 (:action JKO
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (MY ?Y ?Y) 
 		 (GU ?Y ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (LK ?Z ?Z) (not (MY ?Y ?Y)) (BT ?X ?Y) (MY ?X ?X) )  
           )
- )
+ ))
 (:action UPX
  :parameters (?X ?Y )
  :precondition (and 
 		 (MY ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (WK ?X) )  
           )
- )
+ ))
 (:action RJZ
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -71,14 +86,20 @@
 		 (LK ?X ?Y) 
 		 (MY ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 13/100 (and (not (MY ?Z ?Z)) (BT ?X ?Y) (GU ?Z ?Y) (not (MY ?X ?X)) (GU ?Y ?X) )  
 		 87/100 (and (GU ?Z ?X) (GU ?Y ?Y) (not (MY ?Z ?Z)) (not (LK ?X ?Y)) (WK ?Z) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (LK ?x QA)) 
       (not (LK ?x UI)) 
@@ -123,11 +144,14 @@
       (not (WK ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (LK TU PG) 
 (BT UI UI) 
@@ -161,4 +185,4 @@
 (WK PR) 
 (MY PR UP) 
 (GU GD GD) 
-)))
+))))

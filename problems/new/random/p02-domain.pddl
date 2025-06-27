@@ -15,18 +15,25 @@
 		 (BE ?Z) 
 		 (PG ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 60/100 (and (BE ?X) (not (PG ?X)) (not (BE ?Z)) )  
 		 5/100 (and (not (PG ?X)) (BE ?Y) (not (DO ?Y ?Y)) )  
 		 35/100 (and (BE ?Y) )  
           )
+ )
  )
 (:action XBB
  :parameters (?X ?Y )
  :precondition (and 
 		 (BE ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 34/100 (and (PG ?Y) (not (BE ?X)) )  
 		 61/100 (and (BE ?Y) )  
 		 3/100 (and (DO ?Y ?X) (BE ?Y) )  
@@ -34,32 +41,44 @@
 		 2/100 (and (PG ?Y) )  
           )
  )
+ )
 (:action BUP
  :parameters (?X ?Y )
  :precondition (and 
 		 (PG ?X) 
 		 (BE ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 31/100 (and (not (PG ?X)) )  
 		 52/100 (and (PG ?Y) (not (PG ?X)) )  
 		 17/100 (and (DO ?X ?X) (BE ?X) (not (PG ?X)) )  
           )
+ )
  )
 (:action PUV
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (PG ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 56/100 (and (PG ?Y) )  
 		 28/100 (and (not (PG ?X)) )  
 		 16/100 (and (BE ?Z) (not (PG ?X)) )  
           )
  )
+ )
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (DO ?x HJ)) 
       (not (DO ?x DS)) 
@@ -75,11 +94,14 @@
       (not (BE ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (PG GL) 
 (DO RG DS) 
@@ -93,4 +115,4 @@
 (BE UQ) 
 (PG HJ) 
 (BE DS) 
-)))
+))))

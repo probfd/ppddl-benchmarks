@@ -10,4 +10,5 @@
 (YT AH ) 
 (ZJ KO  ON ) 
 ))
+(:metric minimize (total-cost))
 )

@@ -16,13 +16,16 @@
 		 (MR ?Y) 
 		 (MR ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 51/100 (and (not (IF ?X)) (not (MR ?X)) )  
 		 40/100 (and (not (IF ?X)) )  
 		 3/100 (and (PH ?Z ?Y) )  
 		 6/100 (and (IF ?Z) (PH ?Z ?X) (KL ?X ?X) )  
           )
- )
+ ))
 (:action TLP
  :parameters (?X ?Y )
  :precondition (and 
@@ -31,13 +34,16 @@
 		 (IF ?Y) 
 		 (IF ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 52/100 (and (KL ?X ?Y) (not (MR ?X)) )  
 		 44/100 (and (PH ?X ?Y) (not (MR ?X)) )  
 		 3/100 (and (not (IF ?X)) )  
 		 1/100 (and (not (IF ?Y)) )  
           )
- )
+ ))
 (:action ZVU
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -46,30 +52,39 @@
 		 (IF ?Y) 
 		 (MR ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 87/100 (and (not (IF ?Y)) )  
 		 0/100 (and (PH ?Y ?X) (KL ?Y ?Z) (not (MR ?Z)) )  
 		 1/100 (and (not (KL ?X ?X)) (not (MR ?Z)) )  
 		 12/100 (and (not (PH ?X ?X)) (MR ?X) )  
           )
- )
+ ))
 (:action BZD
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (IF ?Y) 
 		 (KL ?Z ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 26/100 (and (PH ?Y ?Z) (not (IF ?Y)) )  
 		 71/100 (and (KL ?Y ?Y) (not (IF ?Y)) (KL ?Z ?X) )  
 		 0/100 (and (PH ?Z ?X) (not (KL ?Z ?Z)) (not (IF ?Y)) )  
 		 0/100 (and (MR ?X) (KL ?X ?X) )  
 		 3/100 (and (not (IF ?Y)) (KL ?Y ?Z) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (PH ?x YN)) 
       (not (PH ?x FE)) 
@@ -95,11 +110,14 @@
       (not (MR ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (PH FK FK) 
 (PH FE FE) 
@@ -117,4 +135,4 @@
 (KL OB OB) 
 (MR VJ) 
 (PH FK VJ) 
-)))
+))))

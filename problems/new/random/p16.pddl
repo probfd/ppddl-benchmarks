@@ -17,4 +17,5 @@
 (TU XI  DQ ) 
 (TU MF  YL ) 
 ))
+(:metric minimize (total-cost))
 )

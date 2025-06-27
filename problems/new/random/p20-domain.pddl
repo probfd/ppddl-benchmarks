@@ -21,10 +21,13 @@
 		 (YU ?Z ?Z) 
 		 (YU ?Y ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (QO ?Z ?Y) (not (YU ?Z ?Z)) (BI ?X ?Y) )  
           )
- )
+ ))
 (:action ZBC
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -36,11 +39,14 @@
 		 (BI ?Y ?X) 
 		 (GT ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 77/100 (and (QO ?Y ?Z) (QO ?Y ?X) (QM ?X) (not (QU ?Y ?Y)) (not (UV ?Y)) )  
 		 23/100 (and (not (BI ?Y ?X)) (not (GT ?Y)) (not (YU ?Z ?Y)) (QO ?X ?Y) (QU ?X ?Z) )  
           )
- )
+ ))
 (:action PQW
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -49,10 +55,13 @@
 		 (QM ?Z) 
 		 (GT ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (QU ?Y ?X) (QO ?Y ?X) (QU ?Z ?Z) (GT ?Y) )  
           )
- )
+ ))
 (:action YGA
  :parameters (?X )
  :precondition (and 
@@ -61,10 +70,13 @@
 		 (QO ?X ?X) 
 		 (UV ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (QO ?X ?X)) (not (UV ?X)) (BI ?X ?X) )  
           )
- )
+ ))
 (:action MEG
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -73,11 +85,14 @@
 		 (QM ?Y) 
 		 (BI ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 83/100 (and (BI ?Y ?Y) (not (GT ?X)) (BI ?Z ?Y) (UV ?X) )  
 		 17/100 (and (not (BI ?X ?Y)) (not (GT ?Z)) )  
           )
- )
+ ))
 (:action SUZ
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -85,7 +100,10 @@
 		 (BI ?Y ?Y) 
 		 (QM ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 15/100 (and (not (QM ?Y)) (GT ?Y) (not (QU ?Y ?X)) (not (BI ?Y ?Y)) )  
 		 76/100 (and (BI ?Y ?Z) (not (BI ?Y ?Y)) (QU ?Z ?X) )  
 		 2/100 (and (not (BI ?Y ?Y)) )  
@@ -93,7 +111,7 @@
 		 0/100 (and (BI ?X ?Z) )  
 		 4/100 (and (QU ?X ?Y) (UV ?Z) )  
           )
- )
+ ))
 (:action LEA
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -102,14 +120,20 @@
 		 (UV ?Z) 
 		 (YU ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 72/100 (and (not (YU ?Y ?Y)) )  
 		 28/100 (and (BI ?Z ?X) (not (YU ?Y ?Y)) (GT ?Y) (not (UV ?Z)) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (QM ?x)) 
       (not (QO ?x PG)) 
@@ -156,11 +180,14 @@
       (not (BI ?x FW)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (QM PD) 
 (QU SP HV) 
@@ -210,4 +237,4 @@
 (GT HV) 
 (QU PD PG) 
 (QM FW) 
-)))
+))))

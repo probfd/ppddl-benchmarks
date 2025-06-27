@@ -15,10 +15,13 @@
  :precondition (and 
 		 (TE ?X ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (TE ?Y ?Y) )  
           )
- )
+ ))
 (:action HWG
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -28,38 +31,47 @@
 		 (TK ?Y) 
 		 (FZ ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 60/100 (and (not (TK ?Y)) (not (TK ?Z)) (not (LU ?Z)) (not (YM ?Z ?Y)) (not (FZ ?Y)) )  
 		 40/100 (and (not (LU ?Z)) (TK ?X) (not (TK ?Z)) (TE ?Z ?Y) )  
           )
- )
+ ))
 (:action XUP
  :parameters (?X ?Y ?Z )
  :precondition (and 
 		 (LU ?X) 
 		 (TK ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 37/100 (and (not (LU ?X)) )  
 		 51/100 (and (not (TK ?Z)) (not (LU ?X)) (TK ?Y) )  
 		 9/100 (and (not (LU ?X)) (TK ?Y) )  
 		 3/100 (and (FZ ?X) (TK ?Y) (not (TK ?Z)) (FZ ?Z) )  
           )
- )
+ ))
 (:action QDD
  :parameters (?X ?Y )
  :precondition (and 
 		 (TE ?X ?X) 
 		 (YM ?X ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 92/100 (and (FZ ?Y) )  
 		 3/100 (and (TE ?X ?Y) )  
 		 3/100 (and (not (YM ?X ?Y)) (LU ?Y) )  
 		 1/100 (and (LU ?X) (not (TE ?X ?X)) )  
 		 1/100 (and (LU ?Y) (not (TE ?X ?X)) (not (YM ?X ?Y)) )  
           )
- )
+ ))
 (:action XZF
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -67,13 +79,19 @@
 		 (TK ?Y) 
 		 (LU ?X) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (TK ?Y)) (TE ?Z ?Z) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (TK ?x)) 
       (not (FZ ?x)) 
@@ -100,11 +118,14 @@
       (not (LU ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (TE ND ND) 
 (LU BU) 
@@ -134,4 +155,4 @@
 (YM BH WZ) 
 (TE TB TB) 
 (TE LL TB) 
-)))
+))))

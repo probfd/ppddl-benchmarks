@@ -7,4 +7,5 @@
  (:goal (and 
 (BE PR ) 
 ))
+(:metric minimize (total-cost))
 )

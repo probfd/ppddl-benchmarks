@@ -13,4 +13,5 @@
 (TE KR  KR ) 
 (TE WZ  WZ ) 
 ))
+(:metric minimize (total-cost))
 )

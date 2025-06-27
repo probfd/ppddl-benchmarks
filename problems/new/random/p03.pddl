@@ -13,4 +13,5 @@
 (CT UG  MT ) 
 (CT VL  UG ) 
 ))
+(:metric minimize (total-cost))
 )

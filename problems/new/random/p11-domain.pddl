@@ -18,13 +18,16 @@
 		 (BL ?X ?X) 
 		 (BL ?Y ?Z) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 90/100 (and (not (EX ?X ?Z)) )  
 		 4/100 (and (not (BL ?Y ?Z)) (GQ ?X) (BL ?X ?Y) )  
 		 1/100 (and (not (EX ?X ?Z)) (not (BL ?Y ?Z)) )  
 		 5/100 (and (not (BL ?X ?X)) )  
           )
- )
+ ))
 (:action BSM
  :parameters (?X ?Y ?Z )
  :precondition (and 
@@ -34,46 +37,61 @@
 		 (EX ?Y ?Z) 
 		 (BL ?Z ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 4/100 (and (not (BL ?Y ?Y)) )  
 		 47/100 (and (WN ?Z ?Z) )  
 		 0/100 (and (not (EX ?Y ?Z)) (KW ?Y) (not (BL ?Z ?Y)) (EX ?Y ?X) (WN ?Z ?Z) )  
 		 3/100 (and (EX ?X ?Z) )  
 		 46/100 (and (WN ?X ?Z) (not (BL ?Z ?Y)) )  
           )
- )
+ ))
 (:action PJJ
  :parameters (?X ?Y )
  :precondition (and 
 		 (GQ ?X) 
 		 (KW ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (GQ ?Y) (not (KW ?Y)) (BL ?Y ?Y) (WN ?X ?Y) )  
           )
- )
+ ))
 (:action FDR
  :parameters (?X ?Y )
  :precondition (and 
 		 (BL ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 100/100 (and (not (BL ?Y ?Y)) (EX ?X ?Y) )  
           )
- )
+ ))
 (:action WAA
  :parameters (?X ?Y )
  :precondition (and 
 		 (WN ?Y ?Y) 
   )
- :effect (probabilistic 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (probabilistic 
 		 33/100 (and (GQ ?X) (not (WN ?Y ?Y)) )  
 		 67/100 (and (BL ?X ?X) (KW ?Y) (not (WN ?Y ?Y)) )  
           )
- )
+ ))
 (:action reset1 
  :precondition (not-clear)
- :effect (and 
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and 
 	     (forall (?x) (and 
       (not (BL ?x MV)) 
       (not (BL ?x BS)) 
@@ -109,11 +127,14 @@
       (not (KW ?x)) 
 ))
 (not (not-clear))
-(clear)))
+(clear))))
 
 (:action reset2 
  :precondition (clear) 
- :effect (and (not-clear)
+ :effect (
+	    and
+        (increase (total-cost) 1)
+        (and (not-clear)
               (not (clear))
 (EX KE SA) 
 (KW NW) 
@@ -145,4 +166,4 @@
 (BL SM AI) 
 (BL OI NW) 
 (WN KE SM) 
-)))
+))))
