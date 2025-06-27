@@ -2,6 +2,10 @@
 (define (domain lucky-solitaire)
 (:requirements :probabilistic-effects :typing :negative-preconditions :strips)
 (:types card color)
+(:constants
+    card0 card1 card2 card3 card4 - card
+    color0 color1 - color
+)
 (:predicates
     (home ?card - card ?color - color)
     (on ?card0 - card ?color0 - color ?card1 - card ?color1 - color)
@@ -10,10 +14,6 @@
     (drawn ?card - card ?color - color)
     (IS-LESS ?c0 ?c1 - card)
     (NEXT ?c0 ?c1 - card)
-)
-(:constants
-    card0 card1 card2 card3 card4 card5 card6 - card
-    color0 color1 - color
 )
 (:action stock-to-home
     :parameters (?card ?home-card - card ?color - color)
@@ -41,20 +41,16 @@
     :effect (and
         (not (stock ?card ?color))
         (probabilistic
-            1/14 (stock card0 color0)
-            1/14 (stock card0 color1)
-            1/14 (stock card1 color0)
-            1/14 (stock card1 color1)
-            1/14 (stock card2 color0)
-            1/14 (stock card2 color1)
-            1/14 (stock card3 color0)
-            1/14 (stock card3 color1)
-            1/14 (stock card4 color0)
-            1/14 (stock card4 color1)
-            1/14 (stock card5 color0)
-            1/14 (stock card5 color1)
-            1/14 (stock card6 color0)
-            1/14 (stock card6 color1)
+            1/10 (stock card0 color0)
+            1/10 (stock card0 color1)
+            1/10 (stock card1 color0)
+            1/10 (stock card1 color1)
+            1/10 (stock card2 color0)
+            1/10 (stock card2 color1)
+            1/10 (stock card3 color0)
+            1/10 (stock card3 color1)
+            1/10 (stock card4 color0)
+            1/10 (stock card4 color1)
         )
         (increase (total-cost) 0)
     )
@@ -65,20 +61,16 @@
     :effect (and
         (not (stock ?card ?color))
         (probabilistic
-            1/14 (stock card0 color0)
-            1/14 (stock card0 color1)
-            1/14 (stock card1 color0)
-            1/14 (stock card1 color1)
-            1/14 (stock card2 color0)
-            1/14 (stock card2 color1)
-            1/14 (stock card3 color0)
-            1/14 (stock card3 color1)
-            1/14 (stock card4 color0)
-            1/14 (stock card4 color1)
-            1/14 (stock card5 color0)
-            1/14 (stock card5 color1)
-            1/14 (stock card6 color0)
-            1/14 (stock card6 color1)
+            1/10 (stock card0 color0)
+            1/10 (stock card0 color1)
+            1/10 (stock card1 color0)
+            1/10 (stock card1 color1)
+            1/10 (stock card2 color0)
+            1/10 (stock card2 color1)
+            1/10 (stock card3 color0)
+            1/10 (stock card3 color1)
+            1/10 (stock card4 color0)
+            1/10 (stock card4 color1)
         )
         (increase (total-cost) 10)
     )

@@ -2,6 +2,10 @@
 (define (domain lucky-solitaire)
 (:requirements :probabilistic-effects :typing :negative-preconditions :strips)
 (:types card color)
+(:constants
+    card0 card1 card2 card3 - card
+    color0 color1 color2 - color
+)
 (:predicates
     (home ?card - card ?color - color)
     (on ?card0 - card ?color0 - color ?card1 - card ?color1 - color)
@@ -10,10 +14,6 @@
     (drawn ?card - card ?color - color)
     (IS-LESS ?c0 ?c1 - card)
     (NEXT ?c0 ?c1 - card)
-)
-(:constants
-    card0 card1 card2 card3 - card
-    color0 color1 color2 - color
 )
 (:action stock-to-home
     :parameters (?card ?home-card - card ?color - color)
