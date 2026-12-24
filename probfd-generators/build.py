@@ -31,9 +31,9 @@ for f in sorted(os.scandir("."), key=lambda e: e.name):
                     print(f"{color.BOLD}{color.BLUE}No build files found for {f.name}.{color.END}")
                     continue
                 print(f"{color.BOLD}{color.BLUE}Cleaning build files for {f.name}...{color.END}")
-                subprocess.run(["cmake", "--build", "build", "-t", "clean"], cwd=f)
+                subprocess.run(["cmake", "--build", "build", "--config", "release", "-t", "clean"], cwd=f)
                 shutil.rmtree(os.path.join(os.path.abspath(f), "build"))
             else:
                 print(f"{color.BOLD}{color.BLUE}Building {f.name}...{color.END}")
-                subprocess.run(["cmake", "-DCMAKE_BUILD_TYPE=Release", "-S", ".", "-B", "build", "-G", "Ninja"], cwd=f)
-                subprocess.run(["cmake", "--build", "build"], cwd=f)
+                subprocess.run(["cmake", "-S", ".", "-B", "build", "-G", "Ninja Multi-Config", f"-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE={os.path.abspath(f)}"], cwd=f)
+                subprocess.run(["cmake", "--build", "build", "--config", "Release"], cwd=f)

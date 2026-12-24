@@ -4,6 +4,7 @@
 #include <limits>
 #include <queue>
 #include <sstream>
+#include <cstring>
 #include <cstdlib>
 #include <vector>
 

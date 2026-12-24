@@ -48,7 +48,7 @@ void print_problem(std::ostream &os, std::mt19937 &rng, int n, int m, int nelev,
     os << "))" << std::endl;
 
     os << "  (:metric minimize (total-cost))" << std::endl;
-    os << << ")" << std::endl;
+    os << ")" << std::endl;
 }
 
 int main(int argc, char **argv) {

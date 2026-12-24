@@ -19,7 +19,7 @@
 #include <cstdio>
 #include <iostream>
 #include <cstdlib>
-#include <vector>
+#include <deque>
 #include <string>
 #include <cstring>
 #include <cmath>
@@ -34,8 +34,8 @@ private:
     int x;
     int y;
     bool airport;
-    vector<City *> driveDsts;
-    vector<City *> flyDsts;
+    deque<City *> driveDsts;
+    deque<City *> flyDsts;
 public:
     City(string name, int x, int y);
 
@@ -45,9 +45,9 @@ public:
 
     int getY() { return y; }
 
-    vector<City *> &getDriveDsts() { return driveDsts; }
+    deque<City *> &getDriveDsts() { return driveDsts; }
 
-    vector<City *> &getFlyDsts() { return flyDsts; }
+    deque<City *> &getFlyDsts() { return flyDsts; }
 
     bool hasDriveDst(City *c) {
         for (int i = 0; i < driveDsts.size(); i++)
@@ -73,14 +73,14 @@ public:
 
 class CitySet {
 private:
-    vector<City *> cities;
+    deque<City *> cities;
 
     int indexOf(City *c);
 
 public:
     CitySet() {}
 
-    CitySet(vector<City *> &v);
+    CitySet(deque<City *> &v);
 
     int size() { return static_cast<int>(cities.size()); }
 
@@ -102,7 +102,7 @@ struct Box {
 class LogisticsDomain {
 private:
     string domain_name;
-    vector<City *> cities;
+    deque<City *> cities;
     int drive_cost;
     int fly_cost;
     int truck_load_cost;
@@ -128,7 +128,7 @@ public:
 
     void addCity(City *c) { cities.push_back(c); }
 
-    vector<City *> &getCities() { return cities; }
+    deque<City *> &getCities() { return cities; }
 
     void crunchDrive();
 
@@ -148,8 +148,8 @@ public:
 class LogisticsProblem {
 private:
     string problem_name;
-    vector<Box> boxes;
-    vector<City *> airports;
+    deque<Box> boxes;
+    deque<City *> airports;
     LogisticsDomain *domain;
 public:
     LogisticsProblem(string n, LogisticsDomain *domain);
@@ -162,7 +162,7 @@ public:
 
 ////
 
-bool vector_contains(vector<City *> &v, City *c) {
+bool deque_contains(deque<City *> &v, City *c) {
     for (int i = 0; i < v.size(); i++)
         if (v[i] == c)
             return true;
@@ -177,7 +177,7 @@ City::City(string name, int x, int y) {
 }
 
 void City::addDriveDst(City *c) {
-    if (!vector_contains(driveDsts, c))
+    if (!deque_contains(driveDsts, c))
         driveDsts.push_back(c);
 }
 
@@ -192,7 +192,7 @@ void City::clearDsts() {
     flyDsts.clear();
 }
 
-CitySet::CitySet(vector<City *> &v) {
+CitySet::CitySet(deque<City *> &v) {
     cities = v;
 }
 
@@ -220,7 +220,7 @@ void LogisticsDomain::crunchDrive() {
         cities[i]->clearDsts();
     }
     for (int i = 0; i < cities.size(); i++) {
-        vector<City *> dsts;
+        deque<City *> dsts;
         for (int j = 0; j < cities.size(); j++) {
             if (i == j)
                 continue;
@@ -262,7 +262,7 @@ void LogisticsDomain::findAirports() {
         pass.push(firstCity);
         while (pass.size()) {
             City *c = pass.pop();
-            vector<City *> dsts = c->getDriveDsts();
+            deque<City *> dsts = c->getDriveDsts();
             for (int i = 0; i < dsts.size(); i++) {
                 if (unvisited.contains(dsts[i])) {
                     pass.push(dsts[i]);
@@ -451,7 +451,7 @@ void LogisticsDomain::printFlyAction(ostream &os) {
 LogisticsProblem::LogisticsProblem(string n, LogisticsDomain *domain) {
     problem_name = n;
     this->domain = domain;
-    vector<City *> cities = domain->getCities();
+    deque<City *> cities = domain->getCities();
     for (int i = 0; i < cities.size(); i++) {
         if (cities[i]->hasAirport())
             airports.push_back(cities[i]);
@@ -478,7 +478,7 @@ void LogisticsProblem::printPPDDL(ostream &os) {
         os << "            " << buf << " - plane" << endl;
     }
 
-    vector<City *> &cities = domain->getCities();
+    deque<City *> &cities = domain->getCities();
     for (int i = 0; i < cities.size(); i++) {
         os << "            " << cities[i]->getName() << " - city" << endl;
     }
@@ -509,7 +509,7 @@ void LogisticsProblem::printPPDDL(ostream &os) {
 
     for (int i = 0; i < cities.size(); i++) {
         City *src = cities[i];
-        vector<City *> &driveDsts = src->getDriveDsts();
+        deque<City *> &driveDsts = src->getDriveDsts();
         for (int j = 0; j < driveDsts.size(); j++) {
             City *dst = driveDsts[j];
             os << "         (can-drive " << src->getName() << " "
@@ -519,7 +519,7 @@ void LogisticsProblem::printPPDDL(ostream &os) {
             os << "         (wrong-drive" << j + 1 << " " << src->getName() << " "
                << driveDsts[j]->getName() << ")" << endl;
         }
-        vector<City *> &flyDsts = src->getFlyDsts();
+        deque<City *> &flyDsts = src->getFlyDsts();
         for (int j = 0; j < flyDsts.size(); j++) {
             City *dst = flyDsts[j];
             os << "         (can-fly " << src->getName() << " "
@@ -685,7 +685,7 @@ int main(int argc, char **argv) {
         char buf[16];
         sprintf_s(buf, "city%d", i);
         string n = buf;
-        c[i] = new City(n, random_int(rng, 5 * city_count), random_int(rng, 5 * city_count));
+        c[i] = new City(n, random_int(rng, 5 * city_count - 1), random_int(rng, 5 * city_count - 1));
         ld.addCity(c[i]);
     }
 
@@ -698,10 +698,10 @@ int main(int argc, char **argv) {
         char buf[16];
         sprintf_s(buf, "box%d", i);
         b.name = buf;
-        b.from = c[random_int(rng, city_count)];
+        b.from = c[random_int(rng, city_count-1)];
         b.to = b.from;
         while (b.to == b.from)
-            b.to = c[random_int(rng, city_count)];
+            b.to = c[random_int(rng, city_count-1)];
         lp.addBox(b);
     }
 
